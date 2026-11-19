@@ -72,6 +72,8 @@ The renderer and the graphics API are not in the menus any more: the launcher's 
     - ANISOTROPIC (`mcla_gpu_anisotropy`) (NATIVE), (`anisotropic_override`) (XENIA)
     - DEPTH OF FIELD (`disable_dof`)
     - MOTION BLUR (`disable_motion_blur`)
+    - SHARP UI (`mcla_ui_sharp`) (NATIVE)
+    - SHARP MINIMAP (`mcla_ui_minimap_scale`) (NATIVE)
   - LIGHTING AND SHADOWS
     - SHADOWS (`perf_no_shadows`)
     - SHADOW DETAIL (`mcla_gpu_shadow_resolution`) (NATIVE)
@@ -378,6 +380,10 @@ Types, defaults and ranges below are copied from the registration macros. Where 
 | `map_mouse_flip_y` | bool | `false` | - | toml / CLI | Mirror the vertical axis of the map cursor. See map_mouse_flip_x. Debug only. | `src/mc_engine/input/map_mouse.cpp` |
 | `map_mouse_zoom` | bool | `true` | - | menu: GAMEPLAY > MAP MOUSE > MAP MOUSE ZOOM; toml / CLI | Zoom the full map with the scroll wheel. The camera height is the zoom, so this walks it through the game's own min/max at +1124/+1128. | `src/mc_engine/input/map_mouse.cpp` |
 | `map_mouse_zoom_step` | double | `1.15` | 1.01 to 3.0 | toml / CLI | Multiplier applied to the map camera's height per wheel detent. Debug only. | `src/mc_engine/input/map_mouse.cpp` |
+| `menu_mouse_dump` | bool | `false` | - | toml / CLI (debug) | Debug: log once what the mouse sees of the menu that is up (the movie, its scale onto the stage, the list and the menu object the game drew last, the clip tree and every slot's place); again each time it is set to true. How a menu that falls back gets its rows read. | `src/mc_engine/input/menu_mouse.cpp` |
+| `menu_mouse_dump_new` | bool | `false` | - | toml / CLI (debug) | Debug: the same dump once for every new menu the mouse meets, fallbacks included, up to 24 a run. For test tours: set it before the first menu opens. | `src/mc_engine/input/menu_mouse.cpp` |
+| `menu_mouse_row_offset` | double | `0.0` | -60.0 to 60.0 | toml / CLI (debug) | Debug: moves every menu row's place for the mouse up or down, in the menu's own pixels (about -12 moves a row's origin to its middle). | `src/mc_engine/input/menu_mouse.cpp` |
+| `menu_mouse_trust_layouts` | bool | `false` | - | toml / CLI (debug) | Debug: hover and row clicks also on the menus whose layout is read from the menu file but not yet checked against pictures (the garage's other pages, dialogs). Off: those menus take a left click as ACCEPT on the highlighted row; the wheel and the right button work. The pause menu, the settings pages, the garage's first menu and its two-row pop-ups do not need it. | `src/mc_engine/input/menu_mouse.cpp` |
 | `map_mouse_zoom_smooth` | double | `0.22` | 0.02 to 1.0 | toml / CLI | How much of the remaining distance to the wheel's target height the camera covers each frame. A detent is a step, and stepping the camera straight to it is what made the zoom read as jerky; this eases into it instead. 1.0 restores the instant jump. Debug only. | `src/mc_engine/input/map_mouse.cpp` |
 | `map_mouse_zoom_to_cursor` | bool | `true` | - | toml / CLI | Zoom around the point under the pointer instead of around the middle of the view. With this off the camera only changes height, which slides the world under a pointer that has not moved and drags the cursor towards the centre on every detent. Debug only. | `src/mc_engine/input/map_mouse.cpp` |
 | `map_mouse_magnet` | bool | `false` | - | menu: GAMEPLAY > MAP MOUSE > MAP CURSOR MAGNET; toml / CLI | Leave the map's cursor magnet alone. The map snaps the cursor onto the selected icon, both on selecting it and again on every frame it stays selected, which is how a thumbstick is made to feel sticky over waypoints and what welds a pointer to the first one it brushes. | `src/mc_engine/input/map_mouse.cpp` |
