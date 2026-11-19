@@ -16,10 +16,10 @@ Counts, from the registration macros in `src/`:
 | Startup, saves and text | 9 |
 | Debug and diagnostics | 53 |
 | This page, total | 424 |
-| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 322 |
-| All | 746 |
+| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 323 |
+| All | 747 |
 
-The README states "155 settings". The registration macros found in the source number 746; the README figure is not reproduced here.
+The README states "155 settings". The registration macros found in the source number 747; the README figure is not reproduced here.
 
 ## How to read the tables
 
@@ -62,7 +62,7 @@ The renderer and the graphics API are not in the menus any more: the launcher's 
     - FPS LIMIT (`fps_limit`)
     - NVIDIA REFLEX or AMD ANTI-LAG 2 (`mcla_gpu_low_latency`), by graphics card (NATIVE)
   - UPSCALING
-    - UPSCALING (`mcla_gpu_upscaler`, with `mcla_gpu_fsr` for FSR1) (NATIVE)
+    - UPSCALING (`mcla_gpu_upscaler`, with `mcla_gpu_fsr` for FSR1) (NATIVE): the label shows APPLYING while a change is being made, RESTART when DLSS waits for the next start, and NO ROOM when FSR 3.1 or FSR 4 does not fit the video memory (FSR 4 falls to FSR 3.1, then to none, and the choice is tried again later)
     - RENDER SCALE: the render scale and the mode of the chosen upscaler (`mcla_gpu_resolution_scale`, `mcla_gpu_dlss_mode`, `mcla_gpu_fsr31_mode`, `mcla_gpu_fsr4_mode`, `mcla_gpu_fsr_preset`); with the XENIA renderer `resolution_scale`
     - SHARPNESS (`mcla_gpu_upscaler_sharpness`, `mcla_gpu_fsr_sharpness`) (NATIVE)
     - FRAME GENERATION (`mcla_gpu_frame_generation`), FRAME GEN MULTIPLIER (`mcla_gpu_frame_generation_multiplier`), FRAME GEN FPS LIMIT (`mcla_gpu_frame_generation_fps_limit`) (NATIVE)

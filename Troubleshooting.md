@@ -22,6 +22,7 @@ Built from log and error strings in the source and from the README's known issue
 | `Embedded achievements.toml resource is empty` / `not found` | The achievements metadata resource is missing from the build. |
 | Message box: `LARecomp cannot save to ... Your saves are kept in ... instead` | The default user folder is not writable. The code mentions Controlled Folder Access as a cause. Saves, cache and the rest moved to a `larecomp` folder under the local application data folder and existing saves were copied. |
 | `cannot write to '...' nor to '...'; saves and the shader cache will fail` | Neither location is writable. Set `user_data_root` to a writable folder. |
+| Message box: `LARecomp could not start on this PC's graphics card.` with a line such as `Direct3D 12: the device could not be made, and this is Windows 10 version 2004 (build 19041.746), which has not had the update (KB4601319, build 19041.804 or newer) that Windows 10 needs to run the Direct3D 12 files that come with the game; Windows Update installs it` | The game ships its own Direct3D 12 runtime, and Windows 10 accepts it only from version 1909 with a servicing update: KB4601315 for 1909 (build 18363.1377 or newer), KB4601319 for 2004 and 20H2 (19041.804 and 19042.804 or newer). Install the update the line names (Windows Update does), then start again. A line that says `which is older than the Windows 10 version 1909 ...` means the Windows 10 itself is too old: update it to a newer version. Windows 10 21H1 and newer, and Windows 11, are not affected. Where the Windows is not the cause the line says `no graphics card here has a driver for it` or `the graphics driver could not be started (is it installed and up to date?)` instead: update the graphics driver. The log has the same sentence as `[gpu] Direct3D 12 could not be started, and ...`. |
 
 ## ISO install wizard
 
@@ -60,6 +61,7 @@ Error texts shown by the wizard (`src/isoinstaller/larecomp_iso_installer.cpp`):
 - `MCLA_TIMING_LOG=1` writes a frame timing log. From `documentation/RUNNING.md`: `vblank` in the millions in the interrupt split is the SDK vblank underflow (use `--clock_no_scaling=true`); `cpu` climbing with `poison` above 0 is a corrupt command buffer by the game's own check; everything flat while fps falls points at guest CPU.
 - HUD or minimap glitches: the README suggests `MCLA_ALLOW_INVALID_FETCH=false`.
 - Crashes: the crash handler writes the resolved call stack into the main log, not a separate file.
+- Reporting a graphics problem (a start that fails, a crash, wrong graphics): send `logs/larecomp_NNN.log` with its `[gpu]` lines. They name the card and driver, the video memory budget, the Windows version and, in one line, what the card and driver can do: `[gpu] capabilities: ...` (Direct3D 12: the shader model, the resource binding tier, wave operations, 16-bit shader operations, rasterizer ordered views, typed UAV loads of more formats; Vulkan: 64-bit integers in shaders, buffer device address, the descriptor indexing features, BC textures, the bound descriptor sets and push constant size). That line saves the reader from asking you to run a tool to find out.
 
 ## Mods
 
