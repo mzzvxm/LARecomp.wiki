@@ -54,53 +54,50 @@ The renderer and the graphics API are not in the menus any more: the launcher's 
 - GRAPHICS
   - DISPLAY, in this order
     - DISPLAY MODE (`fullscreen`, `fullscreen_exclusive`)
-    - VSYNC (`mcla_gpu_vsync`) (NATIVE)
     - RESOLUTION (`resolution`)
     - ASPECT RATIO (`aspect_ratio`) (NATIVE): AUTO, 16X9, 16X10, 21X9, 32X9
     - HDR (NATIVE), a page: HDR (`mcla_gpu_hdr`), PAPER WHITE (`mcla_gpu_hdr_paper_white_nits`), PEAK BRIGHTNESS (`mcla_gpu_hdr_peak_nits`), HIGHLIGHTS (`mcla_gpu_hdr_highlights`), TEST PATTERN (`mcla_gpu_hdr_test_pattern`)
     - DISPLAY GAMMA (`display_gamma`)
+    - VSYNC (`mcla_gpu_vsync`) (NATIVE)
     - FPS LIMIT (`fps_limit`)
-    - SMOOTH UI (`ui_interpolate`)
+    - NVIDIA REFLEX or AMD ANTI-LAG 2 (`mcla_gpu_low_latency`), by graphics card (NATIVE)
+  - UPSCALING
     - UPSCALING (`mcla_gpu_upscaler`, with `mcla_gpu_fsr` for FSR1) (NATIVE)
     - RENDER SCALE: the render scale and the mode of the chosen upscaler (`mcla_gpu_resolution_scale`, `mcla_gpu_dlss_mode`, `mcla_gpu_fsr31_mode`, `mcla_gpu_fsr4_mode`, `mcla_gpu_fsr_preset`); with the XENIA renderer `resolution_scale`
     - SHARPNESS (`mcla_gpu_upscaler_sharpness`, `mcla_gpu_fsr_sharpness`) (NATIVE)
-    - MSAA (`mcla_gpu_msaa`) (NATIVE)
+    - FRAME GENERATION (`mcla_gpu_frame_generation`), FRAME GEN MULTIPLIER (`mcla_gpu_frame_generation_multiplier`), FRAME GEN FPS LIMIT (`mcla_gpu_frame_generation_fps_limit`) (NATIVE)
+  - IMAGE QUALITY
+    - MSAA (`mcla_gpu_msaa`) (NATIVE), (`disable_msaa`) (XENIA)
     - POST AA (`mcla_gpu_aa`) (NATIVE)
     - ANISOTROPIC (`mcla_gpu_anisotropy`) (NATIVE), (`anisotropic_override`) (XENIA)
+    - DEPTH OF FIELD (`disable_dof`)
+    - MOTION BLUR (`disable_motion_blur`)
+  - LIGHTING AND SHADOWS
+    - SHADOWS (`perf_no_shadows`)
+    - SHADOW DETAIL (`mcla_gpu_shadow_resolution`) (NATIVE)
+    - SHADOW FILTER (`mcla_gpu_shadow_filter`) (NATIVE)
+    - CONTACT SHADOWS (`mcla_gpu_contact_shadows`) (NATIVE)
+    - TRAFFIC SHADOWS (`mcla_gpu_traffic_shadows`) (NATIVE)
+    - CAR SHADOWS (`mcla_gpu_car_shadow_map`) (NATIVE)
     - AMBIENT OCCLUSION (`mcla_gpu_ao`) (NATIVE)
     - AO INTENSITY (`mcla_gpu_ao_intensity`) (NATIVE)
-    - FRAME GENERATION (`mcla_gpu_frame_generation`), FRAME GEN MULTIPLIER (`mcla_gpu_frame_generation_multiplier`), FRAME GEN FPS LIMIT (`mcla_gpu_frame_generation_fps_limit`) (NATIVE)
-  - GRAPHICS QUALITY (NATIVE)
-    - SHADOW DETAIL (`mcla_gpu_shadow_resolution`)
-    - SHADOW FILTER (`mcla_gpu_shadow_filter`)
-    - CONTACT SHADOWS (`mcla_gpu_contact_shadows`)
-    - TRAFFIC SHADOWS (`mcla_gpu_traffic_shadows`)
+    - BOUNCE LIGHT (`mcla_gpu_ssgi`) (NATIVE)
+    - BOUNCE LIGHT STRENGTH (`mcla_gpu_ssgi_intensity`) (NATIVE)
+    - SUN SHAFTS (`mcla_gpu_sun_shafts`) (NATIVE)
+  - REFLECTIONS (NATIVE)
     - ROAD REFLECTIONS (`mcla_gpu_reflection_resolution`)
     - CAR REFLECTIONS (`mcla_gpu_env_resolution`)
-    - CAR SELF-REFLECTIONS (`mcla_gpu_car_selfrefl`)
-    - SUN SHAFTS (`mcla_gpu_sun_shafts`)
-    - BOUNCE LIGHT (`mcla_gpu_ssgi`)
-    - BOUNCE LIGHT STRENGTH (`mcla_gpu_ssgi_intensity`)
-    - COMPARE KEY (`mcla_compare_effect`): which effect the F1 key flicks
-  - PERFORMANCE
-    - RENDERING
-      - SHADOWS (`perf_no_shadows`)
-      - DEPTH OF FIELD (`disable_dof`)
-      - NVIDIA REFLEX or AMD ANTI-LAG 2 (`mcla_gpu_low_latency`), by graphics card (NATIVE)
-    - WORLD DENSITY
-      - TRAFFIC RANGE (`traffic_unspawn_dist`)
-      - PEDESTRIANS (`ped_density_scale`)
-      - PARKED CARS (`parked_car_scale`)
-      - PROP DRAW DIST (`global_max_draw_distance`)
-    - LOD AND FOLIAGE
-      - FOLIAGE SHADOWS (`disable_imposter_shadows`)
-      - TRAFFIC LOD (`lod_traffic_scale`)
-      - CITY LOD (`lod_city_scale`): AUTO, 0.5X, 1X, 1.5X, 2X
-  - TEXTURE MODS (NATIVE)
-    - TEXTURE MODS (`texture_mods`)
+    - CAR SELF-REFLECTIONS (`mcla_gpu_car_selfrefl`, `mcla_gpu_car_selfrefl_rt`): AUTO, OFF, ON, RAY TRACED (RAY TRACED is listed only where the graphics card can ray trace)
+  - WORLD DETAIL
+    - TRAFFIC RANGE (`traffic_unspawn_dist`)
+    - PEDESTRIANS (`ped_density_scale`)
+    - PARKED CARS (`parked_car_scale`)
+    - PROP DRAW DIST (`global_max_draw_distance`)
+    - FOLIAGE SHADOWS (`disable_imposter_shadows`)
+    - TRAFFIC LOD (`lod_traffic_scale`)
+    - CITY LOD (`lod_city_scale`): AUTO, 0.5X, 1X, 1.5X, 2X
 - GAMEPLAY
   - CAMERA
-    - MOTION BLUR (`disable_motion_blur`)
     - CHASE CAMERA
       - CAM SMOOTH FACTOR (`chase_cam_smoothing_factor`)
       - CAMERA SHAKE (`camera_shake_scale`)
@@ -164,6 +161,7 @@ The renderer and the graphics API are not in the menus any more: the launcher's 
 - EXTRAS
   - CUTSCENES
     - CUTSCENE (`cutscene_replay`)
+  - TEXTURE MODS (`texture_mods`) (NATIVE)
   - EXTRA VINYL LAYERS (`extra_vinyl_layers`)
   - NO 8 PLAYER LIMITS (`net_lift_big_session_limits`)
   - START GARAGE (`start_garage`)
@@ -180,11 +178,11 @@ Rows without a cvar:
 
 | Menu | Row | Effect | Source |
 |---|---|---|---|
-| GRAPHICS > TEXTURE MODS | Dump textures, Reload texture mods | Actions. Reload is the same as setting `texture_reload`. See [Texture Modding](Texture-Modding). | `src/mc_engine/menus/pause_menu.cpp` |
 | GAMEPLAY > CARBON FIBER | HOOD, TRUNK, DOORS, ROOF, BUMPERS, FENDERS & SKIRTS, SPOILER, GRILL & INTERCOOLER | Flip a bit in the customization data of the car being driven. | `src/mc_engine/menus/pause_menu.cpp` |
 | EXTRAS > CUTSCENES | Play | Action; plays the chosen `cutscene_replay` cutscene. | `src/mc_engine/menus/pause_menu.cpp` |
 | DEBUG > FIXES | Reset | Puts the debug settings back to their defaults. | `src/mc_engine/menus/debug_menu_pages.cpp` |
 | DEBUG > TOOLS | Open the settings panel (F4), telemetry card (F3) | Open the overlays. | `src/mc_engine/menus/debug_menu_pages.cpp` |
+| DEBUG > TOOLS | DUMP SCENE TEXTURES, RELOAD TEXTURE MODS | Actions (NATIVE renderer). Reload is the same as setting `texture_reload`. See [Texture Modding](Texture-Modding). | `src/mc_engine/menus/debug_menu_pages.cpp` |
 | DEBUG > INFO | Show changed, Copy launch args, Reset | List the debug settings not at their default in the log, put their launch arguments on the clipboard, put them back to default. | `src/mc_engine/menus/debug_menu_pages.cpp` |
 | QUIT | Yes, No, Restart | Close the game (the cursor starts on No), or restart it. | `src/mc_engine/menus/pause_menu.cpp` |
 
@@ -232,7 +230,7 @@ These are registered by the ReXGlue SDK, not by code here, so type, default and 
 | `fullscreen` | menu: GRAPHICS > DISPLAY > DISPLAY MODE | Boolean; the DISPLAY MODE row sets it together with `fullscreen_exclusive`. |
 | `vsync` | debug menu: RENDERING > XENIA VSYNC (XENIA renderer); `MCLA_VSYNC` | Boolean. The Plume renderer's VSYNC row is `mcla_gpu_vsync`. |
 | `resolution` | menu: GRAPHICS > DISPLAY > RESOLUTION | Steps: `""` (DEFAULT), `720p`, `1080p`, `1440p`, `4k`, from `src/mc_engine/menus/pause_menu.cpp`. |
-| `resolution_scale` | menu: GRAPHICS > DISPLAY > RENDER SCALE (XENIA renderer only) | Steps: 1.0, 2.0, 3.0, 4.0. |
+| `resolution_scale` | menu: GRAPHICS > UPSCALING > RENDER SCALE (XENIA renderer only) | Steps: 1.0, 2.0, 3.0, 4.0. |
 | `graphics_backend` | debug menu (tagged debug-only); launcher; `--graphics_backend` | `auto`, `d3d12` or `vulkan`. Restart-only. Not in the normal menus. |
 | `present_effect` | debug menu (tagged debug-only) | The SDK presenter's effect, XENIA renderer only. Not in the normal menus. |
 | `present_fsr_quality_mode` | debug menu (tagged debug-only) | XENIA renderer only. |
@@ -260,10 +258,10 @@ Types, defaults and ranges below are copied from the registration macros. Where 
 | `dbg_print` | bool | `false` | - | toml / CLI | Enable DbgPrint console outputs. Needs a restart. Debug only. | `src/mc_engine/hooks/diagnostics.cpp` |
 | `real_frame_delta` | bool | `true` | - | debug menu: FIXES > REAL FRAME DELTA; toml / CLI | Feeds the simulation the measured frame time instead of the engine's fixed 30 Hz timestep, and unlocks presentation from every-other-vblank. Required for correct physics, camera and traffic above 30 FPS. This is NOT a frame rate cap - see fps_limit for that. Debug only. | `src/mc_engine/hooks/frame_timing.cpp` |
 | `intro_original_speed` | bool | `true` | - | menu: RECOMP SETTINGS > ORIGINAL INTRO SPEED; toml / CLI | Present the start-up legal screens and logos 30 times a second, as the console does. They are drawn by a loop that never runs the engine timer, so fps_limit never reached them and they played as fast as the host could present. The screens play before the pause menu can be opened, so a change made there is seen at the next start. | `src/mc_engine/hooks/frame_timing.cpp` |
-| `disable_motion_blur` | bool | `false` | - | menu: GAMEPLAY > CAMERA > MOTION BLUR (row shows ON when the value is false); toml / CLI | Disable Motion Blur completely. | `src/mc_engine/hooks/graphics.cpp` |
-| `disable_imposter_shadows` | bool | `true` | - | menu: GRAPHICS > PERFORMANCE > LOD AND FOLIAGE > FOLIAGE SHADOWS (row shows ON when the value is false) (label shows RESTART); toml / CLI | Performance Mode: Foliage won't cast shadows. | `src/mc_engine/hooks/graphics.cpp` |
-| `disable_msaa` | bool | `false` | - | toml / CLI | Disable Anti-Aliasing (MSAA). Needs a restart. | `src/mc_engine/hooks/graphics.cpp` |
-| `disable_dof` | bool | `true` | - | menu: GRAPHICS > PERFORMANCE > RENDERING > DEPTH OF FIELD (row shows ON when the value is false); toml / CLI | Disable Depth of Field (DoF) completely. | `src/mc_engine/hooks/graphics.cpp` |
+| `disable_motion_blur` | bool | `false` | - | menu: GRAPHICS > IMAGE QUALITY > MOTION BLUR (row shows ON when the value is false); toml / CLI | Disable Motion Blur completely. | `src/mc_engine/hooks/graphics.cpp` |
+| `disable_imposter_shadows` | bool | `true` | - | menu: GRAPHICS > WORLD DETAIL > FOLIAGE SHADOWS (row shows ON when the value is false); toml / CLI | Performance Mode: Foliage won't cast shadows. | `src/mc_engine/hooks/graphics.cpp` |
+| `disable_msaa` | bool | `false` | - | menu: GRAPHICS > IMAGE QUALITY > MSAA (XENIA renderer only) (label shows RESTART); toml / CLI | Disable Anti-Aliasing (MSAA). Needs a restart. | `src/mc_engine/hooks/graphics.cpp` |
+| `disable_dof` | bool | `true` | - | menu: GRAPHICS > IMAGE QUALITY > DEPTH OF FIELD (row shows ON when the value is false); toml / CLI | Disable Depth of Field (DoF) completely. | `src/mc_engine/hooks/graphics.cpp` |
 | `aspect_ratio` | string | `auto` | one of `auto`, `16:9`, `16:10`, `21:9`, `32:9` | menu: GRAPHICS > DISPLAY > ASPECT RATIO; toml / CLI | Shape of the picture: auto fills the window at any shape (a 21:9 or 32:9 window gets a wider view, a 16:10, 4:3 or taller one more above and below; the HUD stays 16:9 in the middle), or 16:9, 16:10, 21:9 or 32:9 whatever the window is, with black bars above and below where the window is narrower than that shape and at the sides where it is wider. | `src/mc_engine/hooks/graphics.cpp` |
 | `disable_rubberbanding` | bool | `false` | - | toml / CLI | Disable the computer-controlled opponents RubberBand system outright. Note this also removes MinThrottle, the leash that slows the computer-controlled opponents when it is AHEAD -- so it makes races harder, not fairer. Prefer the rubberband_* scales under MCLA/Difficulty. Needs a restart. Debug only. | `src/mc_engine/hooks/rubberband.cpp` |
 | `break_pairwise_collision` | bool | `false` | - | toml / CLI | Disables pairwise collision resolution. Needs a restart. Debug only. | `src/mc_engine/hooks/vehicle.cpp` |
@@ -292,7 +290,7 @@ Types, defaults and ranges below are copied from the registration macros. Where 
 | `single_tile` | bool | `false` | - | debug menu: PERFORMANCE > SINGLE TILE; toml / CLI | Render the scene in a single predicated-tiling tile instead of two. Halves draw calls and state traffic with MSAA on. Requires the enlarged virtual EDRAM (SDK >= this build). Debug only. | `src/mc_engine/hooks/graphics.cpp` |
 | `submit_on_primary_buffer_end` | bool | `false` | - | toml / CLI | Drive the SDK's d3d12_submit_on_primary_buffer_end. Ends a D3D12 submission at every PM4 primary buffer end instead of batching the frame. Measured ~7% slower on a GTX 1650. With graphics_backend = vulkan the SDK's own vulkan_submit_on_primary_buffer_end (on by default) applies instead; not measured here, so it is left alone. Needs a restart. Debug only. | `src/mc_engine/hooks/graphics.cpp` |
 | `pump_wake_on_demand` | bool | `true` | - | debug menu: PERFORMANCE > FRAME PACING WAKE; toml / CLI | The game's frame-pacing thread (it frees the draw command ring's slots and sleeps out 7 ms a round) comes round at once when the main thread is waiting for a slot, instead of after its Sleep. Lifts the frame rate an uncapped game was held to when a frame takes less than 7 ms; changes nothing under a frame rate cap below that. Needs 4 or more logical processors, and a watchdog on the audio mixer turns it off if the audio runs dry. Off is the game's own Sleep. Debug only. | `src/mc_engine/hooks/pump_wake.cpp` |
-| `perf_no_shadows` | bool | `false` | - | menu: GRAPHICS > PERFORMANCE > RENDERING > SHADOWS; toml / CLI | Drop every real-time shadow render phase. Largest single framerate win; the world loses cast shadows. Applied straight to the renderer's phase enable mask, so it takes effect immediately. | `src/mc_engine/hooks/render_phases.cpp` |
+| `perf_no_shadows` | bool | `false` | - | menu: GRAPHICS > LIGHTING AND SHADOWS > SHADOWS; toml / CLI | Drop every real-time shadow render phase. Largest single framerate win; the world loses cast shadows. Applied straight to the renderer's phase enable mask, so it takes effect immediately. | `src/mc_engine/hooks/render_phases.cpp` |
 | `perf_shadow_phase_bits` | string | `0x65E0` | - | debug menu: PERFORMANCE > SHADOW PHASES; toml / CLI | Render phase bits perf_no_shadows clears in renderer+448 (hex). 0x65E0 = sun cascades (0x61E0, what the game's own 'noshadows' clears) plus the night/blend shadow phase 0x400 that it misses. 0x400 alone isolates the night path. Debug only. | `src/mc_engine/hooks/render_phases.cpp` |
 | `perf_no_race_shadows` | bool | `false` | - | toml / CLI | Drop the shadow pass during races only (dev switch 'noraceshadows'). Needs a restart. Debug only. | `src/mc_engine/hooks/render_phases.cpp` |
 | `perf_fast_vehicle_shadows` | bool | `false` | - | debug menu: PERFORMANCE > CHEAP CAR SHADOW; toml / CLI | Draw cars into the shadow passes with less detail (dev switch 'fastVehShadows'): the game skips the extra, more detailed draw it adds for each car's shadow. Use instead of perf_no_shadows to keep world shadows. Takes effect at the next frame that draws shadows: no restart. Debug only. | `src/mc_engine/hooks/render_phases.cpp` |
@@ -300,10 +298,10 @@ Types, defaults and ranges below are copied from the registration macros. Where 
 | `perf_no_trees` | bool | `false` | - | debug menu: PERFORMANCE > FOLIAGE; toml / CLI | Skip loading the prop/foliage set (dev switch 'notrees'). Last resort. Applies on the next district load. Debug only. | `src/mc_engine/hooks/render_phases.cpp` |
 | `perf_no_fullscreen_blur` | bool | `false` | - | toml / CLI | Skip the full-screen blur pass (dev switch 'nofsblur'). Applies at the next start of the game. Needs a restart. Debug only. | `src/mc_engine/hooks/render_phases.cpp` |
 | `enable_ambient_tuning` | bool | `true` | - | toml / CLI | Enable ambient traffic and pedestrian density tuning. Debug only. | `src/mc_engine/hooks/world_tuning.cpp` |
-| `traffic_unspawn_dist` | double | `250.0` | 100.0 to 600.0 | menu: GRAPHICS > PERFORMANCE > WORLD DENSITY > TRAFFIC RANGE; steps: 100.0, 150.0, 200.0, 250.0, 300.0, 400.0, 500.0, 600.0; toml / CLI | Traffic vehicle unspawn radius in meters (default 400.0, lower = higher FPS in city). | `src/mc_engine/hooks/world_tuning.cpp` |
-| `ped_density_scale` | double | `0.5` | 0.0 to 2.0 | menu: GRAPHICS > PERFORMANCE > WORLD DENSITY > PEDESTRIANS; steps: 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0; toml / CLI | Pedestrian density scale multiplier (0.0 = none, 0.5 = half, 1.0 = full). | `src/mc_engine/hooks/world_tuning.cpp` |
-| `parked_car_scale` | double | `0.5` | 0.0 to 2.0 | menu: GRAPHICS > PERFORMANCE > WORLD DENSITY > PARKED CARS; steps: 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0; toml / CLI | Parked car density scale multiplier (0.0 = none, 0.5 = half, 1.0 = full). | `src/mc_engine/hooks/world_tuning.cpp` |
-| `global_max_draw_distance` | double | `0.0` | 0.0 to 6000.0 | menu: GRAPHICS > PERFORMANCE > WORLD DENSITY > PROP DRAW DIST; steps: STOCK, 250.0, 500.0, 1000.0, 1500.0, 2000.0, 3000.0, 4000.0; toml / CLI | fragTuneStruct::GlobalMaxDrawingDistance -- draw distance for breakable props (poles, signs, fences). 0 = keep the tune file's value (3000); the engine's own constructor default is 250. | `src/mc_engine/hooks/world_tuning.cpp` |
+| `traffic_unspawn_dist` | double | `250.0` | 100.0 to 600.0 | menu: GRAPHICS > WORLD DETAIL > TRAFFIC RANGE; steps: 100.0, 150.0, 200.0, 250.0, 300.0, 400.0, 500.0, 600.0; toml / CLI | Traffic vehicle unspawn radius in meters (default 400.0, lower = higher FPS in city). | `src/mc_engine/hooks/world_tuning.cpp` |
+| `ped_density_scale` | double | `0.5` | 0.0 to 2.0 | menu: GRAPHICS > WORLD DETAIL > PEDESTRIANS; steps: 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0; toml / CLI | Pedestrian density scale multiplier (0.0 = none, 0.5 = half, 1.0 = full). | `src/mc_engine/hooks/world_tuning.cpp` |
+| `parked_car_scale` | double | `0.5` | 0.0 to 2.0 | menu: GRAPHICS > WORLD DETAIL > PARKED CARS; steps: 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0; toml / CLI | Parked car density scale multiplier (0.0 = none, 0.5 = half, 1.0 = full). | `src/mc_engine/hooks/world_tuning.cpp` |
+| `global_max_draw_distance` | double | `0.0` | 0.0 to 6000.0 | menu: GRAPHICS > WORLD DETAIL > PROP DRAW DIST; steps: STOCK, 250.0, 500.0, 1000.0, 1500.0, 2000.0, 3000.0, 4000.0; toml / CLI | fragTuneStruct::GlobalMaxDrawingDistance -- draw distance for breakable props (poles, signs, fences). 0 = keep the tune file's value (3000); the engine's own constructor default is 250. | `src/mc_engine/hooks/world_tuning.cpp` |
 | `breaking_frame_rate_limit` | double | `0.0` | 0.0 to 120.0 | debug menu: PERFORMANCE > BREAK FPS FLOOR; toml / CLI | fragTuneStruct::BreakingFrameRateLimit -- framerate floor under which the engine stops spawning new fragment breaks. 0 = keep the tune file's value (10); the engine's own constructor default is 30. Debug only. | `src/mc_engine/hooks/world_tuning.cpp` |
 | `frame_pacing` | int32 | `1` | 0 to 1 | debug menu: FIXES > FRAME PACING; toml / CLI | 1: every frame stays on screen for exactly the time step the game simulated it with -- the renderer holds a frame that is ready early until its planned time, and the game steps by the planned interval. Stops the camera's back-and-forth jumps when the game does not hold the FPS LIMIT, for a few milliseconds of latency. 0: the step is the measured frame time and frames are shown when ready, as before. Needs the Plume renderer, and is idle with mcla_gpu_vsync. Debug only. | `src/mc_engine/hooks/frame_pacing.cpp` |
 | `lzx_native` | bool | `true` | - | toml / CLI | Decompress the game's streamed resources (LZX) with native code instead of the recompiled XMemDecompressStream. The first streams are decoded by both and compared; any difference switches the native decoder off for the rest of the session. Read at start. Needs a restart. Debug only. | `src/mc_engine/hooks/lzx_native.cpp` |
@@ -312,8 +310,8 @@ Types, defaults and ranges below are copied from the registration macros. Where 
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
-| `lod_traffic_scale` | double | `1.0` | 0.1 to 10.0 | menu: GRAPHICS > PERFORMANCE > LOD AND FOLIAGE > TRAFFIC LOD; steps: 0.1, 0.5, 1.0, 2.0, 5.0, 10.0; toml / CLI | How far away traffic cars keep their detailed models. 1.0 is the original distance; higher keeps the detail longer and costs speed, lower switches to simpler models sooner (0.1 to 10). | `src/mc_engine/hooks/graphics.cpp` |
-| `lod_city_scale` | double | `0.0` | 0.0 to 10.0 | menu: GRAPHICS > PERFORMANCE > LOD AND FOLIAGE > CITY LOD; steps: 0.1, 0.5, 1.0, 2.0, 5.0, 10.0; toml / CLI | How far away buildings and other city scenery keep their detail, as a multiple of the original distance. 0 (auto, the default) is 2.0 on a mid-range or high-end graphics card and 1.0 (the original) on integrated graphics. 2.0 shows every loaded part of the city in full detail, so higher adds nothing and costs memory and speed; lower simplifies it sooner (0.1 to 10; the menu has auto, 0.5, 1, 1.5 and 2). | `src/mc_engine/hooks/graphics.cpp` |
+| `lod_traffic_scale` | double | `1.0` | 0.1 to 10.0 | menu: GRAPHICS > WORLD DETAIL > TRAFFIC LOD; steps: 0.1, 0.5, 1.0, 2.0, 5.0, 10.0; toml / CLI | How far away traffic cars keep their detailed models. 1.0 is the original distance; higher keeps the detail longer and costs speed, lower switches to simpler models sooner (0.1 to 10). | `src/mc_engine/hooks/graphics.cpp` |
+| `lod_city_scale` | double | `0.0` | 0.0 to 10.0 | menu: GRAPHICS > WORLD DETAIL > CITY LOD; steps: 0.1, 0.5, 1.0, 2.0, 5.0, 10.0; toml / CLI | How far away buildings and other city scenery keep their detail, as a multiple of the original distance. 0 (auto, the default) is 2.0 on a mid-range or high-end graphics card and 1.0 (the original) on integrated graphics. 2.0 shows every loaded part of the city in full detail, so higher adds nothing and costs memory and speed; lower simplifies it sooner (0.1 to 10; the menu has auto, 0.5, 1, 1.5 and 2). | `src/mc_engine/hooks/graphics.cpp` |
 
 ### `Graphics` (1)
 
@@ -331,7 +329,7 @@ Types, defaults and ranges below are copied from the registration macros. Where 
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
-| `texture_mods` | bool | `true` | - | menu: GRAPHICS > TEXTURE MODS > TEXTURE MODS; toml / CLI | Use the texture mods (`<mods>/<Mod>/textures_replace/`). False shows the game's own textures; changing it re-indexes the mods at the start of the next frame. | `src/gpu/textures.cpp` |
+| `texture_mods` | bool | `true` | - | menu: EXTRAS > TEXTURE MODS; toml / CLI | Use the texture mods (`<mods>/<Mod>/textures_replace/`). False shows the game's own textures; changing it re-indexes the mods at the start of the next frame. | `src/gpu/textures.cpp` |
 | `texture_reload` | bool | `false` | - | toml / CLI | Set to true to reload the texture mods (`<mods>/<Mod>/textures_replace/`) at the start of the next frame, the same as RELOAD TEXTURE MODS in the pause menu. It clears itself afterwards. Debug only. | `src/gpu/textures.cpp` |
 
 ### `UI/Window` (1)
@@ -566,7 +564,7 @@ Types, defaults and ranges below are copied from the registration macros. Where 
 | `ui_countdown_fix` | bool | `true` | - | debug menu: FIXES > COUNTDOWN FIX; toml / CLI | Keep the race countdown (3, 2, 1, GO) in time when the HUD's gauge movie steps less often than the game updates (HUDGAUGE or '*' in ui_movie_pacing, or ui_interpolate on). Debug only. | `src/mc_engine/hooks/ui.cpp` |
 | `ui_input_repeat_30hz` | bool | `true` | - | debug menu: FIXES > MENU KEY REPEAT; toml / CLI | Menu cursor auto-repeat at the console's pace. The game repeats a held direction or button by counting frames -- the first repeat after 7, then one every 6 -- which on the 360 meant 233 ms and then 200 ms. Debug only. | `src/mc_engine/hooks/ui.cpp` |
 | `ui_advance_on_input` | bool | `true` | - | debug menu: FIXES > MENU INPUT; toml / CLI | Menus answer a key press on the update it arrives in. A menu movie paced to 30 steps a second (ui_movie_pacing) would otherwise show the highlight moving up to 33 ms after the press, 17 ms on average. Debug only. | `src/mc_engine/hooks/ui.cpp` |
-| `ui_interpolate` | bool | `true` | - | menu: GRAPHICS > DISPLAY > SMOOTH UI; toml / CLI | Smooth UI. Every UI movie (menus, pop-ups, map panels and the HUD) steps at the console's 30 a second, so they run at the console's speed at any frame rate, and what moved in the last step is drawn between where it was and where it is: needles, the song ticker, the menus' lists and highlights, page changes and fades glide instead of stepping. The picture is one step (up to 33 ms) behind the game; nothing is blended below about 47 FPS. Off, only the movies named in ui_movie_pacing step at 30 a second and nothing is blended. | `src/mc_engine/hooks/ui_smooth.cpp` |
+| `ui_interpolate` | bool | `true` | - | debug menu: FIXES > SMOOTH UI; toml / CLI | Smooth UI. Every UI movie (menus, pop-ups, map panels and the HUD) steps at the console's 30 a second, so they run at the console's speed at any frame rate, and what moved in the last step is drawn between where it was and where it is: needles, the song ticker, the menus' lists and highlights, page changes and fades glide instead of stepping. The picture is one step (up to 33 ms) behind the game; nothing is blended below about 47 FPS. Off, only the movies named in ui_movie_pacing step at 30 a second and nothing is blended. A developer switch (the hidden debug menu's FIXES page): it is on for everyone and is never saved. Debug only. | `src/mc_engine/hooks/ui_smooth.cpp` |
 | `ui_interpolate_camera` | bool | `true` | - | debug menu: FIXES > SMOOTH MENU 3D; toml / CLI | With ui_interpolate: also draw the pause menu's 3D between the movie's last two steps: the camera that swings in when the menu opens, between its pages and out again, and the place, size and turn of the 3D panels. Off leaves them in 30 Hz steps. Debug only. | `src/mc_engine/hooks/ui_smooth.cpp` |
 | `ui_theme_accent` | string | `""` | - | menu: INTERFACE > UI > MENU BLUE; toml / CLI | Replaces the blue/teal that every menu uses (selection bar, highlights, arrows) with this color, as RRGGBB hex. Empty keeps the game's own. Shades of the original keep their brightness relative to it. | `src/mc_engine/hooks/ui_theme.cpp` |
 | `ui_theme_title` | string | `""` | - | menu: INTERFACE > UI > TITLES AND GLOBE; toml / CLI | Replaces the yellow of the menu titles and the spinning globe, as RRGGBB hex. Empty keeps the game's own. | `src/mc_engine/hooks/ui_theme.cpp` |

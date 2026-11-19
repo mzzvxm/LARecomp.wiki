@@ -92,10 +92,11 @@ Non-Release builds log at `trace` by default, which the README describes as enou
 | F6 (`bind_server_browser`) | Server browser. See [Online Play](Online-Play). | `src/mc_engine/online/server_browser/browser_ui.cpp` |
 | F8 (`bind_identity`) | Online identity window. See [Online Play](Online-Play). | `src/mc_engine/online/identity/identity_ui.cpp` |
 | F9 (`bind_map_warp`) | Warp to a mod's warp point and back. See [Map Mods](Map-Mods). | `src/mc_engine/gameplay/map_warp.cpp` |
-| F1 (`bind_mcla_compare`) | Compare key (Plume renderer): flips the effect chosen in GRAPHICS QUALITY > COMPARE KEY the other way than your setting has it, with a label at the top of the screen; press again to go back. Nothing is saved. | `src/mc_engine/display/effect_compare.cpp` |
+| F1 (`bind_mcla_compare`) | Compare key (Plume renderer), a developer tool: only in builds made with the CMake option `LARECOMP_DEV_TOOLS=ON` (off by default, so not in a release). Flips the effect selected with F12 the other way than your setting has it, with a label at the top of the screen; press again to go back. Nothing is saved. See [Debug Options](Debug-Options#compare-keys-in-developer-builds). | `src/mc_engine/display/effect_compare.cpp` |
 | F2 (`bind_gpu_texture_dump`) | Dump the textures of the next frame (Plume renderer). See [Texture Modding](Texture-Modding). | `src/gpu/renderer.cpp` |
 | F10 (`bind_gpu_trace_next`) | Write a raw trace of the next guest frame (Plume renderer). | `src/gpu/renderer.cpp` |
 | F11 (`bind_gpu_renderdoc_capture`) | Capture the next frame with RenderDoc (Plume renderer). | `src/gpu/renderer.cpp` |
+| F12 (`bind_mcla_compare_next`) | Developer builds only (`LARECOMP_DEV_TOOLS=ON`): selects the next effect for the compare key (bounce light, contact shadows, sun shafts, ambient occlusion, shadow filter, self-reflections, then the first again), with a label at the top of the screen. | `src/mc_engine/display/effect_compare.cpp` |
 
 The README and `documentation/RUNNING.md` describe the pause menu as Start or Escape, then Options. The tab list in those files predates the current menu; use [Settings Reference](Settings-Reference#pause-menu-layout) for the layout in the source.
 

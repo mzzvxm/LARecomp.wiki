@@ -8,13 +8,13 @@ Texture mods need the NATIVE renderer (the Plume renderer). The pause menu row T
 
 | Option | Where | Default | Effect | Source |
 |---|---|---|---|---|
-| `texture_mods` | menu: GRAPHICS > TEXTURE MODS > TEXTURE MODS; toml / CLI | `true` | Use replacements. Setting it false shows the game's own textures; a change re-indexes the folders at the start of the next frame. | `src/gpu/textures.cpp` |
+| `texture_mods` | menu: EXTRAS > TEXTURE MODS; toml / CLI | `true` | Use replacements. Setting it false shows the game's own textures; a change re-indexes the folders at the start of the next frame. | `src/gpu/textures.cpp` |
 | `texture_reload` | toml / CLI; same as the RELOAD TEXTURE MODS menu row | `false` | Set true to re-index the replacement folders at the start of the next frame. It resets itself afterwards. | `src/gpu/textures.cpp` |
 | `mcla_gpu_texture_dump` | toml / CLI | `false` | Write every texture the renderer uploads, once per texture per session. | `src/gpu/textures.cpp` |
 | `bind_gpu_texture_dump` | key F2 | F2 | Dump the textures of the next frame only. | `src/gpu/renderer.cpp` |
 | `larecomp_texture_folder` | toml / CLI | `""` | Folder for the helper dump in `src/mc_engine/core/texture_dump.cpp`. Empty means `textures_dump/` in the mod folder. A relative path is taken from the executable folder. The old value `textures` is treated as empty. | `src/mc_engine/core/texture_dump.cpp` |
 
-The menu also has two action rows: DUMP SCENE TEXTURES dumps every texture the renderer currently holds, not only the next frame's (`src/mc_engine/menus/pause_menu.cpp`), and RELOAD TEXTURE MODS re-indexes the replacement folders.
+The hidden DEBUG menu's TOOLS page also has two action rows (`src/mc_engine/menus/debug_menu_pages.cpp`): DUMP SCENE TEXTURES dumps every texture the renderer currently holds, not only the next frame's (`src/mc_engine/menus/pause_menu.cpp`), and RELOAD TEXTURE MODS re-indexes the replacement folders.
 
 ## Folders
 
