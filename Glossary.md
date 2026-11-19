@@ -15,7 +15,7 @@ Terms as this project uses them. Each entry names where the meaning is stated.
 | cvar | A named setting registered by code, settable in the pause menu, on the command line (`--name=value`) or in `larecomp.toml`. | README, [Settings Reference](Settings-Reference) |
 | `larecomp.toml` | The saved settings file. Flat `key = value` lines; the game edits only the lines it changes. | `src/mc_engine/core/config_save.cpp` |
 | Hot reload / restart-only | A cvar's lifecycle: hot-reloadable cvars change while the game runs; restart-only cvars take effect on the next launch. | cvar registrations |
-| Pause menu | In-game menu: Options, then the Settings tab, with the hubs RECOMP SETTINGS, GRAPHICS, GAMEPLAY, INTERFACE and EXTRAS. | `src/mc_engine/menus/pause_menu.cpp` |
+| Pause menu | In-game menu: Options, then the Settings tab, with the hubs RECOMP SETTINGS, GRAPHICS, GAMEPLAY, CONTROLLER, INTERFACE and EXTRAS. | `src/mc_engine/menus/pause_menu.cpp` |
 | Real frame delta | `real_frame_delta`: feed the simulation the measured frame time instead of the fixed 30 Hz timestep. Not a frame rate cap. | README |
 | FPS limit | `fps_limit`: the wall-clock frame cap. 0 is uncapped. | README, `src/mc_engine/hooks/frame_timing.cpp` |
 | Hitch clamp | Cap on how far one frame can advance the clock (`MCLA_MAX_FRAME_MS`, default 125 ms, 16 to 1000). | README |

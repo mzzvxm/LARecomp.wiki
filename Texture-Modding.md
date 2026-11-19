@@ -9,7 +9,7 @@ Texture mods need the NATIVE renderer (the Plume renderer). The pause menu row T
 | Option | Where | Default | Effect | Source |
 |---|---|---|---|---|
 | `texture_mods` | menu: EXTRAS > TEXTURE MODS; toml / CLI | `true` | Use replacements. Setting it false shows the game's own textures; a change re-indexes the folders at the start of the next frame. | `src/gpu/textures.cpp` |
-| `texture_reload` | toml / CLI; same as the RELOAD TEXTURE MODS menu row | `false` | Set true to re-index the replacement folders at the start of the next frame. It resets itself afterwards. | `src/gpu/textures.cpp` |
+| `texture_reload` | toml / CLI; same as the RELOAD TEXTURE MODS row on the DEBUG menu's TOOLS page | `false` | Set true to re-index the replacement folders at the start of the next frame. It resets itself afterwards. | `src/gpu/textures.cpp` |
 | `mcla_gpu_texture_dump` | toml / CLI | `false` | Write every texture the renderer uploads, once per texture per session. | `src/gpu/textures.cpp` |
 | `bind_gpu_texture_dump` | key F2 | F2 | Dump the textures of the next frame only. | `src/gpu/renderer.cpp` |
 | `larecomp_texture_folder` | toml / CLI | `""` | Folder for the helper dump in `src/mc_engine/core/texture_dump.cpp`. Empty means `textures_dump/` in the mod folder. A relative path is taken from the executable folder. The old value `textures` is treated as empty. | `src/mc_engine/core/texture_dump.cpp` |
@@ -73,7 +73,7 @@ Refusal reasons seen in the code: `cannot be opened`, `not a DDS file`, `a cube 
 1. Turn on a dump: set `mcla_gpu_texture_dump = true` in `larecomp.toml`, or press F2 for one frame, or use the DUMP SCENE TEXTURES row. Files appear under `<mods>/textures_dump/`.
 2. Edit a copy of the texture and save it as DDS in one of the supported formats, keeping the hash in the file name.
 3. Put it in `<mods>/<Mod>/textures_replace/`.
-4. Reload with the RELOAD TEXTURE MODS row or `texture_reload = true`. No restart is needed.
+4. Reload with the RELOAD TEXTURE MODS row (DEBUG menu, TOOLS page) or `texture_reload = true`. No restart is needed.
 
 Dumps are the game's own art taken from your own copy. They are not part of this repository and should not be redistributed; share only your edited replacements.
 

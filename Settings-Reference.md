@@ -330,7 +330,7 @@ Types, defaults and ranges below are copied from the registration macros. Where 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
 | `texture_mods` | bool | `true` | - | menu: EXTRAS > TEXTURE MODS; toml / CLI | Use the texture mods (`<mods>/<Mod>/textures_replace/`). False shows the game's own textures; changing it re-indexes the mods at the start of the next frame. | `src/gpu/textures.cpp` |
-| `texture_reload` | bool | `false` | - | toml / CLI | Set to true to reload the texture mods (`<mods>/<Mod>/textures_replace/`) at the start of the next frame, the same as RELOAD TEXTURE MODS in the pause menu. It clears itself afterwards. Debug only. | `src/gpu/textures.cpp` |
+| `texture_reload` | bool | `false` | - | toml / CLI | Set to true to reload the texture mods (`<mods>/<Mod>/textures_replace/`) at the start of the next frame, the same as RELOAD TEXTURE MODS on the DEBUG menu's TOOLS page. It clears itself afterwards. Debug only. | `src/gpu/textures.cpp` |
 
 ### `UI/Window` (1)
 
