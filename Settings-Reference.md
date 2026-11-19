@@ -229,7 +229,7 @@ These are registered by the ReXGlue SDK, not by code here, so type, default and 
 |---|---|---|
 | `fullscreen` | menu: GRAPHICS > DISPLAY > DISPLAY MODE | Boolean; the DISPLAY MODE row sets it together with `fullscreen_exclusive`. |
 | `vsync` | debug menu: RENDERING > XENIA VSYNC (XENIA renderer); `MCLA_VSYNC` | Boolean. The Plume renderer's VSYNC row is `mcla_gpu_vsync`. |
-| `resolution` | menu: GRAPHICS > DISPLAY > RESOLUTION | Steps: `""` (DEFAULT), `720p`, `1080p`, `1440p`, `4k`, from `src/mc_engine/menus/pause_menu.cpp`. |
+| `resolution` | menu: GRAPHICS > DISPLAY > RESOLUTION (WINDOWED, BORDERLESS) | The window's size. Steps: `""` (DEFAULT), `720p`, `1080p`, `1440p`, `4k`, from `src/mc_engine/menus/pause_menu.cpp`. FULLSCREEN does not use it: its size is `fullscreen_resolution`. |
 | `resolution_scale` | menu: GRAPHICS > UPSCALING > RENDER SCALE (XENIA renderer only) | Steps: 1.0, 2.0, 3.0, 4.0. |
 | `graphics_backend` | debug menu (tagged debug-only); launcher; `--graphics_backend` | `auto`, `d3d12` or `vulkan`. Restart-only. Not in the normal menus. |
 | `present_effect` | debug menu (tagged debug-only) | The SDK presenter's effect, XENIA renderer only. Not in the normal menus. |
@@ -336,7 +336,8 @@ Types, defaults and ranges below are copied from the registration macros. Where 
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
-| `fullscreen_exclusive` | bool | `false` | - | menu: GRAPHICS > DISPLAY > DISPLAY MODE (EXCLUSIVE); toml / CLI | With fullscreen on: exclusive fullscreen. The display is switched to the size of `resolution` (the nearest mode it lists; the display's own size when `resolution` is empty) while the game has the focus, and put back when the game loses it or closes. Off is borderless fullscreen: a window without a frame the size of the display, the display left as it is. Windows only. | `src/mc_engine/display/display_mode.cpp` |
+| `fullscreen_exclusive` | bool | `false` | - | menu: GRAPHICS > DISPLAY > DISPLAY MODE (EXCLUSIVE); toml / CLI | With fullscreen on: exclusive fullscreen. The display is switched to the size of `fullscreen_resolution` (the nearest mode it lists; the display's own size when it is empty, the default) while the game has the focus, and put back when the game loses it or closes. Off is borderless fullscreen: a window without a frame the size of the display, the display left as it is. Windows only. | `src/mc_engine/display/display_mode.cpp` |
+| `fullscreen_resolution` | string | `""` | `WxH` or empty | menu: GRAPHICS > DISPLAY > RESOLUTION (FULLSCREEN); toml / CLI | With fullscreen and fullscreen_exclusive on: the size the display is switched to (the nearest mode the display lists). Empty, the default: the display's own size, no switch. The window's size is `resolution`, which FULLSCREEN does not use (before, a window's size was taken as the display mode and could put the display in 1280x720). For supersampling, FULLSCREEN is not needed: RENDER SCALE above 100% works in every display mode. Windows only. | `src/mc_engine/display/display_mode.cpp` |
 
 ## Audio
 
