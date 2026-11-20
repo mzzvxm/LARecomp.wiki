@@ -114,3 +114,5 @@ See the troubleshooting table in [Online Play](Online-Play#troubleshooting) and 
 **How do I turn off all mods?** `model_mods = false` for meshes and files, `texture_mods = false` for textures; or switch single mods off in the [Mod Browser](Mod-Browser).
 
 **Which options need a restart?** Rows with a `(RESTART)` suffix in the menu, and cvars marked "Needs a restart" in [Settings Reference](Settings-Reference).
+
+**Why has CAR SELF-REFLECTIONS no RAY TRACED value?** The ray traced car effects need a graphics card with DirectX Raytracing 1.1 (shader model 6.5) on Direct3D 12. On Vulkan (Linux, the Steam Deck, or `--graphics_backend=vulkan`) they wait for Plume's ray query support, and the row has AUTO, OFF and ON. The log's `[gpu] car ray tracing:` line says whether they are available and, if not, why. See [Ray traced car effects](Settings-Renderer-Advanced#ray-traced-car-effects-direct3d-12).

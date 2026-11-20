@@ -16,10 +16,10 @@ Counts, from the rows of the tables below (the `REX_SETTING` rows of `src/settin
 | Startup, saves and text | 9 |
 | Debug and diagnostics | 60 |
 | This page, total | 440 |
-| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 329 |
-| All | 769 |
+| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 346 |
+| All | 786 |
 
-The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 769 (766 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
+The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 786 (783 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
 
 ## How to read the tables
 
@@ -90,7 +90,7 @@ The renderer is not in the menus: the native one is the default, and the hidden 
   - REFLECTIONS (NATIVE)
     - ROAD REFLECTIONS (`mcla_gpu_reflection_resolution`)
     - CAR REFLECTIONS (`mcla_gpu_env_resolution`)
-    - CAR SELF-REFLECTIONS (`mcla_gpu_car_selfrefl`, `mcla_gpu_car_selfrefl_rt`): AUTO, OFF, ON, RAY TRACED (RAY TRACED is listed only where the graphics card can ray trace)
+    - CAR SELF-REFLECTIONS (`mcla_gpu_car_selfrefl`, `mcla_gpu_car_selfrefl_rt`): AUTO, OFF, ON, RAY TRACED (RAY TRACED is listed only where the graphics card can ray trace: Direct3D 12 with DirectX Raytracing 1.1; on Vulkan it waits for Plume's ray query support). AUTO shows what runs on the PC, AUTO (RAY TRACED), AUTO (ON) or AUTO (OFF); the ray traced version also brings the other cars into the reflection, see [Ray traced car effects](Settings-Renderer-Advanced#ray-traced-car-effects-direct3d-12)
   - WORLD DETAIL
     - TRAFFIC RANGE (`traffic_unspawn_dist`)
     - PEDESTRIANS (`ped_density_scale`)
