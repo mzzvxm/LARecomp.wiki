@@ -16,10 +16,10 @@ Counts, from the rows of the tables below (the `REX_SETTING` rows of `src/settin
 | Startup, saves and text | 9 |
 | Debug and diagnostics | 63 |
 | This page, total | 443 |
-| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 346 |
-| All | 789 |
+| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 360 |
+| All | 803 |
 
-The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 789 (786 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
+The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 803 (800 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
 
 ## How to read the tables
 
@@ -87,6 +87,8 @@ The renderer is not in the menus: the native one is the default, and the hidden 
     - BOUNCE LIGHT (`mcla_gpu_ssgi`) (NATIVE)
     - BOUNCE LIGHT STRENGTH (`mcla_gpu_ssgi_intensity`) (NATIVE)
     - SUN SHAFTS (`mcla_gpu_sun_shafts`) (NATIVE)
+    - HEADLIGHTS (`mcla_gpu_headlights`) (NATIVE): AUTO, OFF, ON; AUTO is ON except on integrated graphics
+    - LIGHT SHADOWS (`mcla_gpu_light_shadows`) (NATIVE): AUTO, OFF, HIGH, ULTRA; the headlights' shadows, grey while HEADLIGHTS is off
   - REFLECTIONS (NATIVE)
     - ROAD REFLECTIONS (`mcla_gpu_reflection_resolution`)
     - CAR REFLECTIONS (`mcla_gpu_env_resolution`)
