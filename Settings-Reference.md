@@ -14,12 +14,12 @@ Counts, from the rows of the tables below (the `REX_SETTING` rows of `src/settin
 | Online | 20 |
 | Mods | 45 |
 | Startup, saves and text | 9 |
-| Debug and diagnostics | 63 |
-| This page, total | 443 |
-| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 360 |
-| All | 803 |
+| Debug and diagnostics | 64 |
+| This page, total | 444 |
+| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 384 |
+| All | 828 |
 
-The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 803 (800 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
+The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 828 (825 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
 
 ## How to read the tables
 
@@ -89,6 +89,7 @@ The renderer is not in the menus: the native one is the default, and the hidden 
     - SUN SHAFTS (`mcla_gpu_sun_shafts`) (NATIVE)
     - HEADLIGHTS (`mcla_gpu_headlights`) (NATIVE): AUTO, OFF, ON; AUTO is ON except on integrated graphics
     - LIGHT SHADOWS (`mcla_gpu_light_shadows`) (NATIVE): AUTO, OFF, HIGH, ULTRA; the headlights' shadows, grey while HEADLIGHTS is off
+    - VOLUMETRIC LIGHT (`mcla_gpu_volumetrics`) (NATIVE): AUTO, OFF, MEDIUM, HIGH, ULTRA; light beams from the street lamps and the headlights; AUTO is OFF on integrated graphics, MEDIUM on a mid-range card and HIGH on a fast one
   - REFLECTIONS (NATIVE)
     - ROAD REFLECTIONS (`mcla_gpu_reflection_resolution`)
     - CAR REFLECTIONS (`mcla_gpu_env_resolution`)
@@ -849,9 +850,11 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `lowcpu_probe` | bool | `false` | - | debug menu: LOGGING > LOW CPU PROBE; toml / CLI | Every 10 s, two lines in the log about a PC with few cores: how late the game's audio callback and its 1 ms clock tick were (counts of gaps over 8, 12 and 20 ms, clock staleness) and the CPU time of the audio worker and the timer-queue thread. Only reads. For crackling sound and stutter when the processor is busy: start the game with it, reproduce the problem, send the log. Debug only. | `src/mc_engine/hooks/lowcpu_probe.cpp` |
 | `lzx_native_check_all` | bool | `false` | - | toml / CLI | Run the recompiled LZX decoder next to the native one for every stream, not only the first few, and compare every call. Slower than either alone: for validating a whole session. Read at start. Needs a restart. Debug only. | `src/mc_engine/hooks/lzx_native.cpp` |
 
-### `MCLA/Cinematic` (44)
+### `MCLA/Cinematic` (45)
 
 The trailer toolkit's scene files (the timeline, cameras and rigs, cars put at named `spot:` places, the Director's command channel) are written up in `documentation/SCENE-AUTHORING.md` in the repository.
+
+The Director panel is the toolkit's window for people. Open it with Ctrl+F12 (the key is `ui.bind.mcla_director`) or with the DEBUG menu's TOOLS > DIRECTOR PANEL row (`mcla_director_panel`); it switches the Director on itself. It is a dock over the picture with a timeline of the scene's keys to drag and six tabs: CAMERA (camera keys by framing, with the free camera), RIGS (sliders), CARS (spawn cars at the crosshair and place them), PATHS (routes to drive or to drop as points), TAKE (the button that records a take) and AGENT (the programs connected to the Director and what they proposed). Every action is a command of the Director and a line of the scene file. Authors of scenes: [documentation/SCENE-AUTHORING.md](https://github.com/mzzvxm/LARecomp/blob/main/documentation/SCENE-AUTHORING.md) in the repository.
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -879,6 +882,7 @@ The trailer toolkit's scene files (the timeline, cameras and rigs, cars put at n
 | `mcla_cin_hud_alpha` | double | `1.0` | 0.0 to 1.0 | debug menu: TOOLS > HUD ALPHA; toml / CLI | TRAILER TOOLKIT: how much of the game's own UI (HUD, map, phone, prompts, gamertags, world icons) the picture shows, from 0 to 1. 1 is the game's frame and costs nothing; 0 is the 3D picture with no UI; in between is a fade. The pause menu, the DEBUG menu, the race pause, the map and the F3 card are never faded. Frames whose UI the renderer cannot keep apart from the picture (loading, movies) show it whole. Plume renderer only. Live; a scene's hud keys write it. Debug only. | `src/mc_engine/cinematic/hud.cpp` |
 | `mcla_director` | bool | `false` | - | toml / CLI | TRAILER TOOLKIT DIRECTOR: the game listens on 127.0.0.1 (loopback only, a token in the info file) for an agent's commands and runs the same commands as the Director panel: transport, scene edits, the free camera, cars, stills, takes (`documentation/DIRECTOR-PROTOCOL.md`). Live: on starts the listener, off stops it. A scene cannot set it. Off: nothing listens and nothing runs. Debug only. | `src/mc_engine/cinematic/director/director_runtime.cpp` |
 | `mcla_director_info` | string | `""` | - | toml / CLI | TRAILER TOOLKIT DIRECTOR: a file name; while the listener is up the game writes director.json there (port, token, pid, slot, scene) so a tool can find it, and removes it at exit. Empty: no file. Debug only. | `src/mc_engine/cinematic/director/director_runtime.cpp` |
+| `mcla_director_panel` | bool | `false` | - | debug menu: TOOLS > DIRECTOR PANEL; toml / CLI | TRAILER TOOLKIT DIRECTOR PANEL (debug): the Director's panel over the picture: a timeline with the scene's keys to drag, the free camera's keys by framing, rigs with sliders, cars to spawn and place, routes to record or drop and edit, the take's render button, and the routes and the camera's path drawn in the world. Every action is a command of the Director and a line of the scene file. Live; the key Ctrl+F12 (ui.bind.mcla_director) flips it. Needs mcla_director (the panel offers to switch it on). Debug only. | `src/mc_engine/ui/director_panel.cpp` |
 | `mcla_director_root` | string | `""` | - | toml / CLI | TRAILER TOOLKIT DIRECTOR: the folder the Director's commands may write to (stills, takes, routes, proposals), as relative paths without '..'. A scene's own folder is always allowed too. Empty: the game's working folder. Debug only. | `src/mc_engine/cinematic/director/director_runtime.cpp` |
 | `mcla_fixed_step_fps` | double | `0.0` | 0.0 to 1000.0 | debug menu: TOOLS > FIXED STEP; toml / CLI | TRAILER TOOLKIT: the game steps by exactly 1 / this many frames a second, whatever the frame takes (the engine timer is given the game's own tick count for it); the FPS limit, the step cap and frame pacing stand aside. No take, no frame gate. 0: off. 10 to 1000. Debug only. | `src/mc_engine/cinematic/capture_mode.cpp` |
 | `mcla_freecam` | bool | `false` | - | debug menu: TOOLS > TRAILER FREE CAMERA; toml / CLI | TRAILER TOOLKIT: the free camera. The pad flies the camera (left stick moves, right stick looks, triggers up and down, LB and RB tilt, D-pad zooms and sets the speed, a stick click is fast or slow) and the game gets no pad input but Start, so the car does not drive. Back + A records the flight, Back + X is home. Off: the game's own camera. Debug only. | `src/mc_engine/cinematic/freecam_runtime.cpp` |
