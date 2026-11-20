@@ -8,14 +8,15 @@ From the README:
 
 | Item | Requirement |
 |---|---|
-| SDK | ReXGlue SDK 0.10.0 |
+| SDK | ReXGlue SDK 0.11.0 (LAR-RXSDK, branch LARecomp). A prebuilt SDK needs nothing more; building the SDK from source needs a Vulkan SDK 1.4.313 or newer. |
 | Build tools | CMake 3.25 or newer, Clang (LLVM or Visual Studio), Ninja. MSVC does not build the project. |
 | Game data | Your own copy of the game. The repository ships none. |
-| Platform | Windows x86-64 is the target. `LARECOMP_GPU` (the Plume renderer) defaults to ON on Windows and OFF elsewhere (`CMakeLists.txt`). |
+| Platform | Windows x86-64 is the target; Linux x86-64 and the Steam Deck run through Vulkan. `LARECOMP_GPU` (the Plume renderer) defaults to ON (`CMakeLists.txt`). |
+| Linux and the Steam Deck | A Vulkan driver. A game installed with the LARecomp launcher is built with the launcher's build kit, which brings its own C++ library (libc++), so it needs no particular libstdc++. A build made with the system's compiler (by hand, or by the launcher where its kit cannot start) links the system's libstdc++, which must be version 13 or newer (SteamOS 3.5+, Ubuntu 24.04+, Fedora 39+, Arch kept up to date; the README's "Linux and the Steam Deck" lists them): an older system refuses to start and the terminal shows a `GLIBCXX_3.4.31 not found` line. Online play is not available on Linux yet. |
 
 ## Game data folder
 
-LARecomp needs a folder holding `default.xex` and at least one of `xarchive_cache.rpf`, `xarchive_audio.rpf`, `xarchive_audlo.rpf` (`src/larecomp_app.h`). A half-finished install is rejected.
+LARecomp needs a folder holding `default.xex` and at least one of `xarchive_cache.rpf`, `xarchive_audio.rpf`, `xarchive_audlo.rpf` (`src/larecomp_app.cpp`). A half-finished install is rejected.
 
 Lookup order at startup:
 
@@ -44,9 +45,7 @@ The ISO install wizard and the other dialogs are ImGui windows drawn before the 
 |---|---|---|
 | `larecomp.toml` | Saved settings. Flat `key = value` lines. | `src/mc_engine/core/config_save.cpp`, README |
 | `logs/larecomp_NNN.log` | Rolling main log. | `documentation/RUNNING.md` |
-| `logs/effective_config.txt` | Cvar values that took effect, rewritten each launch. Check it first when a setting appears to do nothing. | `src/larecomp_app.h`, README |
-| `stubs.txt` | Unregistered guest addresses hit at runtime. | `documentation/RUNNING.md` |
-| User data root | Saves, shader cache, achievements. Defaults to a `larecomp` folder under the user's Documents. If that cannot be written, data moves to a `larecomp` folder under the local application data folder, existing saves are copied, and a `.moved_from_documents` marker keeps it there. Setting `user_data_root` overrides the choice. | `src/larecomp_app.h` |
+| User data root | Saves, shader cache, achievements. Defaults to a `larecomp` folder under the user's Documents. If that cannot be written, data moves to a `larecomp` folder under the local application data folder, existing saves are copied, and a `.moved_from_documents` marker keeps it there. Setting `user_data_root` (`app.user_root`) overrides the choice. | `src/larecomp_app.cpp` |
 | `<mod folder>/` | `modloader/`, `mods/` or `models/` beside the executable. See [Mod Loader](Mod-Loader). | `src/mc_engine/modloader/modloader.h` |
 | `debug_options.txt`, `menu_cameras.txt` | Read from the working directory. See [Debug Options](Debug-Options) and [Menu Cameras](Menu-Cameras). | `src/mc_engine/hooks/dev_options.cpp`, `src/mc_engine/camera/menu_camera.cpp` |
 
@@ -59,6 +58,8 @@ Most settings are cvars. A cvar can be set three ways:
 - In `larecomp.toml` beside the executable.
 
 Every user-facing cvar is listed in [Settings Reference](Settings-Reference), with the menu row when one exists.
+
+Names: since 0.11 the SDK's own settings have scoped names (`gpu.vsync`, `ui.fullscreen`, `app.user_root`) and LARecomp's own are `larecomp.<name>`. The names players know still work in the file, on the command line and in the environment (`vsync`, `mcla_gpu_ao`, `--mcla_gpu_ao=...`, `REX_MCLA_GPU_AO`); [Settings Reference](Settings-Reference#sdk-cvars-referenced-by-this-repository) lists the new names.
 
 ### When the game rewrites `larecomp.toml`
 
@@ -86,8 +87,8 @@ Non-Release builds log at `trace` by default, which the README describes as enou
 
 | Key (cvar) | Action | Source |
 |---|---|---|
-| F4 (`bind_mcla_settings`) | Toggle the settings panel. The key is taken from the SDK's `bind_settings` when that is set, otherwise F4. | `src/larecomp_app.h`, `src/mc_engine/ui/settings.cpp` |
-| F3 (`bind_mcla_telemetry`) | Toggle the telemetry overlay. The key is taken from the SDK's `bind_debug_overlay` when that is set, otherwise F3. | `src/larecomp_app.h`, `src/mc_engine/ui/debug_overlay.cpp` |
+| F4 (`bind_mcla_settings`) | Toggle the settings panel. The key is the setting `ui.bind.mcla_settings` (the flat name `bind_mcla_settings` works too), F4 by default. The SDK's own settings overlay is unbound so that it does not take F4. | `src/larecomp_app.cpp`, `src/mc_engine/ui/settings.cpp` |
+| F3 (`bind_mcla_telemetry`) | Toggle the telemetry overlay. The key is the setting `ui.bind.mcla_telemetry` (the flat name `bind_mcla_telemetry` works too), F3 by default. The SDK's own debug overlay is unbound so that it does not take F3. | `src/larecomp_app.cpp`, `src/mc_engine/ui/debug_overlay.cpp` |
 | F5 (`bind_mod_browser`) | Mod browser. See [Mod Browser](Mod-Browser). | `src/mc_engine/modloader/modsbrowser/mod_browser_ui.cpp` |
 | F6 (`bind_server_browser`) | Server browser. See [Online Play](Online-Play). | `src/mc_engine/online/server_browser/browser_ui.cpp` |
 | F8 (`bind_identity`) | Online identity window. See [Online Play](Online-Play). | `src/mc_engine/online/identity/identity_ui.cpp` |

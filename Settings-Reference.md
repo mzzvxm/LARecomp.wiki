@@ -1,25 +1,25 @@
 # Settings Reference
 
-Every cvar registered by code in this repository, plus the environment variables the build reads and the SDK cvars the code refers to. A cvar is one setting; it can be set in the pause menu (when a row exists), on the command line as `--name=value`, or in `larecomp.toml`. How and when the file is rewritten: [Getting Started](Getting-Started#when-the-game-rewrites-larecomptoml).
+Every cvar registered by code in this repository (a `REX_SETTING` row, or a console command), plus the environment variables the build reads and the SDK cvars the code refers to. A cvar is one setting; it can be set in the pause menu (when a row exists), on the command line as `--name=value`, or in `larecomp.toml`. How and when the file is rewritten: [Getting Started](Getting-Started#when-the-game-rewrites-larecomptoml). The names in the tables are the flat names players use in `larecomp.toml`, after `--` and as `REX_<NAME>` in the environment; LARecomp registers each as `larecomp.<name>` (`larecomp.mcla_gpu_ao`), and the SDK reads `REX_LARECOMP_<NAME>` too. The SDK's own settings have scoped names since 0.11 (`gpu.vsync`): see [the table of SDK cvars](#sdk-cvars-referenced-by-this-repository).
 
-Counts, from the registration macros in `src/`:
+Counts, from the rows of the tables below (the `REX_SETTING` rows of `src/settings/generated/` and `src/settings/larecomp_app_settings.h`, and three `REX_COMMAND` entries):
 
 | Page | Cvars |
 |---|---|
-| Graphics and performance | 54 |
+| Graphics and performance | 57 |
 | Audio | 9 |
-| Input (controller, keyboard, wheel) | 98 |
+| Input (controller, keyboard, wheel) | 104 |
 | Camera and HUD | 77 |
 | Gameplay and world | 59 |
 | Online | 20 |
 | Mods | 45 |
 | Startup, saves and text | 9 |
-| Debug and diagnostics | 53 |
-| This page, total | 424 |
-| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 323 |
-| All | 747 |
+| Debug and diagnostics | 60 |
+| This page, total | 440 |
+| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 329 |
+| All | 769 |
 
-The README states "155 settings". The registration macros found in the source number 747; the README figure is not reproduced here.
+The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 769 (766 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
 
 ## How to read the tables
 
@@ -27,11 +27,11 @@ The README states "155 settings". The registration macros found in the source nu
 |---|---|
 | Name | The cvar name, as written in `larecomp.toml` and after `--`. |
 | Type | `bool`, `string`, `double`, `int32`, `uint32`, `uint64`, or `command`. |
-| Default | The default in the registration macro. `""` is an empty string. |
-| Range / values | The `range` or `allowed` list attached to the cvar. `-` means none is declared. A range is not enforced by this wiki; it is what the registration declares. |
+| Default | The default in the `REX_SETTING` row. `""` is an empty string. |
+| Range / values | The `Range` or `Allowed` list of the row. `-` means none is declared. A range is not enforced by this wiki; it is what the row declares. |
 | Where | The pause menu row (path, label, and the values the row steps through) when one exists. `debug menu:` is a row of the hidden DEBUG menu ([below](#debug-menu)). `toml / CLI` means no menu row. |
-| Effect | The description in the registration, shortened. "Needs a restart" marks cvars registered as restart-only. "Debug only." marks cvars tagged `.debug_only()`: a change made while the game runs lasts for that session and is not written to `larecomp.toml`. Cvars registered as hot-reloadable, or with no lifecycle declared, carry no note; the source does not say more about the latter. |
-| Source | The file holding the registration. |
+| Effect | The description in the registration, shortened. "Needs a restart" marks settings with the `kRestart` lifecycle (one with `kStartupOnly` says in its text that it cannot change while the game runs). "Debug only." marks `kDebugOnly` settings: a change made while the game runs lasts for that session and is not written to `larecomp.toml`. A live setting (no lifecycle trait) carries no note. |
+| Source | The file that reads the setting. The rows themselves are in `src/settings/generated/` (by category) and `src/settings/larecomp_app_settings.h`. |
 
 Notes:
 
@@ -45,10 +45,11 @@ Notes:
 
 Opened with Start or Escape, then the SETTINGS tab. The tree below is built from the menu tables in `src/mc_engine/menus/pause_menu.cpp`, `src/mc_engine/menus/upscaling_menu.cpp`, `src/mc_engine/menus/frame_generation_menu.cpp`, `src/mc_engine/menus/display_menu.cpp`, `src/mc_engine/menus/debug_menu_pages.cpp` and `src/mc_engine/camera/camera_look.cpp`, and agrees with `documentation/RUNNING.md`. Rows marked (NATIVE) exist only with the Plume renderer; rows marked (XENIA) only with the other one. The menu lists the rows of the renderer running at launch.
 
-The renderer and the graphics API are not in the menus any more: the launcher's Troubleshooting section sets them, and `--graphics_backend=auto|d3d12|vulkan` works on the command line. The developer switches live on the hidden DEBUG menu (below).
+The renderer is not in the menus: the native one is the default, and the hidden compatibility renderer (the XENIA one) is chosen with `gpu.driver`, which the DEBUG menu's RENDERING > RENDERER row holds (below). The graphics API is not either: the launcher's Troubleshooting section sets it, and `--graphics_backend=auto|d3d12|vulkan` works on the command line. The developer switches live on the hidden DEBUG menu (below).
 
 - RECOMP SETTINGS
   - HIDE MOUSE POINTER (`hide_mouse_pointer`)
+  - MOUSE IN MENUS (`menu_mouse`)
   - ORIGINAL INTRO SPEED (`intro_original_speed`), next start
   - SKIP INTRO VIDEOS (`skip_intro`), next start
 - GRAPHICS
@@ -183,6 +184,7 @@ Rows without a cvar:
 | GAMEPLAY > CARBON FIBER | HOOD, TRUNK, DOORS, ROOF, BUMPERS, FENDERS & SKIRTS, SPOILER, GRILL & INTERCOOLER | Flip a bit in the customization data of the car being driven. | `src/mc_engine/menus/pause_menu.cpp` |
 | EXTRAS > CUTSCENES | Play | Action; plays the chosen `cutscene_replay` cutscene. | `src/mc_engine/menus/pause_menu.cpp` |
 | DEBUG > FIXES | Reset | Puts the debug settings back to their defaults. | `src/mc_engine/menus/debug_menu_pages.cpp` |
+| DEBUG > RENDERING | RENDERER | NATIVE, XENIA D3D12 or XENIA VULKAN: the renderer the next start runs (`gpu.driver`). The row holds the choice; leaving the menu writes `gpu.driver` to `larecomp.toml` and offers RESTART NOW. Grey (`RENDERER (LAUNCH OPTION)`) while `--gpu.driver` or `REX_GPU_DRIVER` is set. The XENIA renderer is the hidden compatibility renderer. | `src/mc_engine/menus/debug_menu_pages.cpp` |
 | DEBUG > TOOLS | Open the settings panel (F4), telemetry card (F3) | Open the overlays. | `src/mc_engine/menus/debug_menu_pages.cpp` |
 | DEBUG > TOOLS | DUMP SCENE TEXTURES, RELOAD TEXTURE MODS | Actions (NATIVE renderer). Reload is the same as setting `texture_reload`. See [Texture Modding](Texture-Modding). | `src/mc_engine/menus/debug_menu_pages.cpp` |
 | DEBUG > INFO | Show changed, Copy launch args, Reset | List the debug settings not at their default in the log, put their launch arguments on the clipboard, put them back to default. | `src/mc_engine/menus/debug_menu_pages.cpp` |
@@ -192,23 +194,23 @@ The README's tab list ("eight tabs": ReXGlue Settings, Recomp Settings, Performa
 
 ## Environment variables
 
-Read from the process environment. Sources: `src/larecomp_app.h`, `src/mc_engine/hooks/frame_timing.cpp`, `documentation/RUNNING.md`.
+Read from the process environment. Sources: `src/larecomp_app.cpp`, `src/mc_engine/hooks/frame_timing.cpp`, `documentation/RUNNING.md`.
 
 | Variable | Default | Effect | Source |
 |---|---|---|---|
 | `REX_LOG_LEVEL` | `trace` on non-Release builds | Log level. Use `warn`. Must be an environment variable. | `documentation/RUNNING.md` |
 | `LARECOMP_LOG_FILE` | automatic | Log file path. | `src/spdlog_console.cpp` |
-| `MCLA_GAME_DATA` | auto-detect | Folder holding `default.xex`. Invalid values are reported and ignored. | `src/larecomp_app.h` |
+| `MCLA_GAME_DATA` | auto-detect | Folder holding `default.xex`. Invalid values are reported and ignored. | `src/larecomp_app.cpp` |
 | `LARECOMP_INSTALL_ISO` | unset | Path of an ISO to install unattended. | `src/isoinstaller/larecomp_iso_installer.cpp` |
 | `MCLA_FPS_CAP` | unset | Overrides the `fps_limit` cvar. Read once at startup. | `src/mc_engine/hooks/frame_timing.cpp` |
 | `MCLA_MAX_FRAME_MS` | unset | A fixed cap, in ms, on how far one frame can advance the clock after a stall; wins over the `frame_step_cap` cvar. Clamped to 16 to 1000; the cap cannot be turned off. | `src/mc_engine/hooks/frame_timing.cpp` |
 | `MCLA_TIMING_LOG` | off | Frame timing log when set (the README says `1`). | `src/mc_engine/hooks/timing_log.cpp` |
-| `MCLA_TEX_SOFT`, `MCLA_TEX_HARD` | derived from adapter VRAM | Texture cache soft and hard limits in MB. Without them, and when `larecomp.toml` does not set the SDK limits, the hard limit is half the VRAM clamped to 768 to 4096, the soft limit three quarters of that clamped to 384 to 2560; 2048 hard when VRAM cannot be read. | `src/larecomp_app.h` |
-| `MCLA_TEX_RTT` | `64` | Render-to-texture cache limit in MB, unless `larecomp.toml` sets it. | `src/larecomp_app.h` |
-| `MCLA_VSYNC` | `false` | Sets the SDK `vsync` cvar at startup. | `src/larecomp_app.h` |
-| `MCLA_REFRESH_RATE` | `60` | Sets the SDK `video_mode_refresh_rate` at startup. | `src/larecomp_app.h` |
-| `MCLA_ALLOW_INVALID_FETCH` | `true` | Sets the SDK `gpu_allow_invalid_fetch_constants`. | `src/larecomp_app.h` |
-| `MCLA_NO_STUB_SWEEP` | unset | `1` skips the startup stub sweep. | `src/larecomp_app.h` |
+| `MCLA_TEX_SOFT`, `MCLA_TEX_HARD` | derived from adapter VRAM | Texture cache soft and hard limits in MB. Without them, and when `larecomp.toml` does not set the SDK limits, the hard limit is half the VRAM clamped to 768 to 4096, the soft limit three quarters of that clamped to 384 to 2560; 2048 hard when VRAM cannot be read. | `src/larecomp_app.cpp` |
+| `MCLA_TEX_RTT` | `64` | Render-to-texture cache limit in MB, unless `larecomp.toml` sets it. | `src/larecomp_app.cpp` |
+| `MCLA_VSYNC` | `false` | Sets `gpu.vsync` (`vsync`) at startup. | `src/larecomp_app.cpp` |
+| `MCLA_REFRESH_RATE` | `60` | Sets `ui.video_mode_refresh_rate` (`video_mode_refresh_rate`) at startup. | `src/larecomp_app.cpp` |
+| `MCLA_ALLOW_INVALID_FETCH` | `true` | Sets `gpu.xenos.allow_invalid_fetch_constants` (`gpu_allow_invalid_fetch_constants`). | `src/larecomp_app.cpp` |
+| `MCLA_NO_STUB_SWEEP` | unset | Not read any more: the startup stub sweep was dropped with 0.11. The README still lists it. | `src/larecomp_app.cpp` |
 | `MCLA_PROFILE` | unset | `1` enables the guest profiler (same as `guest_profile`). | `src/mc_engine/core/guest_profiler.cpp` |
 | `MCLA_PROFILE_SLOW_MS` | built-in | Slow-frame threshold for the guest profiler; accepted when greater than 0.5 and less than 1000. | `src/mc_engine/core/guest_profiler.cpp` |
 | `MCLA_PROFILE_THREAD` | unset | Thread name filter for the guest profiler. | `src/mc_engine/core/guest_profiler.cpp` |
@@ -227,28 +229,26 @@ Any cvar: `--name=value`. Values from the command line are used for that run onl
 
 These are registered by the ReXGlue SDK, not by code here, so type, default and range are not documented in the source of this repository.
 
-| Name | Where referenced | Notes |
-|---|---|---|
-| `fullscreen` | menu: GRAPHICS > DISPLAY > DISPLAY MODE | Boolean; the DISPLAY MODE row sets it together with `fullscreen_exclusive`. |
-| `vsync` | debug menu: RENDERING > XENIA VSYNC (XENIA renderer); `MCLA_VSYNC` | Boolean. The Plume renderer's VSYNC row is `mcla_gpu_vsync`. |
-| `resolution` | menu: GRAPHICS > DISPLAY > RESOLUTION (WINDOWED, BORDERLESS) | The window's size. Steps: `""` (DEFAULT), `720p`, `1080p`, `1440p`, `4k`, from `src/mc_engine/menus/pause_menu.cpp`. FULLSCREEN does not use it: its size is `fullscreen_resolution`. |
-| `resolution_scale` | menu: GRAPHICS > UPSCALING > RENDER SCALE (XENIA renderer only) | Steps: 1.0, 2.0, 3.0, 4.0. |
-| `graphics_backend` | debug menu (tagged debug-only); launcher; `--graphics_backend` | `auto`, `d3d12` or `vulkan`. Restart-only. Not in the normal menus. |
-| `present_effect` | debug menu (tagged debug-only) | The SDK presenter's effect, XENIA renderer only. Not in the normal menus. |
-| `present_fsr_quality_mode` | debug menu (tagged debug-only) | XENIA renderer only. |
-| `present_cas_additional_sharpness` | debug menu (tagged debug-only) | XENIA renderer only. |
-| `present_fsr_sharpness_reduction` | debug menu (tagged debug-only) | XENIA renderer only. |
-| `game_data_root` | `src/larecomp_app.h`, README | Game data folder. See [Getting Started](Getting-Started). |
-| `user_data_root` | `src/larecomp_app.h` | When set, LARecomp does not choose the user data folder itself. |
-| `user_name` | `src/profile/larecomp_profile_picker.cpp` | Name of the save to play. Interacts with the save picker and `profile_auto_select`. |
-| `clock_no_scaling` | README | Workaround for the long-session frame rate collapse. |
-| `bind_settings`, `bind_debug_overlay`, `bind_achievements` | `src/larecomp_app.h` | Key bindings the app re-registers under its own names; the old value seeds the new key. |
+| Name | 0.11 name | Where referenced | Notes |
+|---|---|---|---|
+| `fullscreen` | `ui.fullscreen` | menu: GRAPHICS > DISPLAY > DISPLAY MODE | Boolean; the DISPLAY MODE row sets it together with `fullscreen_exclusive`. |
+| `vsync` | `gpu.vsync` | debug menu: RENDERING > XENIA VSYNC (XENIA renderer); `MCLA_VSYNC` | Boolean. The Plume renderer's VSYNC row is `mcla_gpu_vsync`. |
+| `resolution` | `ui.resolution` | menu: GRAPHICS > DISPLAY > RESOLUTION (WINDOWED, BORDERLESS) | The window's size. Steps: `""` (DEFAULT), `720p`, `1080p`, `1440p`, `4k`, from `src/mc_engine/menus/pause_menu.cpp`. FULLSCREEN does not use it: its size is `fullscreen_resolution`. |
+| `resolution_scale` | `gpu.resolution_scale_x` and `gpu.resolution_scale_y` | menu: GRAPHICS > UPSCALING > RENDER SCALE (XENIA renderer only) | Steps: 1.0, 2.0, 3.0, 4.0. LARecomp converts the old name: one number sets both. |
+| `game_data_root` | `title.game_root` | `src/larecomp_app.cpp`, README | Game data folder. See [Getting Started](Getting-Started). |
+| `user_data_root` | `app.user_root` | `src/larecomp_app.cpp` | When set, LARecomp does not choose the user data folder itself. |
+| `user_name` | `kernel.user_name` | `src/profile/larecomp_profile_picker.cpp` | Name of the save to play. Interacts with the save picker and `profile_auto_select`. |
+| `clock_no_scaling` | `clock.no_scaling` | README | Workaround for the long-session frame rate collapse. |
+| `bind_settings`, `bind_debug_overlay`, `bind_achievements` | `ui.bind.settings`, `ui.bind.debug`, `ui.bind.achievements` | `src/larecomp_app.cpp` | The SDK's own overlay keys. The app unbinds them so that LARecomp's panels take F4, F3 and F7 (`ui.bind.mcla_settings`, `ui.bind.mcla_telemetry`, `ui.bind.mcla_achievements`); a value you set for one still applies to the SDK's own overlay. |
+| `gpu.driver` | `gpu.driver` (new in 0.11) | debug menu: RENDERING > RENDERER; `larecomp.toml`; `--gpu.driver`; `REX_GPU_DRIVER` | The renderer. `larecomp` (the default) is the native Plume renderer; `d3d12`, `vulkan` and `any` (`d3d12` on Windows, `vulkan` elsewhere) are the Xenia renderer, kept as the hidden compatibility renderer. Startup-only: the DEBUG row holds the choice and the next save writes it. A launch option or the environment variable beats the file. |
 
-Further SDK cvars are written by `ApplyGpuFlags` in `src/larecomp_app.h` at startup (texture cache limits, `anisotropic_override` = 5 unless configured, `async_shader_compilation`, `d3d12_bindless`, readback and submission flags). They are overwritten at launch and not intended as user settings.
+Further SDK settings get startup defaults from `ApplyStartupDefaults` in `src/larecomp_app.cpp` (`gpu.driver`, `gpu.vsync` off, `ui.video_mode_refresh_rate` 60, the texture cache limits `gpu.xenos.texture_cache_memory_limit_*`, `gpu.anisotropic_override` = 5, `gpu.xenos.async_shader_compilation`, `gpu.d3d12.bindless`, readback and submission flags). They are defaults of the title layer: a value you set in `larecomp.toml`, on the command line or in the environment wins. They are not intended as user settings.
+
+Removed in 0.11 and ignored with one log line (not an unknown-setting warning): `present_effect`, `present_fsr_quality_mode`, `present_cas_additional_sharpness`, `present_fsr_sharpness_reduction`, `present_fsr_max_upsampling_passes`, `host_present_from_non_ui_thread`, `mcla_gpu` and `mcla_native_gfx_nocp`. An old `larecomp.toml` that chose the XENIA renderer with `mcla_gpu = false` or `mcla_native_gfx_nocp = false` is converted to `gpu.driver`. `resolution_scale` and `input_backend` (now `hid.drivers`) are converted too, because their values changed. The other SDK settings keep their flat names as aliases: `src/settings/sdk_names.inc` lists them (`gpu.d3d12.*`, `gpu.vulkan.*` and `gpu.xenos.*` for the Xenia GPU's, `hid.*`, `kernel.*`, `log.*`, `apu.*`, `ui.*`).
 
 ## Cvars by area
 
-Types, defaults and ranges below are copied from the registration macros. Where a cvar has no description in the source the row says so.
+Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a cvar has no description in the source the row says so.
 
 ## Graphics and performance
 
@@ -260,6 +260,7 @@ Types, defaults and ranges below are copied from the registration macros. Where 
 | `dbg_print` | bool | `false` | - | toml / CLI | Enable DbgPrint console outputs. Needs a restart. Debug only. | `src/mc_engine/hooks/diagnostics.cpp` |
 | `real_frame_delta` | bool | `true` | - | debug menu: FIXES > REAL FRAME DELTA; toml / CLI | Feeds the simulation the measured frame time instead of the engine's fixed 30 Hz timestep, and unlocks presentation from every-other-vblank. Required for correct physics, camera and traffic above 30 FPS. This is NOT a frame rate cap - see fps_limit for that. Debug only. | `src/mc_engine/hooks/frame_timing.cpp` |
 | `intro_original_speed` | bool | `true` | - | menu: RECOMP SETTINGS > ORIGINAL INTRO SPEED; toml / CLI | Present the start-up legal screens and logos 30 times a second, as the console does. They are drawn by a loop that never runs the engine timer, so fps_limit never reached them and they played as fast as the host could present. The screens play before the pause menu can be opened, so a change made there is seen at the next start. | `src/mc_engine/hooks/frame_timing.cpp` |
+| `skip_intro` | bool | `false` | - | menu: RECOMP SETTINGS > SKIP INTRO VIDEOS (next start); toml / CLI | Skip the intro videos to prevent graphical issues. Needs a restart. | `src/mc_engine/hooks/ui.cpp` |
 | `disable_motion_blur` | bool | `false` | - | menu: GRAPHICS > IMAGE QUALITY > MOTION BLUR (row shows ON when the value is false); toml / CLI | Disable Motion Blur completely. | `src/mc_engine/hooks/graphics.cpp` |
 | `disable_imposter_shadows` | bool | `true` | - | menu: GRAPHICS > WORLD DETAIL > FOLIAGE SHADOWS (row shows ON when the value is false); toml / CLI | Performance Mode: Foliage won't cast shadows. | `src/mc_engine/hooks/graphics.cpp` |
 | `disable_msaa` | bool | `false` | - | menu: GRAPHICS > IMAGE QUALITY > MSAA (XENIA renderer only) (label shows RESTART); toml / CLI | Disable Anti-Aliasing (MSAA). Needs a restart. | `src/mc_engine/hooks/graphics.cpp` |
@@ -279,7 +280,7 @@ Types, defaults and ranges below are copied from the registration macros. Where 
 | `showroom_unlimited` | bool | `true` | - | toml / CLI | The garage's showroom lists every vehicle on sale. Off = the game's own showroom: 70 rows, and a picture for at most 7 vehicles past the game's own. Needs a restart. Debug only. | `src/mc_engine/hooks/showroom.cpp` |
 | `vehicle_records_relocate` | bool | `true` | - | toml / CLI | Keep the parts bought for each car model in a table sized to the roster, so the game takes more than 77 vehicles. Off = the game's own 77-slot table: past 77 vehicles it overwrites other profile data, and a large roster crashes the boot. Needs a restart. Debug only. | `src/mc_engine/hooks/vehicle_records.cpp` |
 
-### `MCLA/Performance` (24)
+### `MCLA/Performance` (25)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -316,11 +317,12 @@ Types, defaults and ranges below are copied from the registration macros. Where 
 | `lod_traffic_scale` | double | `1.0` | 0.1 to 10.0 | menu: GRAPHICS > WORLD DETAIL > TRAFFIC LOD; steps: 0.1, 0.5, 1.0, 2.0, 5.0, 10.0; toml / CLI | How far away traffic cars keep their detailed models. 1.0 is the original distance; higher keeps the detail longer and costs speed, lower switches to simpler models sooner (0.1 to 10). | `src/mc_engine/hooks/graphics.cpp` |
 | `lod_city_scale` | double | `0.0` | 0.0 to 10.0 | menu: GRAPHICS > WORLD DETAIL > CITY LOD; steps: 0.1, 0.5, 1.0, 2.0, 5.0, 10.0; toml / CLI | How far away buildings and other city scenery keep their detail, as a multiple of the original distance. 0 (auto, the default) is 2.0 on a mid-range or high-end graphics card and 1.0 (the original) on integrated graphics. 2.0 shows every loaded part of the city in full detail, so higher adds nothing and costs memory and speed; lower simplifies it sooner (0.1 to 10; the menu has auto, 0.5, 1, 1.5 and 2). | `src/mc_engine/hooks/graphics.cpp` |
 
-### `Graphics` (1)
+### `Graphics` (2)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
 | `larecomp_texture_folder` | string | `""` | - | toml / CLI | Folder the texture dumps are written to. Empty: textures_dump/ in the mod folder (modloader/, mods/ or models/ beside the executable) Debug only. | `src/mc_engine/core/texture_dump.cpp` |
+| `graphics_backend` | string | `auto` | one of `auto`, `d3d12`, `vulkan` | launcher (Graphics API row); toml / CLI | Graphics API of the Plume renderer. Read at start-up. The XENIA renderer's API is `gpu.driver` (`d3d12` or `vulkan`), which also picks the renderer. Needs a restart. | `src/gpu/backend.cpp` |
 
 ### `MCLA/Video` (1)
 
@@ -335,7 +337,7 @@ Types, defaults and ranges below are copied from the registration macros. Where 
 | `texture_mods` | bool | `true` | - | menu: EXTRAS > TEXTURE MODS; toml / CLI | Use the texture mods (`<mods>/<Mod>/textures_replace/`). False shows the game's own textures; changing it re-indexes the mods at the start of the next frame. | `src/gpu/textures.cpp` |
 | `texture_reload` | bool | `false` | - | toml / CLI | Set to true to reload the texture mods (`<mods>/<Mod>/textures_replace/`) at the start of the next frame, the same as RELOAD TEXTURE MODS on the DEBUG menu's TOOLS page. It clears itself afterwards. Debug only. | `src/gpu/textures.cpp` |
 
-### `UI/Window` (1)
+### `UI/Window` (2)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -360,7 +362,7 @@ Types, defaults and ranges below are copied from the registration macros. Where 
 
 ## Input (controller, keyboard, wheel)
 
-### `MCLA/Input` (31)
+### `MCLA/Input` (37)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -380,9 +382,11 @@ Types, defaults and ranges below are copied from the registration macros. Where 
 | `map_mouse_flip_y` | bool | `false` | - | toml / CLI | Mirror the vertical axis of the map cursor. See map_mouse_flip_x. Debug only. | `src/mc_engine/input/map_mouse.cpp` |
 | `map_mouse_zoom` | bool | `true` | - | menu: GAMEPLAY > MAP MOUSE > MAP MOUSE ZOOM; toml / CLI | Zoom the full map with the scroll wheel. The camera height is the zoom, so this walks it through the game's own min/max at +1124/+1128. | `src/mc_engine/input/map_mouse.cpp` |
 | `map_mouse_zoom_step` | double | `1.15` | 1.01 to 3.0 | toml / CLI | Multiplier applied to the map camera's height per wheel detent. Debug only. | `src/mc_engine/input/map_mouse.cpp` |
+| `menu_mouse` | bool | `true` | - | menu: RECOMP SETTINGS > MOUSE IN MENUS; toml / CLI | Use the mouse in the game's menus: moving the pointer over a row highlights it, a left click is A on it (on the left or right part of a settings row, the arrow: it steps the value), the right button is B, the wheel moves the highlight. The pointer stays on screen while a menu is up and the mouse is what you last used. Off, the mouse does nothing in menus. Live. | `src/mc_engine/input/menu_mouse.cpp` |
 | `menu_mouse_dump` | bool | `false` | - | toml / CLI (debug) | Debug: log once what the mouse sees of the menu that is up (the movie, its scale onto the stage, the list and the menu object the game drew last, the clip tree and every slot's place); again each time it is set to true. How a menu that falls back gets its rows read. | `src/mc_engine/input/menu_mouse.cpp` |
 | `menu_mouse_dump_new` | bool | `false` | - | toml / CLI (debug) | Debug: the same dump once for every new menu the mouse meets, fallbacks included, up to 24 a run. For test tours: set it before the first menu opens. | `src/mc_engine/input/menu_mouse.cpp` |
 | `menu_mouse_row_offset` | double | `0.0` | -60.0 to 60.0 | toml / CLI (debug) | Debug: moves every menu row's place for the mouse up or down, in the menu's own pixels (about -12 moves a row's origin to its middle). | `src/mc_engine/input/menu_mouse.cpp` |
+| `menu_mouse_row_width` | double | `0.0` | 0.0 to 1280.0 | toml / CLI (debug) | Debug: the width of a menu row for the mouse, in the 1280 x 720 stage's pixels. 0 = from what the row holds (never under 320). Rows the pointer is said to be on but is not (or the reverse) at the right edge of the list: set this and look again. | `src/mc_engine/input/menu_mouse.cpp` |
 | `menu_mouse_trust_layouts` | bool | `false` | - | toml / CLI (debug) | Debug: hover and row clicks also on the menus whose layout is read from the menu file but not yet checked against pictures (the garage's other pages, dialogs). Off: those menus take a left click as ACCEPT on the highlighted row; the wheel and the right button work. The pause menu, the settings pages, the garage's first menu and its two-row pop-ups do not need it. | `src/mc_engine/input/menu_mouse.cpp` |
 | `map_mouse_zoom_smooth` | double | `0.22` | 0.02 to 1.0 | toml / CLI | How much of the remaining distance to the wheel's target height the camera covers each frame. A detent is a step, and stepping the camera straight to it is what made the zoom read as jerky; this eases into it instead. 1.0 restores the instant jump. Debug only. | `src/mc_engine/input/map_mouse.cpp` |
 | `map_mouse_zoom_to_cursor` | bool | `true` | - | toml / CLI | Zoom around the point under the pointer instead of around the middle of the view. With this off the camera only changes height, which slides the world under a pointer that has not moved and drags the cursor towards the centre on every detent. Debug only. | `src/mc_engine/input/map_mouse.cpp` |
@@ -843,7 +847,7 @@ Types, defaults and ranges below are copied from the registration macros. Where 
 | `lowcpu_probe` | bool | `false` | - | debug menu: LOGGING > LOW CPU PROBE; toml / CLI | Every 10 s, two lines in the log about a PC with few cores: how late the game's audio callback and its 1 ms clock tick were (counts of gaps over 8, 12 and 20 ms, clock staleness) and the CPU time of the audio worker and the timer-queue thread. Only reads. For crackling sound and stutter when the processor is busy: start the game with it, reproduce the problem, send the log. Debug only. | `src/mc_engine/hooks/lowcpu_probe.cpp` |
 | `lzx_native_check_all` | bool | `false` | - | toml / CLI | Run the recompiled LZX decoder next to the native one for every stream, not only the first few, and compare every call. Slower than either alone: for validating a whole session. Read at start. Needs a restart. Debug only. | `src/mc_engine/hooks/lzx_native.cpp` |
 
-### `MCLA/Cinematic` (34)
+### `MCLA/Cinematic` (41)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|

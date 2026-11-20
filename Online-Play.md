@@ -16,7 +16,7 @@ The game's own System Link session layer is used. LAN broadcast cannot cross pro
 ## Going online
 
 - The ONLINE checkbox in the SYSTEM LINK menu switches online on and off in a running game. The SDK gives up if the server does not answer within `mcla_online_connect_timeout_ms`, and online then stays off.
-- The SDK cvars `mcla_online_enable`, `mcla_online_server` (`host` or `host:port`), `mcla_online_port` and `mcla_online_protocol` are read by the online client. They are registered by the SDK, so type and default are not documented in this repository.
+- The SDK settings `mcla_online.enable`, `mcla_online.server` (`host` or `host:port`), `mcla_online.port` and `mcla_online.connect_timeout_ms` are read by the online client (the flat names `mcla_online_enable`, `mcla_online_server`, `mcla_online_port` and `mcla_online_connect_timeout_ms` still work). They are registered by the SDK, so type and default are not documented in this repository.
 - Rate My Ride and leaderboards reach the same host as the relay on TCP 31002, unless `rmr_server` names another one.
 
 ## Server browser (F6)
