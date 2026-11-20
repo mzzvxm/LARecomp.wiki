@@ -88,7 +88,7 @@ The renderer is not in the menus: the native one is the default, and the hidden 
     - BOUNCE LIGHT STRENGTH (`mcla_gpu_ssgi_intensity`) (NATIVE)
     - SUN SHAFTS (`mcla_gpu_sun_shafts`) (NATIVE)
     - HEADLIGHTS (`mcla_gpu_headlights`) (NATIVE): AUTO, OFF, ON; AUTO is ON except on integrated graphics
-    - LIGHT SHADOWS (`mcla_gpu_light_shadows`) (NATIVE): AUTO, OFF, HIGH, ULTRA; the headlights' shadows, grey while HEADLIGHTS is off
+    - LIGHT SHADOWS (`mcla_gpu_light_shadows`) (NATIVE): AUTO, OFF, HIGH, ULTRA; the headlights' shadows: HIGH shadows your car's headlights and the nearest other car's, ULTRA also the next nearest car's, and sharper; AUTO is OFF on integrated graphics, HIGH on a mid-range card and ULTRA on a fast one; grey while HEADLIGHTS is off
     - VOLUMETRIC LIGHT (`mcla_gpu_volumetrics`) (NATIVE): AUTO, OFF, MEDIUM, HIGH, ULTRA; light beams from the street lamps and the headlights; AUTO is OFF on integrated graphics, MEDIUM on a mid-range card and HIGH on a fast one
   - REFLECTIONS (NATIVE)
     - ROAD REFLECTIONS (`mcla_gpu_reflection_resolution`)
