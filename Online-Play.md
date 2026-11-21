@@ -88,7 +88,7 @@ The ONLINE TOURNAMENT mode uses the same settings and server; see [Online Tourna
 | `online_diag` | `false` | Log session content masks at the join check. Verbose. |
 | `online_race_prop_watch` | `""` | Diagnostic: guest address of a prop to watch. |
 
-Discord Rich Presence has its own cvars (`larecomp_discord_rpc` and related); see [Settings Reference](Settings-Reference#online).
+Discord Rich Presence has its own cvars (`larecomp_discord_rpc` and related; the switch applies at once, no restart); see [Settings Reference](Settings-Reference#online).
 
 Full rows with sources: [Settings Reference](Settings-Reference#online).
 

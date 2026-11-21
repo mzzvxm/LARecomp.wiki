@@ -6,7 +6,7 @@ Counts, from the rows of the tables below (the `REX_SETTING` rows of `src/settin
 
 | Page | Cvars |
 |---|---|
-| Graphics and performance | 57 |
+| Graphics and performance | 58 |
 | Audio | 9 |
 | Input (controller, keyboard, wheel) | 104 |
 | Camera and HUD | 77 |
@@ -15,11 +15,11 @@ Counts, from the rows of the tables below (the `REX_SETTING` rows of `src/settin
 | Mods | 45 |
 | Startup, saves and text | 9 |
 | Debug and diagnostics | 64 |
-| This page, total | 444 |
+| This page, total | 445 |
 | [Settings Renderer Advanced](Settings-Renderer-Advanced) | 390 |
-| All | 834 |
+| All | 835 |
 
-The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 834 (831 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
+The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 835 (832 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
 
 ## How to read the tables
 
@@ -257,7 +257,7 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 
 ## Graphics and performance
 
-### `MCLA/Patches` (23)
+### `MCLA/Patches` (24)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -272,7 +272,7 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `disable_dof` | bool | `true` | - | menu: GRAPHICS > IMAGE QUALITY > DEPTH OF FIELD (row shows ON when the value is false); toml / CLI | Disable Depth of Field (DoF) completely. | `src/mc_engine/hooks/graphics.cpp` |
 | `aspect_ratio` | string | `auto` | one of `auto`, `16:9`, `16:10`, `21:9`, `32:9` | menu: GRAPHICS > DISPLAY > ASPECT RATIO; toml / CLI | Shape of the picture: auto fills the window at any shape (a 21:9 or 32:9 window gets a wider view, a 16:10, 4:3 or taller one more above and below; the HUD stays 16:9 in the middle), or 16:9, 16:10, 21:9 or 32:9 whatever the window is, with black bars above and below where the window is narrower than that shape and at the sides where it is wider. | `src/mc_engine/hooks/graphics.cpp` |
 | `disable_rubberbanding` | bool | `false` | - | toml / CLI | Disable the computer-controlled opponents RubberBand system outright. Note this also removes MinThrottle, the leash that slows the computer-controlled opponents when it is AHEAD -- so it makes races harder, not fairer. Prefer the rubberband_* scales under MCLA/Difficulty. Needs a restart. Debug only. | `src/mc_engine/hooks/rubberband.cpp` |
-| `break_pairwise_collision` | bool | `false` | - | toml / CLI | Disables pairwise collision resolution. Needs a restart. Debug only. | `src/mc_engine/hooks/vehicle.cpp` |
+| `break_pairwise_collision` | bool | `false` | - | toml / CLI | Disables pairwise collision resolution. Live: the game's collision function is skipped or run again at its next call. Debug only. | `src/mc_engine/hooks/vehicle.cpp` |
 | `unlock_ride_height` | bool | `false` | - | toml / CLI | Allow the full stock ride-height table in the shop (down to rh_800 / -8). | `src/mc_engine/hooks/vehicle.cpp` |
 | `unlock_wheel_fit` | bool | `false` | - | toml / CLI | Allow every stock rim size, tire profile, tire width and ride height regardless of the car's clearance metrics. | `src/mc_engine/hooks/vehicle.cpp` |
 | `warp_transition_fix` | bool | `true` | - | toml / CLI | Finish a cinematic warp (pause menu -> garage from far away) whose camera flight ended between two frames. Debug only. | `src/mc_engine/hooks/warper.cpp` |
@@ -282,6 +282,7 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `frame_step_cap` | string | `adaptive` | - | toml / CLI | How far one frame may advance the game's clock after a stall (a texture-streaming hitch, a long load): the step is cut to this and the game plays that instant in slow motion, as the console did, instead of jumping ahead. adaptive (the default) is 1.5 times the recent median frame time, never below 34 ms or above 125 ms: about 34 ms at 60 FPS, 50 ms at a steady 30 FPS (so a slow PC never runs in slow motion). Or a number of milliseconds for a fixed cap, 16 to 1000 (125 was the old fixed cap). The cap cannot be turned off, and the MCLA_MAX_FRAME_MS environment variable, when set, wins (as a fixed number). Debug only. | `src/mc_engine/hooks/frame_timing.cpp` |
 | `hud_width` | int32 | `0` | 0 to 100 | menu: INTERFACE > UI > HUD WIDTH; toml / CLI | On a wide picture, how far the HUD's corner pieces (the minimap, speedometer, race position, lap and time, and the phone) move out toward the screen edges, in percent: 0 (Centered) keeps the whole HUD in the middle 16:9, 50 (Wider) is halfway, 100 (Full) puts each piece as far from its edge as on a 16:9 screen. | `src/mc_engine/hooks/graphics.cpp` |
 | `mcla_fix_neon_30hz` | bool | `true` | - | debug menu: FIXES > NEON PULSE 30 HZ; toml / CLI | Fix: the neon underglow's pulse follows the console's 30 Hz clock, not every frame. A fast flash rate is a wave of about 30 Hz; the console sampled it 30 times a second and showed a slow throb, and at 60 FPS or more the same wave blinks about 11 times a second (a strobe). On: every frame rate shows the console's throb. Off: the pulse is worked out at every frame. Debug only. | `src/mc_engine/hooks/neon_pulse.cpp` |
+| `mcla_fix_checkpoint_fade` | bool | `true` | - | debug menu: FIXES > CHECKPOINT SMOKE; toml / CLI | Fix: the smoke of a closed race checkpoint dissipates over about half a second at every frame rate. The game fades it by dt x 25 at every update, which is 0.83 per update on the console's 30 updates a second but 0.42 at 60 FPS and 0.17 at 144 FPS, so above 30 FPS the smoke vanished with the checkpoint. On: the same decay per second as the console at any frame rate. Off: the game's own number at every update. Debug only. | `src/mc_engine/hooks/checkpoint_effect_fade.cpp` |
 | `showroom_unlimited` | bool | `true` | - | toml / CLI | The garage's showroom lists every vehicle on sale. Off = the game's own showroom: 70 rows, and a picture for at most 7 vehicles past the game's own. Needs a restart. Debug only. | `src/mc_engine/hooks/showroom.cpp` |
 | `vehicle_records_relocate` | bool | `true` | - | toml / CLI | Keep the parts bought for each car model in a table sized to the roster, so the game takes more than 77 vehicles. Off = the game's own 77-slot table: past 77 vehicles it overwrites other profile data, and a large roster crashes the boot. Needs a restart. Debug only. | `src/mc_engine/hooks/vehicle_records.cpp` |
 
@@ -727,7 +728,7 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
-| `larecomp_discord_rpc` | bool | `true` | - | toml / CLI | Enable Discord Rich Presence. | `src/discord_rpc/discord_rpc.cpp` |
+| `larecomp_discord_rpc` | bool | `true` | - | toml / CLI | Enable Discord Rich Presence. Live: off clears the presence at once, on shows the game's current state at once. | `src/discord_rpc/discord_rpc.cpp` |
 | `larecomp_discord_rpc_log_state` | bool | `false` | - | toml / CLI | Log Discord RPC state changes with printf. Debug only. | `src/discord_rpc/discord_rpc.cpp` |
 | `larecomp_discord_large_image` | string | `mcla_logo` | - | toml / CLI | Discord RPC large image key. Debug only. | `src/discord_rpc/discord_rpc.cpp` |
 | `larecomp_discord_rpc_language` | string | `auto` | one of `auto`, `en`, `pt`, `es` | toml / CLI | Rich Presence language. 'auto' follows the game (user_language); or force en / pt / es. Discord itself does not translate presence text. | `src/discord_rpc/discord_rpc.cpp` |
