@@ -36,6 +36,7 @@ The README states "155 settings". The `REX_SETTING` rows and commands found in t
 Notes:
 
 - Menu rows named for a `disable_*` cvar are inverted: the row shows ON when the value is false.
+- While SHADOWS (`perf_no_shadows`) is off, the rows FOLIAGE SHADOWS, SHADOW DETAIL, SHADOW FILTER and TRAFFIC SHADOWS are grey and say `(NO SHADOW)`: they cannot be changed until SHADOWS is on again, and keep the value they had.
 - Some rows exist for one renderer only (`XeniaOnly` and `NativeOnly` in `src/mc_engine/menus/menu_items.h`); the menu lists the rows of the renderer running at launch.
 - Row labels are copied as they appear in `src/mc_engine/menus/pause_menu.cpp`, except that the rubberband row is written without its first word.
 - Steps listed for a numeric row are the values the menu cycles through. A value outside the steps can still be set in `larecomp.toml`; the row then shows that value as an entry of its own (`src/mc_engine/menus/menu_items.h`).
@@ -77,6 +78,7 @@ The renderer is not in the menus: the native one is the default, and the hidden 
     - SHARP MINIMAP (`mcla_ui_minimap_scale`) (NATIVE)
   - LIGHTING AND SHADOWS
     - SHADOWS (`perf_no_shadows`)
+    - FOLIAGE SHADOWS (`disable_imposter_shadows`): far trees are drawn as flat cards, and this refreshes the shadow they cast into the sun's shadows; daylight only
     - SHADOW DETAIL (`mcla_gpu_shadow_resolution`) (NATIVE)
     - SHADOW FILTER (`mcla_gpu_shadow_filter`) (NATIVE)
     - CONTACT SHADOWS (`mcla_gpu_contact_shadows`) (NATIVE)
@@ -99,7 +101,6 @@ The renderer is not in the menus: the native one is the default, and the hidden 
     - PEDESTRIANS (`ped_density_scale`)
     - PARKED CARS (`parked_car_scale`)
     - PROP DRAW DIST (`global_max_draw_distance`)
-    - FOLIAGE SHADOWS (`disable_imposter_shadows`)
     - TRAFFIC LOD (`lod_traffic_scale`)
     - CITY LOD (`lod_city_scale`): AUTO, 0.5X, 1X, 1.5X, 2X
 - GAMEPLAY
@@ -265,7 +266,7 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `intro_original_speed` | bool | `true` | - | menu: RECOMP SETTINGS > ORIGINAL INTRO SPEED; toml / CLI | Present the start-up legal screens and logos 30 times a second, as the console does. They are drawn by a loop that never runs the engine timer, so fps_limit never reached them and they played as fast as the host could present. The screens play before the pause menu can be opened, so a change made there is seen at the next start. | `src/mc_engine/hooks/frame_timing.cpp` |
 | `skip_intro` | bool | `false` | - | menu: RECOMP SETTINGS > SKIP INTRO VIDEOS (next start); toml / CLI | Skip the intro videos to prevent graphical issues. Needs a restart. | `src/mc_engine/hooks/ui.cpp` |
 | `disable_motion_blur` | bool | `false` | - | menu: GRAPHICS > IMAGE QUALITY > MOTION BLUR (row shows ON when the value is false); toml / CLI | Disable Motion Blur completely. | `src/mc_engine/hooks/graphics.cpp` |
-| `disable_imposter_shadows` | bool | `true` | - | menu: GRAPHICS > WORLD DETAIL > FOLIAGE SHADOWS (row shows ON when the value is false); toml / CLI | Performance Mode: Foliage won't cast shadows. | `src/mc_engine/hooks/graphics.cpp` |
+| `disable_imposter_shadows` | bool | `true` | - | menu: GRAPHICS > LIGHTING AND SHADOWS > FOLIAGE SHADOWS (row shows ON when the value is false; grey with `(NO SHADOW)` while SHADOWS is off); toml / CLI | Far trees are drawn as flat cards, and each casts a baked shadow silhouette into the sun's shadows. False refreshes those silhouettes, so far trees cast shadows; true skips the refresh, so they cast none. Daylight only, and only while `perf_no_shadows` is false (the pause menu's SHADOWS is on). | `src/mc_engine/hooks/graphics.cpp` |
 | `disable_msaa` | bool | `false` | - | menu: GRAPHICS > IMAGE QUALITY > MSAA (XENIA renderer only) (label shows RESTART); toml / CLI | Disable Anti-Aliasing (MSAA). Needs a restart. | `src/mc_engine/hooks/graphics.cpp` |
 | `disable_dof` | bool | `true` | - | menu: GRAPHICS > IMAGE QUALITY > DEPTH OF FIELD (row shows ON when the value is false); toml / CLI | Disable Depth of Field (DoF) completely. | `src/mc_engine/hooks/graphics.cpp` |
 | `aspect_ratio` | string | `auto` | one of `auto`, `16:9`, `16:10`, `21:9`, `32:9` | menu: GRAPHICS > DISPLAY > ASPECT RATIO; toml / CLI | Shape of the picture: auto fills the window at any shape (a 21:9 or 32:9 window gets a wider view, a 16:10, 4:3 or taller one more above and below; the HUD stays 16:9 in the middle), or 16:9, 16:10, 21:9 or 32:9 whatever the window is, with black bars above and below where the window is narrower than that shape and at the sides where it is wider. | `src/mc_engine/hooks/graphics.cpp` |
