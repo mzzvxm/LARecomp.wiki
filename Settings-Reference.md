@@ -16,10 +16,10 @@ Counts, from the rows of the tables below (the `REX_SETTING` rows of `src/settin
 | Startup, saves and text | 9 |
 | Debug and diagnostics | 64 |
 | This page, total | 444 |
-| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 384 |
-| All | 828 |
+| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 388 |
+| All | 832 |
 
-The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 828 (825 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
+The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 832 (829 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
 
 ## How to read the tables
 
