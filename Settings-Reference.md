@@ -16,10 +16,10 @@ Counts, from the rows of the tables below (the `REX_SETTING` rows of `src/settin
 | Startup, saves and text | 9 |
 | Debug and diagnostics | 64 |
 | This page, total | 444 |
-| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 388 |
-| All | 832 |
+| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 390 |
+| All | 834 |
 
-The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 832 (829 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
+The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 834 (831 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
 
 ## How to read the tables
 
@@ -95,14 +95,14 @@ The renderer is not in the menus: the native one is the default, and the hidden 
   - REFLECTIONS (NATIVE)
     - ROAD REFLECTIONS (`mcla_gpu_reflection_resolution`)
     - CAR REFLECTIONS (`mcla_gpu_env_resolution`)
-    - CAR SELF-REFLECTIONS (`mcla_gpu_car_selfrefl`, `mcla_gpu_car_selfrefl_rt`): AUTO, OFF, ON, RAY TRACED (RAY TRACED is listed only where the graphics card can ray trace: Direct3D 12 with DirectX Raytracing 1.1; on Vulkan it waits for Plume's ray query support). AUTO shows what runs on the PC, AUTO (RAY TRACED), AUTO (ON) or AUTO (OFF); the ray traced version also brings the other cars into the reflection, see [Ray traced car effects](Settings-Renderer-Advanced#ray-traced-car-effects-direct3d-12)
-  - WORLD DETAIL
-    - TRAFFIC RANGE (`traffic_unspawn_dist`)
-    - PEDESTRIANS (`ped_density_scale`)
-    - PARKED CARS (`parked_car_scale`)
+    - CAR SELF-REFLECTIONS (`mcla_gpu_car_selfrefl`, `mcla_gpu_car_selfrefl_rt`): AUTO, OFF, ON, RAY TRACED (RAY TRACED is listed only where the graphics card can ray trace and has the speed for it: Direct3D 12 with DirectX Raytracing 1.1, a card with ray tracing units (not the GTX 10 and 16 series) and not integrated graphics; on Vulkan it waits for Plume's ray query support). AUTO shows what runs on the PC, AUTO (RAY TRACED), AUTO (ON) or AUTO (OFF); the ray traced version also brings the other cars into the reflection, see [Ray traced car effects](Settings-Renderer-Advanced#ray-traced-car-effects-direct3d-12)
+  - WORLD DETAIL: TRAFFIC RANGE, PEDESTRIANS, PARKED CARS, TRAFFIC LOD and CITY LOD start on AUTO, which follows the graphics card; the row says what AUTO comes to, for example `AUTO (400M)`
+    - TRAFFIC RANGE (`traffic_unspawn_dist`): AUTO, 100M, 150M, 200M, 250M, 300M, 400M, 500M, 600M; AUTO is 400M on a fast graphics card, 300M on a mid-range one and 250M on integrated graphics
+    - PEDESTRIANS (`ped_density_scale`): AUTO, 0X, 0.25X, 0.5X, 0.75X, 1X, 1.5X, 2X; 1X is the game's own amount; AUTO is 1X on a fast graphics card, 0.75X on a mid-range one and 0.5X on integrated graphics
+    - PARKED CARS (`parked_car_scale`): AUTO, 0X, 0.25X, 0.5X, 0.75X, 1X, 1.5X, 2X; AUTO is 1X on a fast graphics card, 0.75X on a mid-range one and 0.5X on integrated graphics
     - PROP DRAW DIST (`global_max_draw_distance`)
-    - TRAFFIC LOD (`lod_traffic_scale`)
-    - CITY LOD (`lod_city_scale`): AUTO, 0.5X, 1X, 1.5X, 2X
+    - TRAFFIC LOD (`lod_traffic_scale`): AUTO, 0.5X, 1X, 1.5X, 2X, 3X, 5X; AUTO is 3X on a fast graphics card, 2X on a mid-range one and 1.5X on integrated graphics
+    - CITY LOD (`lod_city_scale`): AUTO, 0.5X, 1X, 1.5X, 2X; AUTO is 2X on a mid-range or fast graphics card and 1X on integrated graphics
 - GAMEPLAY
   - CAMERA
     - CHASE CAMERA
@@ -204,6 +204,7 @@ Read from the process environment. Sources: `src/larecomp_app.cpp`, `src/mc_engi
 |---|---|---|---|
 | `REX_LOG_LEVEL` | `trace` on non-Release builds | Log level. Use `warn`. Must be an environment variable. | `documentation/RUNNING.md` |
 | `LARECOMP_LOG_FILE` | automatic | Log file path. | `src/spdlog_console.cpp` |
+| `LARECOMP_NO_CRASH_DIALOG` | unset | `1` skips the "crashed" message box: a crash writes its report to the log and the game ends at once (exit status `0xC4A50001` for an access violation), for test runs nobody watches. | `src/crash_options.h` |
 | `MCLA_GAME_DATA` | auto-detect | Folder holding `default.xex`. Invalid values are reported and ignored. | `src/larecomp_app.cpp` |
 | `LARECOMP_INSTALL_ISO` | unset | Path of an ISO to install unattended. | `src/isoinstaller/larecomp_iso_installer.cpp` |
 | `MCLA_FPS_CAP` | unset | Overrides the `fps_limit` cvar. Read once at startup. | `src/mc_engine/hooks/frame_timing.cpp` |
@@ -305,9 +306,9 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `perf_no_trees` | bool | `false` | - | debug menu: PERFORMANCE > FOLIAGE; toml / CLI | Skip loading the prop/foliage set (dev switch 'notrees'). Last resort. Applies on the next district load. Debug only. | `src/mc_engine/hooks/render_phases.cpp` |
 | `perf_no_fullscreen_blur` | bool | `false` | - | toml / CLI | Skip the full-screen blur pass (dev switch 'nofsblur'). Applies at the next start of the game. Needs a restart. Debug only. | `src/mc_engine/hooks/render_phases.cpp` |
 | `enable_ambient_tuning` | bool | `true` | - | toml / CLI | Enable ambient traffic and pedestrian density tuning. Debug only. | `src/mc_engine/hooks/world_tuning.cpp` |
-| `traffic_unspawn_dist` | double | `250.0` | 100.0 to 600.0 | menu: GRAPHICS > WORLD DETAIL > TRAFFIC RANGE; steps: 100.0, 150.0, 200.0, 250.0, 300.0, 400.0, 500.0, 600.0; toml / CLI | Traffic vehicle unspawn radius in meters (default 400.0, lower = higher FPS in city). | `src/mc_engine/hooks/world_tuning.cpp` |
-| `ped_density_scale` | double | `0.5` | 0.0 to 2.0 | menu: GRAPHICS > WORLD DETAIL > PEDESTRIANS; steps: 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0; toml / CLI | Pedestrian density scale multiplier (0.0 = none, 0.5 = half, 1.0 = full). | `src/mc_engine/hooks/world_tuning.cpp` |
-| `parked_car_scale` | double | `0.5` | 0.0 to 2.0 | menu: GRAPHICS > WORLD DETAIL > PARKED CARS; steps: 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0; toml / CLI | Parked car density scale multiplier (0.0 = none, 0.5 = half, 1.0 = full). | `src/mc_engine/hooks/world_tuning.cpp` |
+| `traffic_unspawn_dist` | double | `0.0` | 0.0 to 600.0 | menu: GRAPHICS > WORLD DETAIL > TRAFFIC RANGE; steps: AUTO, 100.0, 150.0, 200.0, 250.0, 300.0, 400.0, 500.0, 600.0; toml / CLI | How far from you traffic cars are kept, in metres: a car further away is removed. 0 (auto, the default) is 400 (the game's own) on a high-end graphics card, 300 on a mid-range one and 250 on integrated graphics (also what auto is with the XENIA renderer, which does not find the class). Less is faster (100 to 600; the menu has auto, 100, 150, 200, 250, 300, 400, 500 and 600). | `src/mc_engine/hooks/world_tuning.cpp` |
+| `ped_density_scale` | double | `-1.0` | -1.0 to 2.0 | menu: GRAPHICS > WORLD DETAIL > PEDESTRIANS; steps: AUTO, 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0; toml / CLI | How many people walk the streets, as a multiple of the game's own amount (0 = none, 1 = the game's). -1 (auto, the default) is 1.0 on a high-end graphics card, 0.75 on a mid-range one and 0.5 on integrated graphics (also with the XENIA renderer). Fewer is faster (0 to 2; the menu has auto, 0, 0.25, 0.5, 0.75, 1, 1.5 and 2). | `src/mc_engine/hooks/world_tuning.cpp` |
+| `parked_car_scale` | double | `-1.0` | -1.0 to 2.0 | menu: GRAPHICS > WORLD DETAIL > PARKED CARS; steps: AUTO, 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0; toml / CLI | How many cars are parked along the roads, as a multiple of the game's own amount (0 = none, 1 = the game's). -1 (auto, the default) is 1.0 on a high-end graphics card, 0.75 on a mid-range one and 0.5 on integrated graphics (also with the XENIA renderer). Fewer is faster (0 to 2; the menu has auto, 0, 0.25, 0.5, 0.75, 1, 1.5 and 2). | `src/mc_engine/hooks/world_tuning.cpp` |
 | `traffic_density_scale` | double | `1.0` | 0.0 to 2.0 | toml / CLI (debug) | Moving traffic density scale (0.0 = no new traffic cars, 1.0 = the game's own, 2.0 = double), at every speed. Live for the cars that spawn from the next frame; cars already on the road leave by the unspawn radius (`traffic_unspawn_dist`). Needs `enable_ambient_tuning`. Debug setting for trailers and repeatable tests (with `ped_density_scale` and `parked_car_scale` at 0). | `src/mc_engine/hooks/world_tuning.cpp` |
 | `global_max_draw_distance` | double | `0.0` | 0.0 to 6000.0 | menu: GRAPHICS > WORLD DETAIL > PROP DRAW DIST; steps: STOCK, 250.0, 500.0, 1000.0, 1500.0, 2000.0, 3000.0, 4000.0; toml / CLI | fragTuneStruct::GlobalMaxDrawingDistance -- draw distance for breakable props (poles, signs, fences). 0 = keep the tune file's value (3000); the engine's own constructor default is 250. | `src/mc_engine/hooks/world_tuning.cpp` |
 | `breaking_frame_rate_limit` | double | `0.0` | 0.0 to 120.0 | debug menu: PERFORMANCE > BREAK FPS FLOOR; toml / CLI | fragTuneStruct::BreakingFrameRateLimit -- framerate floor under which the engine stops spawning new fragment breaks. 0 = keep the tune file's value (10); the engine's own constructor default is 30. Debug only. | `src/mc_engine/hooks/world_tuning.cpp` |
@@ -318,8 +319,8 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
-| `lod_traffic_scale` | double | `1.0` | 0.1 to 10.0 | menu: GRAPHICS > WORLD DETAIL > TRAFFIC LOD; steps: 0.1, 0.5, 1.0, 2.0, 5.0, 10.0; toml / CLI | How far away traffic cars keep their detailed models. 1.0 is the original distance; higher keeps the detail longer and costs speed, lower switches to simpler models sooner (0.1 to 10). | `src/mc_engine/hooks/graphics.cpp` |
-| `lod_city_scale` | double | `0.0` | 0.0 to 10.0 | menu: GRAPHICS > WORLD DETAIL > CITY LOD; steps: 0.1, 0.5, 1.0, 2.0, 5.0, 10.0; toml / CLI | How far away buildings and other city scenery keep their detail, as a multiple of the original distance. 0 (auto, the default) is 2.0 on a mid-range or high-end graphics card and 1.0 (the original) on integrated graphics. 2.0 shows every loaded part of the city in full detail, so higher adds nothing and costs memory and speed; lower simplifies it sooner (0.1 to 10; the menu has auto, 0.5, 1, 1.5 and 2). | `src/mc_engine/hooks/graphics.cpp` |
+| `lod_traffic_scale` | double | `0.0` | 0.0 to 10.0 | menu: GRAPHICS > WORLD DETAIL > TRAFFIC LOD; steps: AUTO, 0.5, 1.0, 1.5, 2.0, 3.0, 5.0; toml / CLI | How far away traffic cars keep their detailed models, as a multiple of the original distance. 0 (auto, the default) is 3.0 on a high-end graphics card, 2.0 on a mid-range one and 1.5 on integrated graphics (also with the XENIA renderer). Higher keeps the detail longer and costs processor time; lower simplifies it sooner (0.1 to 10; the menu has auto, 0.5, 1, 1.5, 2, 3 and 5). | `src/mc_engine/hooks/graphics.cpp` |
+| `lod_city_scale` | double | `0.0` | 0.0 to 10.0 | menu: GRAPHICS > WORLD DETAIL > CITY LOD; steps: AUTO, 0.5, 1.0, 1.5, 2.0; toml / CLI | How far away buildings and other city scenery keep their detail, as a multiple of the original distance. 0 (auto, the default) is 2.0 on a mid-range or high-end graphics card and 1.0 (the original) on integrated graphics. 2.0 shows every loaded part of the city in full detail, so higher adds nothing and costs memory and speed; lower simplifies it sooner (0.1 to 10; the menu has auto, 0.5, 1, 1.5 and 2). | `src/mc_engine/hooks/graphics.cpp` |
 
 ### `Graphics` (2)
 
