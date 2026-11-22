@@ -62,6 +62,23 @@ Facts from the code:
 - A recovery code is shown once. The window keeps it until you confirm you wrote it down.
 - If someone uses your recovery code, the nick moves to them after a hold unless you cancel from the window. The hold is set by the master (default 168 hours).
 - A nick unused for the master's expiry (default 90 days) is free again.
+- The key is a file in the identity folder (`<id>.key`, sealed for your Windows user). It is never overwritten without a copy: importing a backup of another key keeps the key it replaces as `<id>.key.replaced-<time>` beside it, and a key file the game cannot read is moved aside as `<id>.key.unreadable` (a second one as `.unreadable-2`, and so on). If a file cannot be moved aside the game leaves it alone, runs on a new identity that is not saved, and says so in the log.
+- A key file is written to a temporary file, flushed, and then moved into place, so a crash or a power cut leaves the old key.
+
+## The identity commands of the tool
+
+`larecomp_online_tool identity ...` does from the command line what the F8 window does: it shows who a profile is, asks a relay what it says about the nick, backs the key up, restores it, handles the recovery code, moves a nick with its code, stops someone else moving it, and renames the gamertag. It uses the game's own identity code, so a key written by one is read by the other, byte for byte. A launcher runs it; the commands and their JSON are in `src/mc_engine/online/online_tool/README-identity.md`.
+
+| Command | Does |
+|---|---|
+| `identity show` | The gamertag and the key's fingerprint. Local, instant, safe while the game runs. |
+| `identity check --server host[:port]` | What F8 shows: does the relay check nicks, and is this nick verified, taken or coming to you. It asks the nick server only with `--claim` (registers the nick if it is free) or `--refresh`. |
+| `identity backup`, `identity restore` | The password-protected backup file, as F8's Export and Import. |
+| `identity recovery show`, `check`, `confirm`, `remind` | The recovery code: show it, check a typed one, confirm that you wrote it down, set the reminder. |
+| `identity recover`, `identity cancel` | Move a nick to this PC with its recovery code; stop someone else moving it. |
+| `identity rename` | A new gamertag (optionally claimed on a server). |
+
+The rules the tool keeps: passwords and recovery codes come in on standard input and never on a command line, in a log or in its output; every command that changes a file refuses while the game is running (the game rewrites the whole key file on its own changes); the nick server is asked only for what the command was told to ask, one request and no retry, so its limits (30 requests a minute, 3 new nicks a day per IP) are not touched; a key is never deleted, and a restore over another key keeps the old one beside it.
 
 ## Rate My Ride and leaderboards
 
@@ -112,6 +129,7 @@ Full rows with sources: [Settings Reference](Settings-Reference#online).
 - The player's Rate My Ride token never goes on a command line: `--token-stdin` reads it from standard input, and only `rmr rate` and `tournament rewards` send it. The other commands use it only to know the player's public owner key (or take `--owner`). It is never printed.
 - Exit code 0 means the document is the answer (a server that does not answer is still an answer); 2 means the command line was wrong.
 - `servers --pretty`, and the other options, are in `src/mc_engine/online/online_tool/README.md`.
+- The `identity` commands, and `--profile` for the `rmr`, `lb` and `tournament` commands, read and write the player's identity files: see [The identity commands of the tool](#the-identity-commands-of-the-tool).
 
 ## Files the game writes for other programs
 
@@ -133,3 +151,4 @@ Full rows with sources: [Settings Reference](Settings-Reference#online).
 | Rate My Ride says "server not available" | `rmr_enabled` is off, or `rmr_server` points at a server that is down. |
 | Boards empty | `leaderboards_enabled` off, or the server on TCP 31002 is not reachable. |
 | ONLINE TOURNAMENT says "server is not available" | Same as Rate My Ride, or the server predates tournaments (13 November 2026). |
+| The log says `[identity] ... is unreadable here; moved aside, starting a new identity` | The key file could not be read (another Windows user wrote it, or it is damaged), so it was kept as `<id>.key.unreadable` in the identity folder and the game made a new identity. A backup or the recovery code brings the old nick back. If it says `could not be moved aside`, the file was left alone and this session runs on an identity that is not saved. |
