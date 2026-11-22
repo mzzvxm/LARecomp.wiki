@@ -101,6 +101,12 @@ See the troubleshooting table in [Online Play](Online-Play#troubleshooting) and 
 - Photo preview stale or garbage: leave `photo_auto_readback` on.
 - `Import: '<name>' not found in <dir>`: put the `.vgp` in `vinyls/` in the working directory.
 
+## Linux and the Steam Deck
+
+| Symptom | Cause and fix |
+|---|---|
+| The game does not close when Steam stops it, or on Ctrl+C in the terminal | Steam and the Steam Deck stop a native game with SIGTERM, Ctrl+C in a terminal is SIGINT and closing the terminal is SIGHUP. The game takes all three as a request to quit, the way the pause menu's QUIT does: the frame loop ends, the close work is done, the saves are kept, and the log says `[quit] SIGTERM received` (or the signal's name). Copies of the signal that come within a quarter of a second count as one request (`timeout` sends one to the process and one to its group). A signal that comes more than a quarter of a second after the first (a second Ctrl+C) ends the game at once, with the exit status 128 plus the signal's number: that is the way out of a quit that hangs. A SIGHUP that was ignored when the game started (`nohup`) stays ignored. Windows is unchanged. |
+
 ## FAQ
 
 **Where is my config file?** `larecomp.toml` beside the executable, per the README. It is created and edited by the game; see [Getting Started](Getting-Started).

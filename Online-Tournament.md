@@ -43,6 +43,8 @@ The game has three unlocks for rewards, and nothing else (no money):
 
 Default rule: 1st place gets all three (7), 2nd and 3rd get the rims and hydraulics (6). Only times set during the week count. Prizes add up and are kept.
 
+Weeks that use the leaderboard slots 351 to 381 pay out their prizes as well (a server older than 21 November 2026 found no winners for them).
+
 The game asks for your prizes on its own: shortly after start, every 10 minutes after that, and whenever the tournament menu opens. If a prize arrives before the save loads, the next fetch delivers it again.
 
 ## For server operators
