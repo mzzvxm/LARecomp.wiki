@@ -26,12 +26,15 @@ On Windows it links Winsock2 through a pragma; elsewhere it uses POSIX sockets.
 ## Run
 
 ```text
-larecomp_relay_server [bind_ip] [port]
+larecomp_relay_server [--bind <ip>] [--port <n>]
+larecomp_relay_server [bind_ip] [port]      (the older form)
 ```
 
 | Argument | Default | Meaning |
 |---|---|---|
-| `bind_ip` | `0.0.0.0` | Local address to listen on. `0.0.0.0`, `any`, `all` or `*` mean every interface, which is normal and what works for a public IP, a tunnel such as playit.gg, or Hamachi. Give a specific IP only to restrict the relay to one adapter. An invalid address logs a warning and falls back to all interfaces. |
+| `--bind <ip>` | every interface | One local IPv4 address to listen on (the environment variable `LARECOMP_BIND` does the same when `--bind` is not given). The default is every interface, as before. A wrong value (a name other than `localhost`, IPv6, a multicast or 0.x address) stops the relay with a message; it never falls back to every interface. `--bind 127.0.0.1` keeps the relay and its dashboard on this PC, so a local test gives Windows Firewall nothing to ask. The UDP port follows `--bind`; the HTTP port (UDP port + 1) follows it only for a 127.x address and otherwise stays on every interface. |
+| `--port <n>` | `31000` | UDP port. A value that is not 1 to 65535 stops the relay. |
+| `bind_ip` | `0.0.0.0` | The older form: local address to listen on. `0.0.0.0`, `any`, `all` or `*` mean every interface, which is normal and what works for a public IP, a tunnel such as playit.gg, or Hamachi. Give a specific IP only to restrict the relay to one adapter. An invalid address logs a warning and falls back to all interfaces. |
 | `port` | `31000` | UDP port. Players, or the tunnel, must use this port. |
 
 Open **UDP 31000** (or your port) inbound on the host's firewall. The HTTP service listens on **TCP port + 1** (31001 by default). A relay bound to a loopback address keeps its HTTP service on loopback too.

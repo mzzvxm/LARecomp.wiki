@@ -1,6 +1,6 @@
 # Online Play
 
-How the game's System Link and Xbox LIVE menus work online in LARecomp: the relay, the server browser, the nick check, Rate My Ride, leaderboards and the [Online Tournament](Online-Tournament). Operators should read [Relay Server](Relay-Server), [Master Server](Master-Server) and [Rate My Ride Server](Rate-My-Ride-Server). Source: `src/mc_engine/online/`.
+How the game's System Link and Xbox LIVE menus work online in LARecomp: the relay, the server browser, the command-line tool that reads the same servers, the nick check, Rate My Ride, leaderboards and the [Online Tournament](Online-Tournament). Operators should read [Relay Server](Relay-Server), [Master Server](Master-Server) and [Rate My Ride Server](Rate-My-Ride-Server). Source: `src/mc_engine/online/`.
 
 ## How it works
 
@@ -32,6 +32,8 @@ If a room belongs to a relay other than the one you are on, the browser stores t
 | `online_master_server` | see [Settings Reference](Settings-Reference#online) | Server list: `host` or `host:port` of a master (port 31003 if omitted). Empty means no list, only your own servers and the current one. |
 | `server_browser_servers` | `""` | Your own relays, comma-separated `host:port`. |
 | `server_browser_show_icons` | `true` | Show each server's icon. |
+
+The browser asks the list and each relay through the same code as the [command-line tool](#the-command-line-tool) (`src/mc_engine/online/server_browser/browser_query.cpp`). The list is cut at 128 servers, 8 are asked at a time, and a relay that does not answer its details within 800 ms is shown as not answering. The list itself gets 1.5 s to connect and 3 s for its answer. Every text a relay sends (its name, its rooms) is cleaned of control characters, and an icon is used only when it is a PNG of at most 64 KB whose header claims at most 512 pixels on a side.
 
 ## Nick check and identity (F8)
 
@@ -91,6 +93,31 @@ The ONLINE TOURNAMENT mode uses the same settings and server; see [Online Tourna
 Discord Rich Presence has its own cvars (`larecomp_discord_rpc` and related; the switch applies at once, no restart); see [Settings Reference](Settings-Reference#online).
 
 Full rows with sources: [Settings Reference](Settings-Reference#online).
+
+## The command-line tool
+
+`larecomp_online_tool` is a small program built with the game (the CMake target `larecomp_online_tool`, next to `larecomp_relay_server` and `larecomp_master_server`; no SDK, no game running, no settings file). It asks the servers what the game's own screens ask: the server list and each relay's name, players, rooms, mods and icon (what F6 shows), and the Rate My Ride, leaderboards and tournament screens' data. It prints one JSON document on stdout per call and nothing else there. A launcher runs it; an operator can too. It is read-only except where said below, and it is built from the game's own code (the same messages, the same text cleaning, the same Rate My Ride and leaderboard codecs), so the game and the tool read an answer the same way.
+
+| Command | Asks |
+|---|---|
+| `--version`, `--protocol` | The tool's version, and the commands, limits and message sizes it knows. |
+| `servers` | The server list (`--master host[:port]`) and your own relays (`--servers a,b`): each relay's name, players, rooms with their modes, mods and icon. |
+| `rmr table`, `top`, `mine`, `photo` | Rate My Ride: how many rides are ranked, a page of the top, a player's ride, ride photos. |
+| `rmr rate` | Rates a ride. The one command that changes data on a server: it needs `--confirm`. |
+| `lb views`, `size`, `top`, `around`, `owners` | The leaderboards: which boards exist, their size, the top rows, the rows around a player. With `--tables` (the game's `online_tables.json`, or the folder it is in) a board says whether it is a race-time board and each row of one has its time. |
+| `tournament current`, `standings`, `next`, `rewards` | The week's race, car rule and prizes, the standings, the next weeks, and a player's prizes. |
+
+- The tool has no server list address of its own: it asks the list it is given with `--master` (a launcher passes the player's `online_master_server`); without it no list is asked.
+- It asks no more often than the game does (a launcher keeps to one call every 8 seconds at most), writes only the icon and photo files it is told to keep, and never reads the game's identity key or `larecomp.toml`.
+- The player's Rate My Ride token never goes on a command line: `--token-stdin` reads it from standard input, and only `rmr rate` and `tournament rewards` send it. The other commands use it only to know the player's public owner key (or take `--owner`). It is never printed.
+- Exit code 0 means the document is the answer (a server that does not answer is still an answer); 2 means the command line was wrong.
+- `servers --pretty`, and the other options, are in `src/mc_engine/online/online_tool/README.md`.
+
+## Files the game writes for other programs
+
+| File | Contents |
+|---|---|
+| `logs/online_tables.json` | The game's own online tables, read from its memory a few seconds after start and written once a run (and again after 90 s only if more of the table filled in; a file with the same text is left alone): the stats views with their columns (from the game's XDBF resource) and the session property names with the words of their values (what a room's GameMode and the like mean). The tool reads it to tell a race-time board from a score board, and a launcher or a bug report can read it to name them without the game running. It holds no player data, and nothing of it is shipped with LARecomp: the game writes it from its own files. |
 
 ## Known limits
 

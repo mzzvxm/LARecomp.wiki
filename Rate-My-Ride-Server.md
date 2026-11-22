@@ -7,12 +7,13 @@ The shared server for Rate My Ride, leaderboards and the [Online Tournament](Onl
 CMake target `larecomp_rmr_server` (standalone, no SDK; sources are the Rate My Ride and leaderboard protocol and store files).
 
 ```text
-larecomp_rmr_server [--port 31002] [--data <dir>]
+larecomp_rmr_server [--port 31002] [--bind <ip>] [--data <dir>]
 ```
 
 | Option | Default | Meaning |
 |---|---|---|
 | `--port`, `-p` | `31002` | TCP port. An invalid value prints `invalid port '<x>'`. |
+| `--bind <ip>` | every interface | One local IPv4 address to listen on (the environment variable `LARECOMP_BIND` does the same when `--bind` is not given). A wrong value stops the server with a message; it never falls back to every interface. `--bind 127.0.0.1` keeps the server on this PC. |
 | `--data`, `-d` | `rmr_data` next to the executable | Data folder. It survives restarts. |
 | `--help`, `-h` | | Print usage. An unknown argument prints `unknown argument '<x>' (try --help)`. |
 

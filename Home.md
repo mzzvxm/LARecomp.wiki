@@ -77,7 +77,7 @@ The project overview, build instructions and credits are in the [README](https:/
 
 ## Status
 
-The pages describe the `main` branch as of 20 November 2026. The project changes quickly: when a page and the game disagree, the game's log is the truth, and the page is out of date.
+The pages describe the `main` branch as of 22 November 2026. The project changes quickly: when a page and the game disagree, the game's log is the truth, and the page is out of date.
 
 ## Conventions
 

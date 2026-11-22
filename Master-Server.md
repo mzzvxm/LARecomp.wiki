@@ -7,12 +7,13 @@ The master server does two jobs: it lists relays for the in-game server browser,
 CMake target `larecomp_master_server` (standalone, no SDK).
 
 ```text
-larecomp_master_server [--port 31003] [--transfer-hold-hours 168] [--expire-days 90]
+larecomp_master_server [--port 31003] [--bind <ip>] [--transfer-hold-hours 168] [--expire-days 90]
 ```
 
 | Option | Default | Meaning |
 |---|---|---|
 | `--port` | `31003` | UDP port for announces and probes, and TCP port for HTTP. The same number is used for both. |
+| `--bind <ip>` | every interface | One local IPv4 address for both (the environment variable `LARECOMP_BIND` does the same when `--bind` is not given). A wrong value stops the server with a message; it never falls back to every interface. `--bind 127.0.0.1` keeps the master on this PC. |
 | `--transfer-hold-hours` | `168` | How long a recovery code waits before the nick moves to the new owner, during which the current owner can cancel. Fractions are accepted. |
 | `--expire-days` | `90` | A nick unused this long is free again. Fractions are accepted. |
 
