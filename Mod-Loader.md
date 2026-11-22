@@ -12,13 +12,13 @@ Building runs once per launch, before guest code runs (`Init`). Changes to the m
 
 ## Mod folder
 
-The mod folder sits beside the executable. Three names are accepted and the first one that exists wins: `modloader/`, `mods/`, `models/`. If none exists the loader uses `modloader/`. Mods placed in one of the other two names are ignored and a warning is logged:
+The mod folder sits beside the executable. Three names are accepted and the first one that exists wins: `modloader/`, `mods/`, `models/`. If none exists the loader uses `modloader/`. The case of a folder's name does not matter: `Mods/` and the folders inside a mod (`Rims/`, `Files/`, `Vehicles/`, `Textures_Replace/`) are found on Linux, where the file system tells the spellings apart, as they are on Windows (two folders that differ only in case: the first in name order is used). On Linux the mod folder, like the `music/` folder, is looked for beside the executable, not in the folder the game was started from. Mods placed in one of the other two names are ignored and a warning is logged:
 
 ```text
 [mods] mods/ is ignored: mods are read from modloader/ only; move its folders there
 ```
 
-Each direct subfolder is one mod. The folder name is the mod name used in logs. Folders that are not mods are skipped:
+Each direct subfolder is one mod. The folder name is the mod name used in logs. Folders that are not mods are skipped (the names are compared without regard to case):
 
 | Folder name | Why it is skipped |
 |---|---|

@@ -6,7 +6,7 @@ No cvar is needed for this. The native route described here is always active: it
 
 ## Quick start
 
-1. Create a `music/` folder beside the executable and drop `.mp3` files in it.
+1. Create a `music/` folder beside the executable (on Linux too, whatever the case of its name) and drop `.mp3` files in it.
 2. Name each file `Artist - Title.mp3`.
 3. Start the game. Banks are built at startup; the first start with new files takes longer.
 
