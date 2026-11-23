@@ -230,6 +230,8 @@ The README lists the texture cache defaults as `1536` / `2048` / `64`. The code 
 
 Any cvar: `--name=value`. Values from the command line are used for that run only and are never written to `larecomp.toml` (`src/mc_engine/core/config_save.cpp`). The README documents `--game_data_root` and `--clock_no_scaling=true`. No other flags are parsed by code in this repository.
 
+The launch argument `--join_server=host[:port][,race|room:<gamertag>]` joins a server by itself: see [Online Play](Online-Play#joining-a-server-from-the-command-line).
+
 ## SDK cvars referenced by this repository
 
 These are registered by the ReXGlue SDK, not by code here, so type, default and range are not documented in the source of this repository.

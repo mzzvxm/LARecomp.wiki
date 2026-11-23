@@ -18,12 +18,15 @@ The game's own System Link session layer is used. LAN broadcast cannot cross pro
 - The ONLINE checkbox in the SYSTEM LINK menu switches online on and off in a running game. The SDK gives up if the server does not answer within `mcla_online_connect_timeout_ms`, and online then stays off.
 - The SDK settings `mcla_online.enable`, `mcla_online.server` (`host` or `host:port`), `mcla_online.port` and `mcla_online.connect_timeout_ms` are read by the online client (the flat names `mcla_online_enable`, `mcla_online_server`, `mcla_online_port` and `mcla_online_connect_timeout_ms` still work). They are registered by the SDK, so type and default are not documented in this repository.
 - Rate My Ride and leaderboards reach the same host as the relay on TCP 31002, unless `rmr_server` names another one.
+- `--join_server` (a launch argument, see [Joining a server from the command line](#joining-a-server-from-the-command-line)) switches online on for one run, on the server it names.
 
 ## Server browser (F6)
 
 Opens with F6 (`bind_server_browser`) or the SERVER BROWSER row in the SYSTEM LINK and XBOX LIVE menus. It lists every relay the master lists plus your own, with icon, name, description, players and ping, and each relay's rooms with what they are playing. You can join one. While it is open the game gets no input; keyboard, mouse and a pad drive the window.
 
 Joining uses the game's Quick Match: the browser names the host by its vip, the game's search keeps only that host, and the join script does the rest. "Play on this server" joins any session of that mode on the relay or hosts one for the next player. If the host is gone, the join is turned into the game's own "networking problem" error instead of making you host.
+
+Joining from the pause menu: with the pause menu open on the SYSTEM LINK or XBOX LIVE page, the browser starts the search from that page and closes nothing, as the game's own QUICK CRUISE does. From any other state the join closes the pause menu first (only when one is open), waits until the game runs again, goes to the page and waits for it to finish loading, then checks that the search started (it asks again, twice, when it did not). A join is not started from a race, from the garage or while you are already in an online session: the browser says why (see the reasons below, and the table of [Joining a server from the command line](#joining-a-server-from-the-command-line)). "Done" in `logs/join_server.txt` means the game is in a session. A join you click while the city is still loading also waits for the game's start-up message box to close, if one is on screen; one that stays open for 2 minutes cancels the join (`message_box`).
 
 If a room belongs to a relay other than the one you are on, the browser stores the room in `server_browser_pending` and restarts to switch servers.
 
@@ -34,6 +37,60 @@ If a room belongs to a relay other than the one you are on, the browser stores t
 | `server_browser_show_icons` | `true` | Show each server's icon. |
 
 The browser asks the list and each relay through the same code as the [command-line tool](#the-command-line-tool) (`src/mc_engine/online/server_browser/browser_query.cpp`). The list is cut at 128 servers, 8 are asked at a time, and a relay that does not answer its details within 800 ms is shown as not answering. The list itself gets 1.5 s to connect and 3 s for its answer. Every text a relay sends (its name, its rooms) is cleaned of control characters, and an icon is used only when it is a PNG of at most 64 KB whose header claims at most 512 pixels on a side.
+
+## Joining a server from the command line
+
+`--join_server` joins a server by itself, without the server browser. The game goes online on that server for this run only (the same as `--mcla_online_enable=true --mcla_online_server=host:port`; nothing is written to `larecomp.toml`, and a `larecomp.toml` line for `join_server` is ignored with a log line) and joins as the browser's Join button would, with no offer to accept and no 3 minute expiry. It overrides `--mcla_online_server` and `--mcla_online_enable` for the run (the log says so when they were given too). The argument is the setting `join_server` (debug only, never saved).
+
+| Argument | Joins |
+|---|---|
+| `--join_server=host[:port]` or `--join_server=host[:port],cruise` | Cruise: any Cruise session on that server, or hosts one for whoever comes next |
+| `--join_server=host[:port],race` | Race: any Race session on it, or hosts one |
+| `--join_server=host[:port],room:<gamertag>` | the room that player hosts (if nobody of that name hosts, the room of that name); `host[:port],<gamertag>` is the same for a text that is not `cruise` or `race` |
+
+The port is the relay's (31000 if left out). The host is a name or an address made of letters, digits, dots and hyphens; IPv6 addresses are not accepted. A room is found by the relay's room list, which relays of 16 October 2026 and newer answer (an older one cannot be asked for its rooms).
+
+What the game does, in order:
+
+1. It waits for you to press Start and for the game to reach free roam with your car on the road (up to 20 minutes: a first start that builds shaders takes a while). The join never starts from the title screen, the loading screen or a menu. It also waits until the message box the game shows after Start has closed (and a moment after it); a message box that stays open for the whole 20 minutes cancels the join with the reason `message_box`.
+2. It asks the relay: does it answer (3 tries, 2 seconds apart), which mods does it need and does the game have them, and for a room, is it listed and not full (a room that is not listed yet is waited for 45 seconds). The whole check is given up after 3 minutes.
+3. It starts the same join as the server browser. If the pause menu is open it closes it first and waits until the game runs again.
+
+What happens is written in the log (`[join_server]` lines) and in `logs/join_server.txt`, which the launcher reads. A failure also opens the server browser with the sentence in red. The file is rewritten whole on every change:
+
+```
+join_server_status=1
+state=waiting|connecting|searching|joining|done|failed
+server=host:port
+target=cruise|race|room:<name>
+reason=<word>        (only when failed)
+message=<a sentence>
+updated=<unix seconds>
+```
+
+`done` and `failed` are final. The reasons, with the sentence the game shows and logs:
+
+| `reason` | Meaning |
+|---|---|
+| `bad_argument` | The argument is not valid (the message says what is wrong with it). |
+| `online_unavailable` | Online play is not available on Linux yet. |
+| `online_failed` | Online play could not be switched on: the server did not answer. |
+| `server_unreachable` | The server did not answer (also when the relay check took more than 3 minutes). |
+| `server_too_old` | The server is too old to list its rooms, so the room cannot be found. |
+| `mods_missing` | The server needs mods this game does not have (the message lists them). |
+| `room_not_found` | No room hosted by that gamertag was found on the server. |
+| `room_ambiguous` | More than one room has that name: join it by its host's gamertag. |
+| `room_full` | The room is full. |
+| `room_gone` | The room is gone: it closed, is full, or is in another mode. |
+| `host_no_answer` | The room did not answer the search. |
+| `world_timeout` | The game did not reach the city in the time allowed, so the join was cancelled. |
+| `pause_open` | The pause menu stayed open, so the join was cancelled. |
+| `message_box` | A message box in the game stayed open, so the join was cancelled. |
+| `menu_unavailable` | The game's online menu could not be opened. |
+| `race_on` | A race is on: finish or quit it, then join. |
+| `garage_open` | The garage is open: leave it, then join. |
+| `in_session` | You are already in an online session: leave it from the pause menu first, then join. |
+| `no_session` | The game's search did not start or join a session. |
 
 ## Nick check and identity (F8)
 
@@ -135,11 +192,13 @@ Full rows with sources: [Settings Reference](Settings-Reference#online).
 
 | File | Contents |
 |---|---|
+| `logs/join_server.txt` | The progress and result of `--join_server`, as described under [Joining a server from the command line](#joining-a-server-from-the-command-line). It is removed at the start of a run that has no `--join_server`, so it is never an earlier run's answer. |
 | `logs/online_tables.json` | The game's own online tables, read from its memory a few seconds after start and written once a run (and again after 90 s only if more of the table filled in; a file with the same text is left alone): the stats views with their columns (from the game's XDBF resource) and the session property names with the words of their values (what a room's GameMode and the like mean). The tool reads it to tell a race-time board from a score board, and a launcher or a bug report can read it to name them without the game running. It holds no player data, and nothing of it is shipped with LARecomp: the game writes it from its own files. |
 
 ## Known limits
 
 - A relay older than 16 October 2026 does not answer the info queries the browser uses (`src/mc_engine/online/relay_info.h`).
+- `--join_server` needs the game's online client, which is not available on Linux yet (the reason is `online_unavailable`). A room cannot be joined on a relay older than 16 October 2026, which does not list its rooms.
 
 ## Troubleshooting
 
@@ -152,3 +211,5 @@ Full rows with sources: [Settings Reference](Settings-Reference#online).
 | Boards empty | `leaderboards_enabled` off, or the server on TCP 31002 is not reachable. |
 | ONLINE TOURNAMENT says "server is not available" | Same as Rate My Ride, or the server predates tournaments (13 November 2026). |
 | The log says `[identity] ... is unreadable here; moved aside, starting a new identity` | The key file could not be read (another Windows user wrote it, or it is damaged), so it was kept as `<id>.key.unreadable` in the identity folder and the game made a new identity. A backup or the recovery code brings the old nick back. If it says `could not be moved aside`, the file was left alone and this session runs on an identity that is not saved. |
+| `--join_server` ends with `state=failed` | Read `reason=` and `message=` in `logs/join_server.txt`; the table under [Joining a server from the command line](#joining-a-server-from-the-command-line) says what each reason means. |
+| Join says a race is on, the garage is open or you are in a session | A join starts from free roam, or from the pause menu's SYSTEM LINK or XBOX LIVE page. Finish or quit the race, leave the garage, or leave the online session from the pause menu, then join again. |
