@@ -22,8 +22,8 @@ The project overview, build instructions and credits are in the [README](https:/
 
 | Page | Contents |
 |---|---|
-| [Getting Started](Getting-Started) | Requirements, game data folder, first launch, where settings and logs live, when `larecomp.toml` is rewritten, hotkeys. |
-| [Troubleshooting](Troubleshooting) | Known issues, log messages and their fixes, FAQ. |
+| [Getting Started](Getting-Started) | Requirements, game data folder, first launch, where settings and logs live, the ray tracing data, when `larecomp.toml` is rewritten, hotkeys. |
+| [Troubleshooting](Troubleshooting) | Known issues, log messages and their fixes, Linux and the Steam Deck, FAQ. |
 | [Glossary](Glossary) | Project terms. |
 
 ### Settings
@@ -31,7 +31,7 @@ The project overview, build instructions and credits are in the [README](https:/
 | Page | Contents |
 |---|---|
 | [Settings Reference](Settings-Reference) | Every setting with type, default, range, menu location and source file; the pause menu layout; the DEBUG menu; environment variables. |
-| [Settings Renderer Advanced](Settings-Renderer-Advanced) | Diagnostic and tuning settings of the two renderers. |
+| [Settings Renderer Advanced](Settings-Renderer-Advanced) | How the lights, reflections and ray traced effects of the Plume renderer work, and the diagnostic and tuning settings of the two renderers. |
 | [Debug Options](Debug-Options) | `debug_options.txt` and the table of the game's developer options. |
 
 ### Game features
@@ -77,7 +77,7 @@ The project overview, build instructions and credits are in the [README](https:/
 
 ## Status
 
-The pages describe the `main` branch as of 22 November 2026. The project changes quickly: when a page and the game disagree, the game's log is the truth, and the page is out of date.
+The pages describe the `main` branch as of 24 November 2026. The project changes quickly: when a page and the game disagree, the game's log is the truth, and the page is out of date.
 
 ## Conventions
 

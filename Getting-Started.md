@@ -45,9 +45,21 @@ The ISO install wizard and the other dialogs are ImGui windows drawn before the 
 |---|---|---|
 | `larecomp.toml` | Saved settings. Flat `key = value` lines. | `src/mc_engine/core/config_save.cpp`, README |
 | `logs/larecomp_NNN.log` | Rolling main log. | `documentation/RUNNING.md` |
+| `cache/shaders/` (`shader_pack_dir`) | The shader packs, built from your game files on the first start. Its `city` folder holds the ray tracing data (see [Ray tracing data](#ray-tracing-data)). Where that folder cannot be written the packs go to `larecomp/cache/shaders` in the local application data folder. | `src/gpu/shaders.cpp` |
+| `logs/city_pack_build.txt`, `logs/city_hit_build.txt`, `logs/city_hit_check.txt` | The logs of the city data actions. | `documentation/RUNNING.md` |
+| `logs/join_server.txt`, `logs/online_tables.json` | The result of `--join_server` and the tables the launcher reads. See [Online Play](Online-Play). | `src/mc_engine/online/server_browser/join_server_core.h`, `src/mc_engine/online/online_tables_core.h` |
 | User data root | Saves, shader cache, achievements. Defaults to a `larecomp` folder under the user's Documents. If that cannot be written, data moves to a `larecomp` folder under the local application data folder, existing saves are copied, and a `.moved_from_documents` marker keeps it there. Setting `user_data_root` (`app.user_root`) overrides the choice. | `src/larecomp_app.cpp` |
 | `<mod folder>/` | `modloader/`, `mods/` or `models/` beside the executable. See [Mod Loader](Mod-Loader). | `src/mc_engine/modloader/modloader.h` |
 | `debug_options.txt`, `menu_cameras.txt` | Read from the working directory. See [Debug Options](Debug-Options) and [Menu Cameras](Menu-Cameras). | `src/mc_engine/hooks/dev_options.cpp`, `src/mc_engine/camera/menu_camera.cpp` |
+
+## Ray tracing data
+
+On a PC whose graphics card can ray trace, the ray traced effects of the city (RT SHADOWS, RT CITY REFLECTIONS, RT BOUNCE LIGHT, and the ray traced fallback of REFLECTIONS ON SURFACES; see [Ray traced city](Settings-Renderer-Advanced#ray-traced-city-shadows-reflections-bounce-light)) read data about the city that is built from your own game files. It lives in the `city` folder of the shader pack folder (`cache/shaders/city`), takes about 500 MB, and is never shipped or shared.
+
+- The launcher's setup builds it after the shader packs and the graphics pipelines ("Preparing ray tracing data"). It needs about 260 MB of free room for the first file and 300 MB for the other two, and does nothing on a PC with no ray tracing graphics card. A setup that cannot finish it does not fail: the first file keeps RT SHADOWS working, and the next setup or update tries again. The launcher's Install page shows the folder and its size.
+- Without the launcher the game builds the same files itself, in the background, the first time an effect that reads them is on; the rows that wait say BUILDING DATA until they are done.
+- By hand: `larecomp.exe --build_city_pack`, then `--build_city_hit`; `--check_city_hit` says whether they are current (and `--check_city_hit_deep=true` reads them all back). See [Launch actions that do a job and close](Settings-Reference#launch-actions-that-do-a-job-and-close).
+- Delete the `city` folder and it is built again. It is also built again by itself when the game files or the program's version change.
 
 ## Settings: how they are set
 
@@ -63,7 +75,7 @@ Names: since 0.11 the SDK's own settings have scoped names (`gpu.vsync`, `ui.ful
 
 ### When the game rewrites `larecomp.toml`
 
-Settings changed in the pause menu apply at once and are saved when the submenu is left (`src/mc_engine/menus/pause_menu.cpp`). Rules from `src/mc_engine/core/config_save.cpp` and `src/profile/larecomp_profile_store.h`:
+Settings changed in the pause menu apply at once and are saved when the submenu is left (`src/mc_engine/menus/pause_menu.cpp`); closing the game with Alt+F4 or the window's close button while a page is still open saves its change too. Rules from `src/mc_engine/core/config_save.cpp` and `src/profile/larecomp_profile_store.h`:
 
 - Only cvars changed at runtime (by a menu, the F4 settings panel or the console) are written. Values that came from the command line, the environment or the file itself are not.
 - A cvar tagged debug-only that was changed while the game ran is never written, and its line in the file, if there is one, is not touched: debug settings last one session. That covers the DEBUG menu, the F4 panel and the console. The F4 panel's Ctrl+S says how many it left out. To keep one, use a launch argument or write the line by hand.
