@@ -63,6 +63,10 @@ Builds made with the CMake option `LARECOMP_DEV_TOOLS=ON` (off by default, so no
 
 The selection is the cvar `mcla_compare_effect` (debug only; F4 and the command line set it too, and only they can select `bloom`, the glow size fix). `mcla_compare_label_seconds` is how long the label stays up. Without the option there is no key, no setting and no code, and the pause menu has no row for any of it. Source: `src/mc_engine/display/effect_compare.cpp`, `CMakeLists.txt`; the cvars are in [Settings Renderer Advanced](Settings-Renderer-Advanced).
 
+## Native present timing
+
+The `[gpu] scene (interval)` log line breaks GPU wait time into present call, frame fence, image acquisition and present slot time, in milliseconds per frame. For D3D12 testing in a locked or screenless session, start with `--debug_menu --mcla_test_present_nowait=true` and frame generation off. This debug switch defaults to OFF and is read at startup. When DXGI cannot present immediately, the display skips that image and the renderer keeps the frame's fence. The log reports `dropped_present_count` and `dropped_present_total`. Vulkan uses its regular present path.
+
 ## Option names
 
 540 unique names, from `src/mc_engine/menus/debug_options_table.inc`. The comment in that file says 541 stubs. All are undocumented in this repository apart from the six named above.

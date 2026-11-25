@@ -32,7 +32,7 @@ If a room belongs to a relay other than the one you are on, the browser stores t
 
 | Cvar | Default | Effect |
 |---|---|---|
-| `online_master_server` | see [Settings Reference](Settings-Reference#online) | Server list: `host` or `host:port` of a master (port 31003 if omitted). Empty means no list, only your own servers and the current one. |
+| `online_master_server` | see [Settings Reference](Settings-Reference#online) | Server list: `host` or `host:port` of a master (port 31003 if omitted). An empty or whitespace-only value uses your own servers and the current one. Delete the setting to restore the default list. |
 | `server_browser_servers` | `""` | Your own relays, comma-separated `host:port`. |
 | `server_browser_show_icons` | `true` | Show each server's icon. |
 
