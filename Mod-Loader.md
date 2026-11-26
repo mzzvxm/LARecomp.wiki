@@ -83,6 +83,7 @@ Rules from `ScanRawFiles` and `Init`:
 
 - Mods are scanned in directory order of the operating system. Within a mod: characters, then `rims/`, then `files/`, then `vehicles/`.
 - For duplicate paths among raw files the first one wins and later ones are logged and dropped.
+- If a car build and the same mod's `files/` supply the same archive path, the mod's raw file wins. The loader still applies any renames or edits needed for that car.
 - For texture replacements the order is defined: the loose folder first, then mod folders in name order. See [Texture Modding](Texture-Modding).
 - `xarchive_mods.rpf` is mounted after the shipped archives. Custom music archives (`xarchive_music_NN.rpf`) are mounted before it, per the loader's comments. Each music archive holds up to 3 GiB of payload.
 

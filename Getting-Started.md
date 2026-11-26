@@ -35,7 +35,7 @@ Several dialogs can appear before the game starts. Each is skipped when it has n
 |---|---|---|---|
 | ISO install wizard | No valid game data folder was found. Validates that the ISO is an Xbox 360 image whose `default.xex` carries the expected title, then installs into the game data folder. | `LARECOMP_INSTALL_ISO` environment variable runs an unattended install. | `src/isoinstaller/larecomp_iso_installer.cpp` |
 | Save import wizard | No usable `mc4.sav` exists in the content store yet. Imports a save from Xenia (`mc4.sav`, copied as is) or RPCS3 (`RAGE.SAV`, build tag patched). | `skip_save_import` cvar. Skipping is not an error; the game creates a new save. | `src/saveporter/larecomp_save_porter.cpp` |
-| Save picker | Several saves exist on disk and the choice is not fixed. Lists existing saves, can start a new one, can remember the choice. | `profile_auto_select` with `user_name` set. Holding Shift while the game starts shows the picker once anyway. | `src/profile/larecomp_profile_picker.cpp` |
+| Save picker | Opens at each start by default, even when there is one save. Choose an existing save, start a new one or tick Always use this save. | Always use this save sets `profile_auto_select` with `user_name`. Hold Shift at startup to open the picker for one run. | `src/profile/larecomp_profile_picker.cpp` |
 
 The ISO install wizard and the other dialogs are ImGui windows drawn before the runtime exists.
 
@@ -49,8 +49,11 @@ The ISO install wizard and the other dialogs are ImGui windows drawn before the 
 | `logs/city_pack_build.txt`, `logs/city_hit_build.txt`, `logs/city_hit_check.txt` | The logs of the city data actions. | `documentation/RUNNING.md` |
 | `logs/join_server.txt`, `logs/online_tables.json` | The result of `--join_server` and the tables the launcher reads. See [Online Play](Online-Play). | `src/mc_engine/online/server_browser/join_server_core.h`, `src/mc_engine/online/online_tables_core.h` |
 | User data root | Saves, shader cache, achievements. Defaults to a `larecomp` folder under the user's Documents. If that cannot be written, data moves to a `larecomp` folder under the local application data folder, existing saves are copied, and a `.moved_from_documents` marker keeps it there. Setting `user_data_root` (`app.user_root`) overrides the choice. | `src/larecomp_app.cpp` |
+| `mc4_owned_cars.bin` | Cars beyond the first 30, kept beside the save when `owned_cars_limit` is above 30. Copy the whole save folder to keep the extra cars and their matching files. | `src/mc_engine/hooks/owned_cars.cpp` |
 | `<mod folder>/` | `modloader/`, `mods/` or `models/` beside the executable. See [Mod Loader](Mod-Loader). | `src/mc_engine/modloader/modloader.h` |
 | `debug_options.txt`, `menu_cameras.txt` | Read from the working directory. See [Debug Options](Debug-Options) and [Menu Cameras](Menu-Cameras). | `src/mc_engine/hooks/dev_options.cpp`, `src/mc_engine/camera/menu_camera.cpp` |
+
+The garage holds 30 cars by default. Set `owned_cars_limit` in `larecomp.toml` and restart to keep up to 255. If you saved with the stock limit after using the expanded garage, restore your higher limit and set `owned_cars_recover_unmatched=true` for one start to recover the extra cars.
 
 ## Ray tracing data
 
@@ -119,7 +122,7 @@ Non-Release builds log at `trace` by default, which the README describes as enou
 | F10 (`bind_gpu_trace_next`) | Write a raw trace of the next guest frame (Plume renderer). | `src/gpu/renderer.cpp` |
 | F11 (`bind_gpu_renderdoc_capture`) | Capture the next frame with RenderDoc (Plume renderer). | `src/gpu/renderer.cpp` |
 | F12 (`bind_mcla_compare_next`) | Developer builds only (`LARECOMP_DEV_TOOLS=ON`): selects the next effect for the compare key (bounce light, contact shadows, sun shafts, ambient occlusion, shadow filter, self-reflections, then the first again), with a label at the top of the screen. | `src/mc_engine/display/effect_compare.cpp` |
-| Ctrl+F12 (`ui.bind.mcla_director`) | Open or close the Director panel, the trailer toolkit's window (the setting `mcla_director_panel`, also a row on the DEBUG menu's TOOLS page). See [Settings Reference](Settings-Reference#mclacinematic-45). | `src/mc_engine/ui/director_panel.cpp` |
+| Ctrl+F12 (`ui.bind.mcla_director`) | Open or close the Director panel, the trailer toolkit's window (the setting `mcla_director_panel`, also a row on the DEBUG menu's TOOLS page). See [Settings Reference](Settings-Reference#debug-and-diagnostics). | `src/mc_engine/ui/director_panel.cpp` |
 
 The README and `documentation/RUNNING.md` describe the pause menu as Start or Escape, then Options. The tab list in those files predates the current menu; use [Settings Reference](Settings-Reference#pause-menu-layout) for the layout in the source.
 

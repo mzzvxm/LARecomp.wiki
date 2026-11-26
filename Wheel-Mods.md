@@ -47,6 +47,10 @@ Wheel mods and car mods do not touch each other's files. A wheel mod changes wha
 
 `garage_tire_offset` (default on) adds a TIRE OFFSET row to the garage's wheels > dimensions screen. It edits the per-car `TireOffset0/1` bytes that the retail game parses and never uses, and moves the wheel sideways: `tire_offset_step` metres per notch, 17 notches from -8 to +8 (about 10 cm each way at the default 0.012). `tire_offset_targets` is a bitmask of the five per-wheel matrix blocks it moves (31 = all). It adjusts how far a wheel sits out of the body on one car; it does not change the wheel mesh or its fit on the axle, which is what `model_mods_rim_*` does.
 
+### CAMBER
+
+For four-wheel cars, the garage's WHEELS > DIMENSIONS screen lets you set the wheel tilt for the front, rear or both axles. CAMBER runs from -15 to +5 degrees and is saved with the car. 0 keeps the wheels upright. `garage_camber` enables the row and defaults to on.
+
 ## Orientation, size and texture
 
 Applied automatically, with restart-only cvars to adjust. Full rows in [Settings Reference](Settings-Reference#mclamods-45).

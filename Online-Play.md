@@ -20,6 +20,10 @@ The game's own System Link session layer is used. LAN broadcast cannot cross pro
 - Rate My Ride and leaderboards reach the same host as the relay on TCP 31002, unless `rmr_server` names another one.
 - `--join_server` (a launch argument, see [Joining a server from the command line](#joining-a-server-from-the-command-line)) switches online on for one run, on the server it names.
 
+## Session size
+
+The host menu can offer up to 31 players. A race still takes up to 16 racers. To change the host menu's upper limit, set `net_max_players` in `larecomp.toml` and restart. Use 16 for the game's original session limit.
+
 ## Server browser (F6)
 
 Opens with F6 (`bind_server_browser`) or the SERVER BROWSER row in the SYSTEM LINK and XBOX LIVE menus. It lists every relay the master lists plus your own, with icon, name, description, players and ping, and each relay's rooms with what they are playing. You can join one. While it is open the game gets no input; keyboard, mouse and a pad drive the window.
@@ -153,6 +157,10 @@ The mode runs in the game; the storage that died with the original servers is re
 Without a server, Rate My Ride falls back to a local store on your PC.
 
 The ONLINE TOURNAMENT mode uses the same settings and server; see [Online Tournament](Online-Tournament).
+
+## Car config repairs
+
+LARecomp repairs broken vinyl layers and impossible tuning values on received cars and Rate My Ride imports. It also checks your garage cars when loading a save. Turn `online_car_guard_notice` off to hide repair messages. Repairs still run.
 
 ## Other online cvars
 

@@ -236,6 +236,8 @@ The first field is a key, not the text. The game looks it up in its string table
 
 The loader does not write string tables.
 
+The built-in garage fixes make side exhausts available on the Impala 64, Malibu 65, Bel Air 55 and Riviera 63, and add the missing CLK63 AMG exterior part variants and city bus performance list. The Impala 64 also gets a height fix for its second rear bumper.
+
 ## Where a part is placed
 
 A part file is authored relative to the bone that draws it (a bumper is centred on its bumper bone), except the few slots whose bone sits at the car's origin (cabin, seats and, on most cars, the lamps), which are in car space. The model arrives in car space, so each part is moved into its slot like this:

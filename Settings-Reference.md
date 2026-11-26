@@ -6,20 +6,20 @@ Counts, from the rows of the tables below (the `REX_SETTING` rows of `src/settin
 
 | Page | Cvars |
 |---|---|
-| Graphics and performance | 76 |
+| Graphics and performance | 85 |
 | Audio | 9 |
-| Input (controller, keyboard, wheel) | 104 |
-| Camera and HUD | 83 |
-| Gameplay and world | 59 |
-| Online | 21 |
+| Input (controller, keyboard, wheel) | 105 |
+| Camera and HUD | 87 |
+| Gameplay and world | 61 |
+| Online | 23 |
 | Mods | 45 |
 | Startup, saves and text | 9 |
-| Debug and diagnostics | 64 |
-| This page, total | 470 |
-| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 549 |
-| All | 1019 |
+| Debug and diagnostics | 69 |
+| This page, total | 493 |
+| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 553 |
+| All | 1046 |
 
-The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 1019 (1016 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
+The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 1046 (1043 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
 
 ## How to read the tables
 
@@ -298,7 +298,7 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 
 ## Graphics and performance
 
-### `MCLA/Patches` (27)
+### `MCLA/Patches` (36)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -318,6 +318,15 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `unlock_wheel_fit` | bool | `false` | - | toml / CLI | Allow every stock rim size, tire profile, tire width and ride height regardless of the car's clearance metrics. | `src/mc_engine/hooks/vehicle.cpp` |
 | `warp_transition_fix` | bool | `true` | - | toml / CLI | Finish a cinematic warp (pause menu -> garage from far away) whose camera flight ended between two frames. Debug only. | `src/mc_engine/hooks/warper.cpp` |
 | `garage_tire_offset` | bool | `true` | - | toml / CLI | Add a TIRE OFFSET row to the garage wheels > dimensions screen, editing the per-car TireOffset0/1 bytes retail parses but never uses. Debug only. | `src/mc_engine/menus/pause_menu.cpp` |
+| `car_mesh_fixes` | bool | `true` | - | toml / CLI | Raises the Impala 64's second rear bumper, which sits too low. | `src/mc_engine/gameplay/car_mesh_fixes.cpp` |
+| `garage_camber` | bool | `true` | - | toml / CLI | Adds CAMBER to the garage's WHEELS > DIMENSIONS screen. Set the front, rear or both axles from -15 to +5 degrees. 0 keeps the wheels upright. The angle is saved per car. | `src/mc_engine/menus/pause_menu.cpp` |
+| `garage_menu_fixes` | bool | `true` | - | toml / CLI | Adds the lowriders' side exhausts, the CLK63 AMG's missing third and fourth exterior part variants, and the city bus's performance list. | `src/mc_engine/gameplay/garage_fixes.cpp` |
+| `garage_unlock_parts` | bool | `false` | - | F4 / toml / CLI | Lets testers select locked entries in the garage's part menus. Parts bought during the test stay bought. Career unlocks stay as they were. Debug only. | `src/mc_engine/gameplay/garage_part_unlock.cpp` |
+| `owned_cars_keep_all_generations` | bool | `false` | - | toml / CLI | Keep all extra-car save files set aside from earlier saves, including files a later load finds unused. Needs a restart. Debug only. | `src/mc_engine/hooks/owned_cars.cpp` |
+| `owned_cars_limit` | int32 | `30` | - | toml / CLI | Garage capacity, from 30 to 255 cars per save. Above 30, extra cars go in `mc4_owned_cars.bin` beside the save. A build with the stock limit shows the first 30. If you save there, use `owned_cars_recover_unmatched` to bring the extra cars back. Needs a restart. | `src/mc_engine/hooks/owned_cars.cpp` |
+| `owned_cars_poison_static` | bool | `false` | - | toml / CLI | Fill the original profile car slots with a test pattern while the expanded garage is active, to catch reads from those slots. Needs a restart. Debug only. | `src/mc_engine/hooks/owned_cars.cpp` |
+| `owned_cars_recover_unmatched` | bool | `false` | - | toml / CLI | With the expanded garage enabled, recover extra cars from the newest side file if the loaded save holds exactly 30 cars and has no matching side file. Enable for one start, then turn it off. Needs a restart. | `src/mc_engine/hooks/owned_cars.cpp` |
+| `owned_cars_test_fill` | int32 | `0` | - | toml / CLI | After loading a save, copy the current car until the garage has this many cars. 0 leaves the garage as loaded. Needs a restart. Debug only. | `src/mc_engine/hooks/owned_cars.cpp` |
 | `tire_offset_step` | double | `0.012` | - | toml / CLI | Metres of lateral wheel movement per TIRE OFFSET notch (17 notches, -8..+8, so the default spans about +/-10 cm). 0 disables the effect while leaving the garage row usable. Debug only. | `src/mc_engine/gameplay/tire_offset.cpp` |
 | `tire_offset_targets` | uint32 | `31` | - | toml / CLI | Bitmask (decimal) of the per-wheel matrix blocks TIRE OFFSET moves: 1 = model+1088 (the tyre), 2 = +1344, 4 = +1600, 8 = +1856, 16 = +1920. 31 moves all five; drop bits to find which block owns which part. Debug only. | `src/mc_engine/gameplay/tire_offset.cpp` |
 | `frame_step_cap` | string | `adaptive` | - | toml / CLI | How far one frame may advance the game's clock after a stall (a texture-streaming hitch, a long load): the step is cut to this and the game plays that instant in slow motion, as the console did, instead of jumping ahead. adaptive (the default) is 1.5 times the recent median frame time, never below 34 ms or above 125 ms: about 34 ms at 60 FPS, 50 ms at a steady 30 FPS (so a slow PC never runs in slow motion). Or a number of milliseconds for a fixed cap, 16 to 1000 (125 was the old fixed cap). The cap cannot be turned off, and the MCLA_MAX_FRAME_MS environment variable, when set, wins (as a fixed number). Debug only. | `src/mc_engine/hooks/frame_timing.cpp` |
@@ -427,7 +436,7 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 
 ## Input (controller, keyboard, wheel)
 
-### `MCLA/Input` (37)
+### `MCLA/Input` (38)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -448,6 +457,7 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `map_mouse_zoom` | bool | `true` | - | menu: GAMEPLAY > MAP MOUSE > MAP MOUSE ZOOM; toml / CLI | Zoom the full map with the scroll wheel. The camera height is the zoom, so this walks it through the game's own min/max at +1124/+1128. | `src/mc_engine/input/map_mouse.cpp` |
 | `map_mouse_zoom_step` | double | `1.15` | 1.01 to 3.0 | toml / CLI | Multiplier applied to the map camera's height per wheel detent. Debug only. | `src/mc_engine/input/map_mouse.cpp` |
 | `menu_mouse` | bool | `true` | - | menu: RECOMP SETTINGS > MOUSE IN MENUS; toml / CLI | Use the mouse in the game's menus: moving the pointer over a row highlights it, a left click is A on it (on the left or right part of a settings row, the arrow: it steps the value), the right button is B, the wheel moves the highlight. The pointer stays on screen while a menu is up and the mouse is what you last used. Off, the mouse does nothing in menus. Live. | `src/mc_engine/input/menu_mouse.cpp` |
+| `kb_latency_log` | bool | `false` | - | F4 / toml / CLI | Log keyboard timing from the window to the game's input poll. On Windows, also measure the time from the OS to the window. Reports poll count and the longest gap every five seconds. Debug only. | `src/mc_engine/keyboard_native.cpp` |
 | `menu_mouse_dump` | bool | `false` | - | toml / CLI (debug) | Debug: log once what the mouse sees of the menu that is up (the movie, its scale onto the stage, the list and the menu object the game drew last, the clip tree and every slot's place); again each time it is set to true. How a menu that falls back gets its rows read. | `src/mc_engine/input/menu_mouse.cpp` |
 | `menu_mouse_dump_new` | bool | `false` | - | toml / CLI (debug) | Debug: the same dump once for every new menu the mouse meets, fallbacks included, up to 24 a run. For test tours: set it before the first menu opens. | `src/mc_engine/input/menu_mouse.cpp` |
 | `menu_mouse_row_offset` | double | `0.0` | -60.0 to 60.0 | toml / CLI (debug) | Debug: moves every menu row's place for the mouse up or down, in the menu's own pixels (about -12 moves a row's origin to its middle). | `src/mc_engine/input/menu_mouse.cpp` |
@@ -558,11 +568,15 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 
 ## Camera and HUD
 
-### `MCLA/Camera` (38)
+### `MCLA/Camera` (42)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
 | `cam_freelook` | bool | `true` | - | menu: GAMEPLAY > CAMERA > LOOK AROUND > MOUSE LOOK; toml / CLI | Mouse look on the gameplay camera. The shipped lookaround is four digital pan actions easing towards clamped limits, which is why the camera settles on a handful of angles instead of following you. With this on, the mouse steers the view directly while you drive with the keyboard and mouse: the pointer is hidden and locked (the window's relative mouse mode, raw counts from the mouse) and the view eases back behind the car when the mouse has been still for a moment. It is active only while the keyboard and mouse are the last thing you used, with the car on the road: no menu, map, phone or overlay up, and the window in front. A controller's right stick looks around as it always did. | `src/mc_engine/camera/camera_look.cpp` |
+| `cam_freelook_boom` | bool | `false` | - | toml / CLI | Mouse look orbits the car's center in chase views and turns in place in the bumper and cockpit views. The game's camera collision still applies. Off keeps the original mouse look. | `src/mc_engine/camera/camera_look.cpp` |
+| `cam_freelook_inplace_dist` | double | `3.0` | 0.0 to 20.0 | F4 / toml / CLI | With `cam_freelook_boom`, gameplay cameras within this horizontal distance of the car's center turn in place. Cameras marked as mounted on the car also turn in place. Debug only. | `src/mc_engine/camera/camera_look.cpp` |
+| `cam_orbit_record` | bool | `false` | - | F4 / toml / CLI | Record up to 36,000 gameplay camera updates while mouse look is engaged in `cam_orbit.csv` beside the executable. Works with either mouse look mode. Debug only. | `src/mc_engine/camera/camera_look.cpp` |
+| `mouse_menu_drag` | bool | `true` | - | toml / CLI | Hold the left or right mouse button and drag to move the garage or photo camera as with the right stick. In the pause menu, drag sideways to enter photo mode. | `src/mc_engine/input/mouse_look.cpp` |
 | `cam_freelook_sens` | double | `0.0035` | 0.0001 to 0.05 | menu: GAMEPLAY > CAMERA > LOOK AROUND > MOUSE SENS; toml / CLI | Mouse look sensitivity: radians of view movement per count the mouse reports. 0.0035 turns the view a full circle for about 6 cm of movement on an 800 DPI mouse and about 3 cm on a 1600 DPI one; a mouse with a higher DPI turns further for the same movement, so lower this for it. | `src/mc_engine/camera/camera_look.cpp` |
 | `cam_freelook_yaw_limit` | double | `3.14159` | 0.1 to 3.15 | toml / CLI | How far the view may turn left or right, in radians. Pi is all the way round. This is the cap on our own angle, not the game's -- the game's own limits are what this feature overwrites. Debug only. | `src/mc_engine/camera/camera_look.cpp` |
 | `cam_freelook_pitch_limit` | double | `0.7` | 0.05 to 1.5 | toml / CLI | How much tilt the mouse may accumulate, in radians. This caps the input, not the result -- where the camera ends up is decided by the two elevation limits below, which are what keep it out of the ground. Debug only. | `src/mc_engine/camera/camera_look.cpp` |
@@ -725,7 +739,7 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `squash_up_axis` | int32 | `2` | - | toml / CLI | Which car-space axis is up: 0 = X, 1 = Y, 2 = Z (RAGE default). The other two axes take the anti-phase widening. Debug only. | `src/mc_engine/gameplay/squash_stretch.cpp` |
 | `squash_traffic` | bool | `false` | - | toml / CLI | Apply the squash to every car in the world instead of just the player's. Debug only. | `src/mc_engine/gameplay/squash_stretch.cpp` |
 
-### `MCLA/Garage` (7)
+### `MCLA/Garage` (9)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -733,6 +747,8 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `export_vinyl` | bool | `false` | - | toml / CLI | Export the current car's vinyl layers to a .vgp file in &lt;exe dir&gt;/vinyls/ (auto-named `vinyl_<car>_<timestamp>.vgp`). Toggle ON while in the garage with a car loaded; it fires once and flips back OFF. Share the file; import later. Debug only. | `src/mc_engine/hooks/vinyl.cpp` |
 | `import_vinyl` | string | `""` | - | toml / CLI | Import a .vgp vinyl package onto the current car. Type the file name (found in &lt;exe dir&gt;/vinyls/, with or without the .vgp extension) and press Enter while in the garage with a car loaded. It overwrites the car's current vinyl layers and re-composites, then clears the field. Debug only. | `src/mc_engine/hooks/vinyl.cpp` |
 | `vinyl_auto_readback` | bool | `true` | - | toml / CLI | Fix: car vinyls only load outside the Vinyl Editor when GPU readback is on (the game builds the decal texture on the CPU from a GPU composite). Debug only. | `src/mc_engine/hooks/vinyl.cpp` |
+| `vinyl_layers_per_frame` | int32 | `32` | 1 to 224 | toml / CLI | How many vinyl layers the garage can draw per frame while rebuilding a car's vinyl in MANAGE VEHICLES or the Vinyl Editor. 1 restores the game's one-layer pace. | `src/mc_engine/hooks/vinyl_batch.cpp` |
+| `vinyl_shape_prefetch` | int32 | `16` | 0 to 64 | toml / CLI | Keep this many shapes for upcoming vinyl layers ready while rebuilding. Each shape uses about 0.4 MB of streaming memory. 0 loads shapes one at a time. | `src/mc_engine/hooks/vinyl_batch.cpp` |
 | `dump_vinyl_shapes` | bool | `false` | - | toml / CLI | Dump the vinyl shape catalog (every ShapeIdx -> source bitmap filename + texture header) to &lt;exe dir&gt;/vinyls/vinyl_shapes.json. Enter the Vinyl editor once so the shape library loads, then toggle ON; it fires once and flips back OFF. Used to build the image->vinyl decomposer's brush set. Debug only. | `src/mc_engine/hooks/vinyl_shapes.cpp` |
 | `capture_vinyl_shapes` | bool | `false` | - | toml / CLI | Hands-free: force-load every vinyl shape a few at a time, hash each, and build the full ShapeIdx->hash map in vinyls/vinyl_shape_hashes.txt (+ .json) -- no manual browsing. Enter the Vinyl editor (main menu, not a picker grid), then toggle ON; it sweeps all ~894 shapes over a few seconds and logs when done. Debug only. | `src/mc_engine/hooks/vinyl_shapes.cpp` |
 | `mod_bodykits` | bool | `true` | - | toml / CLI | Line N of a car's `body` part shows wide body kit N-1 (widebody, spoiler_wide, hood_wide, door_l_wide, door_r_wide, trunk_wide index N-1). Shipped cars only have body_0/body_1 and are unaffected. Debug only. | `src/mc_engine/modloader/features/mod_bodykits.cpp` |
@@ -764,7 +780,7 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 
 ## Online
 
-### `MCLA/Multiplayer` (15)
+### `MCLA/Multiplayer` (16)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -783,12 +799,14 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `online_ignore_content_check` | bool | `true` | - | toml / CLI | Ignore the session DLC/content compatibility check when joining or hosting online. The check is symmetric and fails on any mask difference, so it wrongly demands DLC (South Central) even when nobody owns any. Turn off to restore the stock behaviour. Debug only. | `src/mc_engine/online/system_link.cpp` |
 | `online_diag` | bool | `false` | - | debug menu: LOGGING > ONLINE DIAG; toml / CLI | Log online session content masks and the valid-vehicle count at the join content check. Used to confirm whether the host's session properties transported. Verbose; leave off for normal play. Debug only. | `src/mc_engine/online/system_link.cpp` |
 | `join_server` | string | `""` | - | toml / CLI | Launch argument, never saved: join a server by itself once the city is up. host[:port] = Cruise on it, host[:port],race = Race on it, host[:port],room:<gamertag> = the room that player hosts. Switches online on for this run, on that server (the same as mcla_online_enable and mcla_online_server on the command line). The result is in the log and in logs/join_server.txt. Debug only. | `src/larecomp_app.cpp` |
+| `online_car_guard_notice` | bool | `true` | - | toml / CLI | Show a message when LARecomp repairs broken vinyl layers or impossible tuning on a received car, Rate My Ride car or your own garage car. Garage notices appear when you drive the car. Repairs also run with the notice off. | `src/mc_engine/online/car_guard.cpp` |
 
-### `MCLA/Online` (1)
+### `MCLA/Online` (2)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
 | `net_lift_big_session_limits` | bool | `false` | - | menu: EXTRAS > NO 8 PLAYER LIMITS; toml / CLI | Sessions of more than 8 players keep damage, debris, world props and the default session settings that MCLA turns off above 8. Applies to the next session you host. | `src/mc_engine/online/session_limits.cpp` |
+| `net_max_players` | int32 | `31` | - | toml / CLI | Largest session size the host menu can offer (2 to 31). The menu offers even sizes and also the cap if it is odd. 16 restores the game's session limit. A race still has at most 16 racers. Needs a restart. | `src/mc_engine/online/max_players.cpp` |
 
 ### `Discord` (5)
 
@@ -859,7 +877,7 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
 | `mcla_controller_toast` | bool | `true` | - | toml / CLI | Show the MCLA-styled toast when a controller connects or disconnects. Its corner follows controller_toast_position. | `src/mc_engine/ui/controller_toast.cpp` |
-| `profile_auto_select` | bool | `false` | - | toml / CLI | Start with the save named by user_name and never show the save picker, even when several saves exist. The picker's 'Always use this save' box sets it; hold Shift while the game starts to see the picker once anyway. | `src/profile/larecomp_profile_picker.cpp` |
+| `profile_auto_select` | bool | `false` | - | toml / CLI | Start with the save named by `user_name`. Off opens the picker at every start, even with one save. The picker's Always use this save box sets this. Hold Shift at startup to show the picker once. | `src/profile/larecomp_profile_picker.cpp` |
 | `skip_save_import` | bool | `false` | - | toml / CLI | Skip the save import wizard shown on first launch and start with no save. The wizard is skipped automatically anyway when no Xenia or RPCS3 save is found on the machine. Debug only. | `src/saveporter/larecomp_save_porter.cpp` |
 
 ### `MCLA/Settings` (1)
@@ -906,7 +924,7 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `fxc_probe` | bool | `false` | - | toml / CLI | Write the bytes of the two static rage streams' buffer (the effect loader's, at 0x82860C18 and 0x82860C40) to fxc_probe_&lt;n&gt;_&lt;stream&gt;_&lt;count&gt;.bin in the working directory, once per distinct content, for the first two hundred. Compares what the effect (.fxc) parser is handed on two platforms: the same file should give the same bytes. Observer only; off by default. Debug only. | `src/mc_engine/hooks/diagnostics.cpp` |
 | `input_probe` | bool | `false` | - | toml / CLI | Log what the SDK's input system hands the game for users 0 to 3 whenever it changes: the status, the packet number, the buttons and the sticks. Off by default. Polling it pumps the same input path the game uses, so it can only make a pad look better, never worse; if a pad shows nothing here, the game gets nothing either. Needs a restart. Debug only. | `src/mc_engine/hooks/diagnostics.cpp` |
 
-### `MCLA/Diagnostics` (8)
+### `MCLA/Diagnostics` (9)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -918,8 +936,9 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `cam_trace` | bool | `false` | - | debug menu: CAMERA > CAM TRACE; toml / CLI | Write cam_trace.csv: every game update's camera (position, direction, shake), the player car's position and the clock's time step, every guest swap, and when each frame was presented and reached the screen. For measuring camera judder. Debug only. | `src/mc_engine/camera/camera_trace.cpp` |
 | `lowcpu_probe` | bool | `false` | - | debug menu: LOGGING > LOW CPU PROBE; toml / CLI | Every 10 s, two lines in the log about a PC with few cores: how late the game's audio callback and its 1 ms clock tick were (counts of gaps over 8, 12 and 20 ms, clock staleness) and the CPU time of the audio worker and the timer-queue thread. Only reads. For crackling sound and stutter when the processor is busy: start the game with it, reproduce the problem, send the log. Debug only. | `src/mc_engine/hooks/lowcpu_probe.cpp` |
 | `lzx_native_check_all` | bool | `false` | - | toml / CLI | Run the recompiled LZX decoder next to the native one for every stream, not only the first few, and compare every call. Slower than either alone: for validating a whole session. Read at start. Needs a restart. Debug only. | `src/mc_engine/hooks/lzx_native.cpp` |
+| `mouse_drag_diag` | bool | `false` | - | F4 / toml / CLI | Log which right-stick readers ran and the game's pad state once a second, for testing mouse drag in the garage and menus. Debug only. | `src/mc_engine/input/menu_drag_diag.cpp` |
 
-### `MCLA/Cinematic` (45)
+### `MCLA/Cinematic` (49)
 
 The trailer toolkit's scene files (the timeline, cameras and rigs, cars put at named `spot:` places, the Director's command channel) are written up in `documentation/SCENE-AUTHORING.md` in the repository.
 
@@ -932,6 +951,9 @@ The Director panel is the toolkit's window for people. Open it with Ctrl+F12 (th
 | `mcla_capture_audio` | bool | `true` | - | toml / CLI | TRAILER TOOLKIT capture mode: during a take the game's audio output is replaced by one that mixes exactly one video frame of sound per frame and writes it to audio.wav in the take's folder; the real device is given back when the take ends. The capture driver is put in front of the audio output when such a take starts, not before (a game with no take has the stock output). Off: nothing is installed, the real output plays during the take, in real time, and no WAV is made. Read when a take starts. Debug only. | `src/mc_engine/cinematic/capture_audio.cpp` |
 | `mcla_capture_audio_surround` | bool | `false` | - | toml / CLI | TRAILER TOOLKIT capture mode: the take's WAV has the six channels of the game's 5.1 mix (fl fr fc lfe bl br) instead of the stereo fold the real output plays. Read when a take starts. Debug only. | `src/mc_engine/cinematic/capture_audio.cpp` |
 | `mcla_capture_audio_timeout_ms` | int32 | `2000` | 50 to 60000 | toml / CLI | TRAILER TOOLKIT capture mode: how long the game waits at its frame gate for the mixer's frames of one video frame before it goes on with a frame of silence for each that has not come (counted in the audio summary; three in a row stop the waiting for the take). Debug only. | `src/mc_engine/cinematic/capture_audio.cpp` |
+| `mcla_capture_buffer_every` | int32 | `1` | 1 to 10000 | F4 / toml / CLI | Capture the first take frame and every Nth frame after it. Read when the take starts. Debug only. | `src/settings/generated/settings_cinematic.h` |
+| `mcla_capture_buffer_region` | string | `full` | - | F4 / toml / CLI | Capture the whole buffer with `full`. Use `rects` for the bounding rectangle of the scene capture key's rectangles. Read when the take starts. Debug only. | `src/settings/generated/settings_cinematic.h` |
+| `mcla_capture_buffers` | string | `""` | - | F4 / toml / CLI | Record raw buffers for a take. Use `all` or a comma-separated list of `final,hdr,ao,refl,gi,class,motion`. Empty or `off` disables buffer capture. Read when the take starts. Debug only. | `src/settings/generated/settings_cinematic.h` |
 | `mcla_capture_delay_ms` | double | `0.0` | 0.0 to 5000.0 | toml / CLI | TRAILER TOOLKIT capture mode: the readback of each frame sleeps this long (a slow writer, in milliseconds). Debug only. | `src/mc_engine/cinematic/capture_mode.cpp` |
 | `mcla_capture_dir` | string | `captures` | - | toml / CLI | TRAILER TOOLKIT capture mode: the folder the take folders go in (a relative path is relative to the game's folder). Read when a take starts. Debug only. | `src/mc_engine/cinematic/capture_mode.cpp` |
 | `mcla_capture_ffmpeg` | string | `ffmpeg` | - | toml / CLI | TRAILER TOOLKIT capture mode (sink ffmpeg): the ffmpeg program, a full path or a name on PATH. Debug only. | `src/mc_engine/cinematic/capture_mode.cpp` |
@@ -940,6 +962,7 @@ The Director panel is the toolkit's window for people. Open it with Ctrl+F12 (th
 | `mcla_capture_gate_timeout_ms` | int32 | `20000` | 100 to 600000 | toml / CLI | TRAILER TOOLKIT capture mode: how long the game waits at the frame gate before it goes on (counted in the summary; three in a row switch the waiting off for the take). Debug only. | `src/mc_engine/cinematic/capture_mode.cpp` |
 | `mcla_capture_lag` | int32 | `0` | 0 to 2 | toml / CLI | TRAILER TOOLKIT capture mode: how many frames the game may run ahead of the readback. 0: it waits for frame k to be read back before it starts update k + 1. Debug only. | `src/mc_engine/cinematic/capture_mode.cpp` |
 | `mcla_capture_log_every` | int32 | `30` | 0 to 100000 | toml / CLI | TRAILER TOOLKIT capture mode: a [cap] line with the costs of a frame every this many frames (0: the summary only). Debug only. | `src/mc_engine/cinematic/capture_mode.cpp` |
+| `mcla_capture_luma` | string | `""` | - | F4 / toml / CLI | For a PNG take, write lossless 8-bit luma to `video.luma` with up to three colour previews. Use `full` or `x,y,width,height`. Empty keeps the PNG sequence. Read when the take starts. Debug only. | `src/settings/generated/settings_cinematic.h` |
 | `mcla_capture_memory_mb` | int32 | `2048` | 64 to 65536 | toml / CLI | TRAILER TOOLKIT capture mode: the hard cap, in MiB, on the memory a take holds (its GPU readback buffers and its ring, one frame each). The ring is cut first, then the GPU buffers; a take that does not fit with 2 + 2 frames does not run, and the log says what to change (a lower render scale). Nothing grows with the take's length or the writer's speed. Read when a take starts. Debug only. | `src/mc_engine/cinematic/capture_mode.cpp` |
 | `mcla_capture_name` | string | `""` | - | toml / CLI | TRAILER TOOLKIT capture mode: the take's folder name when the scene gives none (a name that is taken gets -2, -3 ...). Empty: the scene's own name, else take. Read when a take starts. Debug only. | `src/mc_engine/cinematic/capture_mode.cpp` |
 | `mcla_capture_out` | string | `""` | - | toml / CLI | TRAILER TOOLKIT capture mode: the take folder itself, exactly (it has to be new or empty); the take then ignores the dir and the name. Empty: &lt;dir&gt;/&lt;name&gt;. Read when a take starts. Debug only. | `src/mc_engine/cinematic/capture_mode.cpp` |

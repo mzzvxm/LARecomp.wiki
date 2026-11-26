@@ -55,7 +55,7 @@ Notes from the code:
 
 - `noimpostors` and `notrees` are load-time: they skip creating render targets and the whole prop parse. The cvar value is kept in sync every frame, so a change applies the next time that system loads (a district change or a world reload) rather than needing a process restart.
 - `perf_no_shadows` is not in this list: it edits a render phase mask directly each frame and takes hold without a restart.
-- The option `rearview` is forced on for the whole session so the rear view mirror's meshes load; showing and hiding the mirror is the job of the `rearview` cvar. See [Settings Reference](Settings-Reference#mclacamera-38).
+- The option `rearview` is forced on for the whole session so the rear view mirror's meshes load; showing and hiding the mirror is the job of the `rearview` cvar. See [Settings Reference](Settings-Reference#camera-and-hud).
 
 ## Compare keys in developer builds
 
@@ -66,6 +66,16 @@ The selection is the cvar `mcla_compare_effect` (debug only; F4 and the command 
 ## Native present timing
 
 The `[gpu] scene (interval)` log line breaks GPU wait time into present call, frame fence, image acquisition and present slot time, in milliseconds per frame. For D3D12 testing in a locked or screenless session, start with `--debug_menu --mcla_test_present_nowait=true` and frame generation off. This debug switch defaults to OFF and is read at startup. When DXGI cannot present immediately, the display skips that image and the renderer keeps the frame's fence. The log reports `dropped_present_count` and `dropped_present_total`. Vulkan uses its regular present path.
+
+## Visual comparison captures
+
+Set `mcla_capture_buffers` before starting a take to write raw renderer buffers under `buffers/` in the take folder. Use `all` or a selection of `final,hdr,ao,refl,gi,class,motion`. By default it is off. Set `mcla_capture_buffer_every` to sample frame 0 and every Nth frame after it. Set `mcla_capture_buffer_region=rects` to crop to the bounding rectangle of the scene capture key's rectangles. The default captures each selected buffer in full. A take with `sink none` can still write the buffers. See the [capture formats](https://github.com/mzzvxm/LARecomp/blob/main/documentation/VISUAL-CAPTURE.md).
+
+For PNG takes used in noise comparisons, `mcla_capture_luma=full` or `mcla_capture_luma=x,y,width,height` writes a lossless luma stream with up to three colour previews. All four settings are read at the start of a take.
+
+## AddressSanitizer build
+
+For x64 Windows source builds with clang-cl, configure with `-DLARECOMP_ASAN=ON` to check host code and Plume for memory errors. The option defaults to OFF. The generated game code and SDK are outside its scope. The build copies the sanitizer runtime and `llvm-symbolizer.exe` beside the executable. Reports use `asan.<pid>` in the working directory by default. See the project's [build instructions](https://github.com/mzzvxm/LARecomp#readme).
 
 ## Option names
 

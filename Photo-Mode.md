@@ -8,6 +8,10 @@ The game takes its picture on the CPU: it locks the front buffer and encodes it 
 
 The album is paced separately: every Flash movie steps once per rendered frame, so above 30 FPS the gallery would play fast; the `ui_movie_pacing` cvar (a string, default `PHOTOALBUMMOVIE`, in `src/mc_engine/hooks/ui.cpp`) paces it and leaves captures alone.
 
+## Mouse controls
+
+Hold either mouse button and drag to move the photo camera. Drag sideways in the pause menu to enter photo mode. The same drag turns the garage camera. `mouse_menu_drag` is on by default.
+
 ## Options
 
 All of these are cvars with no pause menu row. Full rows in [Settings Reference](Settings-Reference#mclaphotomode-5).

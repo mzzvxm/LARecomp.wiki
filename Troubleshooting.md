@@ -54,6 +54,7 @@ Error texts shown by the wizard (`src/isoinstaller/larecomp_iso_installer.cpp`):
 | `[pause-menu] could not write the restart-only settings to <path>` | The toml could not be written. |
 | A command-line value is not kept | By design: values from the command line or environment are never written back (see [Getting Started](Getting-Started#when-the-game-rewrites-larecomptoml)). |
 | Rows of the other renderer are missing | The menu lists only the rows of the renderer running at launch. |
+| Crash when clicking a pause-menu row | Update to a build with the menu mouse fix. Older builds could crash when a visible row had no usable menu entry. |
 
 ## Performance
 
@@ -66,6 +67,8 @@ Error texts shown by the wizard (`src/isoinstaller/larecomp_iso_installer.cpp`):
 - A stop of several seconds as a race starts (mostly with the Vulkan graphics API, or while another program keeps the processor busy: a second game, a browser, a capture program): the game was waiting for one shader to be prepared by a background thread that the system was slow to run. The game no longer waits long for it: the thread is given a normal turn after a fraction of a second, and if it is still not done the game prepares the shader itself. The list of shaders prepared before the first frame also holds more of the ones a race needs, so fewer are made in the middle of a race. If it still stops for seconds, send `logs/larecomp_NNN.log`: a `[pipeline] sync wait handover` line says a wait was cut short.
 
 The native render thread now waits for work or the next presentation deadline, reducing idle CPU polling. On a normal fast exit the native renderer can leave final device cleanup to the operating system after the game's shutdown work. That avoids waiting on the graphics driver at close.
+
+The native renderer keeps the current swap chain when the window reports an unchanged size and presentation settings are unchanged. This avoids waiting for the GPU on duplicate resize events.
 
 ## Mods
 

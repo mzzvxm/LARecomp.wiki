@@ -49,4 +49,6 @@ Import checks:
 
 ## Other vinyl cvars
 
-`dump_vinyl_shapes` and `capture_vinyl_shapes` are development tools that write shape catalogs to `vinyls/`. Their rows are in [Settings Reference](Settings-Reference#mclagarage-7). They are not documented further here.
+MANAGE VEHICLES and the Vinyl Editor rebuild vinyls up to 32 layers a frame, so designs with many layers appear sooner. `vinyl_layers_per_frame` sets the pace and `vinyl_shape_prefetch` sets how many upcoming shapes are kept ready (16 by default).
+
+`dump_vinyl_shapes` and `capture_vinyl_shapes` are development tools that write shape catalogs to `vinyls/`. See [Settings Reference](Settings-Reference#mclagarage-9) for the full rows.
