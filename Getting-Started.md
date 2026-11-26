@@ -57,9 +57,9 @@ The garage holds 30 cars by default. Set `owned_cars_limit` in `larecomp.toml` a
 
 ## Ray tracing data
 
-On a PC whose graphics card can ray trace, the ray traced effects of the city (RT SHADOWS, RT CITY REFLECTIONS, RT BOUNCE LIGHT, RT SIDE MIRRORS, RAY TRACED ambient occlusion and the ray traced fallback of REFLECTIONS ON SURFACES; see [Ray traced city](Settings-Renderer-Advanced#ray-traced-city-shadows-reflections-bounce-light)) read data about the city that is built from your own game files. It lives in the `city` folder of the shader pack folder (`cache/shaders/city`), takes about 500 MB, and is never shipped or shared.
+SUN SHADOWS RT, CITY IN CAR PAINT RT, BOUNCE LIGHT RT, ray traced ambient occlusion and SURFACE REFLECTIONS RT use [city data](Settings-Renderer-Advanced#ray-traced-city-shadows-reflections-bounce-light). The game or launcher makes it from your game files under `cache/shaders/city`. It takes about 500 MB.
 
-- The launcher's setup builds it after the shader packs and the graphics pipelines ("Preparing ray tracing data"). It needs about 260 MB of free room for the first file and 300 MB for the other two, and does nothing on a PC with no ray tracing graphics card. A setup that cannot finish it does not fail: the first file keeps RT SHADOWS working, and the next setup or update tries again. The launcher's Install page shows the folder and its size.
+- The launcher's setup builds it after the shader packs and graphics pipelines. It needs about 260 MB of free space for the first file and 300 MB for the other two. If setup only finishes the first file, SUN SHADOWS RT can still use it and setup retries the rest on the next update.
 - Without the launcher the game builds the same files itself, in the background, the first time an effect that reads them is on; the rows that wait say BUILDING DATA until they are done.
 - By hand: `larecomp.exe --build_city_pack`, then `--build_city_hit`; `--check_city_hit` says whether they are current (and `--check_city_hit_deep=true` reads them all back). See [Launch actions that do a job and close](Settings-Reference#launch-actions-that-do-a-job-and-close).
 - Delete the `city` folder and it is built again. It is also built again by itself when the game files or the program's version change.
@@ -78,7 +78,7 @@ Most settings are cvars. A cvar can be set three ways:
 - On the command line as `--name=value`.
 - In `larecomp.toml` beside the executable.
 
-For a fresh configuration the native graphics preset is VANILLA. An older file with settings from the effect pages starts on CUSTOM and preserves those settings. See [Graphics presets](Settings-Reference#graphics-presets) for what each choice controls.
+On a fresh configuration, the native renderer picks the [graphics preset](Settings-Reference#graphics-presets) for your GPU. It renders at native resolution by default. To render at a lower resolution, open GRAPHICS > DISPLAY, choose FSR 3.1 or DLSS where available, and select a mode below native. Saved choices take precedence.
 
 Every user-facing cvar is listed in [Settings Reference](Settings-Reference), with the menu row when one exists.
 
@@ -92,7 +92,7 @@ Settings changed in the pause menu apply at once and are saved when the submenu 
 - A cvar tagged debug-only that was changed while the game ran is never written, and its line in the file, if there is one, is not touched: debug settings last one session. That covers the DEBUG menu, the F4 panel and the console. The F4 panel's Ctrl+S says how many it left out. To keep one, use a launch argument or write the line by hand.
 - Only the affected lines are rewritten. Other lines, comments and keys the build does not know stay as they are.
 - A changed value that returned to its default only rewrites a line the file already has.
-- The vendor denoiser toggle saves an explicit value, including OFF. An older `mcla_gpu_denoiser` value in `larecomp.toml` migrates to the toggle. `rr` maps to ON, and `auto` and `ours` map to OFF. The new `mcla_gpu_vendor_denoiser` key takes precedence when present.
+- The vendor denoiser toggle saves an explicit ON or OFF. For older files, `mcla_gpu_denoiser=rr` means ON, `ours` means OFF, and `auto` follows the current default. A saved `mcla_gpu_vendor_denoiser` takes precedence.
 - Keys are looked up above the first `[table]`; new keys are added there.
 - The file is written to a temporary file and moved over the original, so a crash mid-write does not leave half a config.
 - A value that cannot be written as valid TOML is skipped with a warning in the log.

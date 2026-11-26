@@ -6,20 +6,20 @@ Counts, from the rows of the tables below (the `REX_SETTING` rows of `src/settin
 
 | Page | Cvars |
 |---|---|
-| Graphics and performance | 85 |
+| Graphics and performance | 89 |
 | Audio | 9 |
 | Input (controller, keyboard, wheel) | 105 |
-| Camera and HUD | 87 |
+| Camera and HUD | 90 |
 | Gameplay and world | 61 |
 | Online | 23 |
 | Mods | 45 |
 | Startup, saves and text | 9 |
-| Debug and diagnostics | 69 |
-| This page, total | 493 |
-| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 553 |
-| All | 1046 |
+| Debug and diagnostics | 70 |
+| This page, total | 501 |
+| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 600 |
+| All | 1101 |
 
-The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 1046 (1043 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
+The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 1101 (1098 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
 
 ## How to read the tables
 
@@ -36,8 +36,8 @@ The README states "155 settings". The `REX_SETTING` rows and commands found in t
 Notes:
 
 - Menu rows named for a `disable_*` cvar are inverted: the row shows ON when the value is false.
-- While SHADOWS (`perf_no_shadows`) is off, the rows FOLIAGE SHADOWS, SHADOW DETAIL, SHADOW FILTER and TRAFFIC SHADOWS are grey and say `(NO SHADOW)`: they cannot be changed until SHADOWS is on again, and keep the value they had.
-- Ray tracing availability depends on the GPU and driver. CAR SELF-REFLECTIONS offers RAY TRACED where supported. RT SHADOWS, RT CITY REFLECTIONS, RT BOUNCE LIGHT and RT SIDE MIRRORS show why an effect is unavailable, such as NO RT GPU or TOO SLOW. RT CITY REFLECTIONS can also show NEEDS CAR RT, NOT READY or BUILDING DATA. A grey row keeps its saved value. See [Ray traced city](Settings-Renderer-Advanced#ray-traced-city-shadows-reflections-bounce-light).
+- While SUN SHADOWS (`perf_no_shadows`) is off, FOLIAGE SHADOWS, SUN SHADOW DETAIL, SUN SHADOW FILTER and TRAFFIC SHADOWS are grey and keep their values.
+- RT rows depend on graphics card and driver support. A grey row keeps its saved value. CITY IN CAR PAINT RT can also report NEEDS CAR RT, NOT READY or BUILDING DATA. See [Ray traced city](Settings-Renderer-Advanced#ray-traced-city-shadows-reflections-bounce-light).
 - Some rows exist for one renderer only (`XeniaOnly` and `NativeOnly` in `src/mc_engine/menus/menu_items.h`); the menu lists the rows of the renderer running at launch.
 - Row labels are copied as they appear in `src/mc_engine/menus/pause_menu.cpp`, except that the rubberband row is written without its first word.
 - Steps listed for a numeric row are the values the menu cycles through. A value outside the steps can still be set in `larecomp.toml`; the row then shows that value as an entry of its own (`src/mc_engine/menus/menu_items.h`).
@@ -59,59 +59,51 @@ The renderer is not in the menus: the native one is the default, and the hidden 
     - DISPLAY MODE (`fullscreen`, `fullscreen_exclusive`)
     - VSYNC (`mcla_gpu_vsync`) (NATIVE)
     - RESOLUTION (`resolution`)
-    - ASPECT RATIO (`aspect_ratio`) (NATIVE): AUTO, 16X9, 16X10, 21X9, 32X9
-    - HDR (NATIVE), a page: HDR (`mcla_gpu_hdr`), PAPER WHITE (`mcla_gpu_hdr_paper_white_nits`), PEAK BRIGHTNESS (`mcla_gpu_hdr_peak_nits`), HIGHLIGHTS (`mcla_gpu_hdr_highlights`), TEST PATTERN (`mcla_gpu_hdr_test_pattern`)
+    - ASPECT RATIO (`aspect_ratio`) (NATIVE). FIT WINDOW, 16X9, 16X10, 21X9 or 32X9.
+    - HDR (NATIVE), a page with HDR (`mcla_gpu_hdr`), PAPER WHITE (`mcla_gpu_hdr_paper_white_nits`), PEAK BRIGHTNESS (`mcla_gpu_hdr_peak_nits`), HIGHLIGHTS (`mcla_gpu_hdr_highlights`) and TEST PATTERN (`mcla_gpu_hdr_test_pattern`).
     - DISPLAY GAMMA (`display_gamma`)
     - FPS LIMIT (`fps_limit`)
-    - NVIDIA REFLEX or AMD ANTI-LAG 2 (`mcla_gpu_low_latency`), by graphics card (NATIVE)
-    - UPSCALING (`mcla_gpu_upscaler`, with `mcla_gpu_fsr` for FSR1) (NATIVE): the label shows APPLYING while a change is being made, RESTART when DLSS waits for the next start, and NO ROOM when FSR 3.1 or FSR 4 does not fit the video memory (FSR 4 falls to FSR 3.1, then to none, and the choice is tried again later)
-    - RENDER SCALE: the render scale and the mode of the chosen upscaler (`mcla_gpu_resolution_scale`, `mcla_gpu_dlss_mode`, `mcla_gpu_fsr31_mode`, `mcla_gpu_fsr4_mode`, `mcla_gpu_fsr_preset`); with the XENIA renderer `resolution_scale`
-    - SHARPNESS (`mcla_gpu_upscaler_sharpness`, `mcla_gpu_fsr_sharpness`) (NATIVE)
-    - DLSS RAY RECONSTRUCTION on GeForce RTX or AMD FSR RAY REGENERATION on Radeon RX 9000 with Windows 11 (`mcla_gpu_vendor_denoiser`) (NATIVE), after SHARPNESS. The toggle defaults to OFF. The label can show RESTART, APPLYING or why the row is grey. See [Denoiser](Settings-Renderer-Advanced#denoiser-dlss-ray-reconstruction-and-amd-fsr-ray-regeneration).
-    - FRAME GENERATION (`mcla_gpu_frame_generation`), FRAME GEN MULTIPLIER (`mcla_gpu_frame_generation_multiplier`), FRAME GEN FPS LIMIT (`mcla_gpu_frame_generation_fps_limit`) (NATIVE)
-  - PRESET (`mcla_gpu_preset`) (NATIVE). Applies to the four effect pages below. See [Graphics presets](#graphics-presets).
-  - IMAGE QUALITY
-    - MSAA (`mcla_gpu_msaa`) (NATIVE), (`disable_msaa`) (XENIA)
+    - MSAA (`mcla_gpu_msaa` on NATIVE, `disable_msaa` on XENIA)
     - POST AA (`mcla_gpu_aa`) (NATIVE)
-    - ANISOTROPIC (`mcla_gpu_anisotropy`) (NATIVE), (`anisotropic_override`) (XENIA)
+    - NVIDIA REFLEX or AMD ANTI-LAG 2 (`mcla_gpu_low_latency`), by graphics card (NATIVE)
+    - UPSCALING (`mcla_gpu_upscaler`, with `mcla_gpu_fsr` for FSR 1) (NATIVE). The row can show APPLYING, RESTART or NO ROOM.
+    - RENDER SCALE or the chosen upscaler's mode (`mcla_gpu_resolution_scale`, `mcla_gpu_dlss_mode`, `mcla_gpu_fsr31_mode`, `mcla_gpu_fsr4_mode`, `mcla_gpu_fsr_preset`). XENIA uses `resolution_scale`.
+    - SHARPNESS (`mcla_gpu_upscaler_sharpness`, `mcla_gpu_fsr_sharpness`) (NATIVE)
+    - DLSS RAY RECONSTRUCTION or AMD FSR RAY REGENERATION (`mcla_gpu_vendor_denoiser`) on supported systems (NATIVE). See [Denoiser](Settings-Renderer-Advanced#denoiser-dlss-ray-reconstruction-and-amd-fsr-ray-regeneration).
+    - FRAME GENERATION (`mcla_gpu_frame_generation`), FRAME GEN MULTIPLIER (`mcla_gpu_frame_generation_multiplier`), FRAME GEN FPS LIMIT (`mcla_gpu_frame_generation_fps_limit`) (NATIVE)
+  - PRESET (`mcla_gpu_preset`) (NATIVE). See [Graphics presets](#graphics-presets).
+  - IMAGE QUALITY
+    - TEXTURE FILTERING (`mcla_gpu_anisotropy` on NATIVE, `anisotropic_override` on XENIA)
     - DEPTH OF FIELD (`disable_dof`)
     - MOTION BLUR (`disable_motion_blur`)
-    - SHARP UI (`mcla_ui_sharp`) (NATIVE)
-    - SHARP MINIMAP (`mcla_ui_minimap_scale`) (NATIVE). Also sharpens the quick map opened with D-pad Up when the render scale is at least 1.25x.
   - LIGHTING AND SHADOWS
-    - SHADOWS (`perf_no_shadows`)
-    - FOLIAGE SHADOWS (`disable_imposter_shadows`): far trees are drawn as flat cards, and this refreshes the shadow they cast into the sun's shadows; daylight only
-    - SHADOW DETAIL (`mcla_gpu_shadow_resolution`) (NATIVE)
-    - SHADOW FILTER (`mcla_gpu_shadow_filter`) (NATIVE)
-    - CONTACT SHADOWS (`mcla_gpu_contact_shadows`) (NATIVE)
-    - RT SHADOWS (`mcla_gpu_rt_shadows`) (NATIVE): AUTO, OFF, HIGH, ULTRA; the sun's shadows traced from the city's own buildings and added through the contact shadows; AUTO is HIGH on a graphics card that can ray trace and has the video memory for it (a weaker card runs it with a shorter reach) and OFF on the rest; grey with (NO RT GPU) where the card cannot ray trace and (GPU TOO SLOW) on integrated graphics, and grey without a value while CONTACT SHADOWS is off; needs the city data, see [Ray traced city](Settings-Renderer-Advanced#ray-traced-city-shadows-reflections-bounce-light)
-    - TRAFFIC SHADOWS (`mcla_gpu_traffic_shadows`) (NATIVE)
-    - CAR SHADOWS (`mcla_gpu_car_shadow_map`) (NATIVE)
-    - AMBIENT OCCLUSION (`mcla_gpu_ao`) (NATIVE). AUTO, OFF, HIGH, ULTRA or RAY TRACED. AUTO uses RAY TRACED on a high-end card with strong ray tracing and a ready pass. Else it uses OFF on integrated graphics, HIGH on mid-range cards and ULTRA on high-end cards.
-    - AO INTENSITY (`mcla_gpu_ao_intensity`) (NATIVE)
-    - BOUNCE LIGHT (`mcla_gpu_ssgi`) (NATIVE). The lit scene includes light from street lamps and vehicle lamps. The row says REPLACED while RT BOUNCE LIGHT takes over.
-    - RT BOUNCE LIGHT (`mcla_gpu_rt_gi`) (NATIVE): AUTO, OFF, HIGH, ULTRA; the same light as BOUNCE LIGHT worked out from the city's real buildings, so it accounts for off-screen buildings and can carry light from vehicles; AUTO is HIGH on a graphics card that traces rays quickly and OFF on every other (a weaker ray tracing card can switch it on by hand with fewer probes); BOUNCE LIGHT STRENGTH sets both; grey with (NO RT GPU) or (TOO SLOW); needs the city data
-    - BOUNCE LIGHT STRENGTH (`mcla_gpu_ssgi_intensity`) (NATIVE)
-    - SUN SHAFTS (`mcla_gpu_sun_shafts`) (NATIVE)
-    - HEADLIGHTS (`mcla_gpu_headlights`) (NATIVE): AUTO, OFF, ON; AUTO is ON except on integrated graphics
-    - LIGHT SHADOWS (`mcla_gpu_light_shadows`) (NATIVE): AUTO, OFF, MEDIUM, HIGH, ULTRA; the headlights' shadows: MEDIUM shadows your car's headlights and the nearest other car's, with one map for each car; HIGH gives your car a map for each headlamp, so a pole in front of it casts a shadow from each of its two lamps, and the other car keeps one; ULTRA also shadows the next nearest car, gives every car a map for each lamp, and is sharper; AUTO is OFF on integrated graphics, MEDIUM on a mid-range card and ULTRA on a fast one; grey while HEADLIGHTS is off
-    - NEON LIGHT (`mcla_gpu_neon_light`) (NATIVE): AUTO, OFF, ON; the underglow of a car lights the ground, the kerbs, the walls and the other cars near it in the neon's own colour and pulse, a soft light that fades out a few metres from the car; AUTO is ON on a discrete graphics card and OFF on integrated graphics
-    - VOLUMETRIC LIGHT (`mcla_gpu_volumetrics`) (NATIVE): AUTO, OFF, MEDIUM, HIGH, ULTRA; light beams from the street lamps and the headlights; AUTO is OFF on integrated graphics, MEDIUM on a mid-range card and HIGH on a fast one
+    - SUN SHADOWS (`perf_no_shadows`)
+    - SUN SHADOW DETAIL (`mcla_gpu_shadow_resolution`), SUN SHADOW FILTER (`mcla_gpu_shadow_filter`) (NATIVE)
+    - FOLIAGE SHADOWS (`disable_imposter_shadows`)
+    - TRAFFIC SHADOWS (`mcla_gpu_traffic_shadows`), PLAYER CAR SHADOWS (`mcla_gpu_car_shadow_map`), CONTACT SHADOWS (`mcla_gpu_contact_shadows`) (NATIVE)
+    - SUN SHADOWS RT (`mcla_gpu_rt_shadows`) (NATIVE). Needs CONTACT SHADOWS and ray tracing support.
+    - AMBIENT OCCLUSION / RT (`mcla_gpu_ao`) (NATIVE). OFF, ON or RT. ON uses screen-space occlusion.
+    - CAR OCCLUSION RT (`mcla_gpu_ao_rt`) (NATIVE). OFF, OCCLUSION, SUN or BOTH.
+    - OCCLUSION STRENGTH (`mcla_gpu_ao_intensity`) (NATIVE). Levels 1 to 4.
+    - BOUNCE LIGHT (`mcla_gpu_ssgi`), BOUNCE LIGHT RT (`mcla_gpu_rt_gi`), BOUNCE STRENGTH (`mcla_gpu_ssgi_intensity`) (NATIVE). The first two offer OFF, HIGH or ULTRA. Strength runs from 1 to 5.
+    - HEADLIGHTS (`mcla_gpu_headlights`) (NATIVE)
+    - LOCAL LIGHT SHADOWS (`mcla_gpu_light_shadows`), LOCAL LIGHT SHADOWS RT (`mcla_gpu_rt_lights`) (NATIVE)
+    - NEON UNDERGLOW (`mcla_gpu_neon_light`), LIGHT BOUNCE (`mcla_gpu_light_bounce`) (NATIVE). LIGHT BOUNCE lets vehicle lamps and neon light nearby surfaces indirectly.
+    - SUNBEAMS (`mcla_gpu_sun_shafts`), LIGHT BEAMS (`mcla_gpu_volumetrics`) (NATIVE). SUNBEAMS offers OFF or levels 1 to 5. LIGHT BEAMS offers OFF, MEDIUM, HIGH or ULTRA.
   - REFLECTIONS (NATIVE)
-    - ROAD REFLECTIONS (`mcla_gpu_reflection_resolution`)
-    - CAR REFLECTIONS (`mcla_gpu_env_resolution`)
-    - CAR SELF-REFLECTIONS (`mcla_gpu_car_selfrefl`, `mcla_gpu_car_selfrefl_rt`): AUTO, OFF, ON, RAY TRACED (RAY TRACED is listed only where the graphics card can ray trace and has the speed for it: Direct3D 12 with DirectX Raytracing 1.1 or Vulkan with ray queries, a card with ray tracing units (not the GTX 10 and 16 series) and not integrated graphics). AUTO shows what runs on the PC, AUTO (RAY TRACED), AUTO (ON) or AUTO (OFF); the ray traced version also brings the other cars into the reflection, see [Ray traced car effects](Settings-Renderer-Advanced#ray-traced-car-effects)
-    - RT CITY REFLECTIONS (`mcla_gpu_rt_reflections`): AUTO, OFF, HIGH, ULTRA; the real street in the paint of your car and of the cars beside it; AUTO is HIGH on a graphics card that traces rays quickly and OFF on every other (a weaker ray tracing card can switch it on by hand); it needs CAR SELF-REFLECTIONS on RAY TRACED, and while it is not on the label says why: RT CITY (NO RT GPU), RT CITY (TOO SLOW), RT CITY (NEEDS CAR RT) and RT CITY (NOT READY) are grey, RT CITY (BUILDING DATA) is not (the game is building the city data and the choice works); see [Ray traced city](Settings-Renderer-Advanced#ray-traced-city-shadows-reflections-bounce-light)
-    - SIDE MIRRORS (`mcla_gpu_side_mirrors`): AUTO, OFF, HIGH or ULTRA. The mirrors use a shared view of the road behind the car. The row says REPLACED where RT SIDE MIRRORS takes over.
-    - RT SIDE MIRRORS (`mcla_gpu_car_mirror_rt`): AUTO, OFF or ON. AUTO turns it on for strong ray tracing cards. The row can show RT MIRRORS (NO RT GPU) or (TOO SLOW).
-    - REFLECTIONS ON SURFACES (`mcla_gpu_ssr`): AUTO, OFF, HIGH, ULTRA; sharp reflections of the scene on wet roads and sidewalks, glass, metal and water, traced through the picture itself; HIGH is one ray a pixel, ULTRA two; AUTO is OFF on every graphics card for now; see [Reflections on surfaces](Settings-Renderer-Advanced#reflections-on-surfaces)
-  - WORLD DETAIL: TRAFFIC RANGE, PEDESTRIANS, PARKED CARS, TRAFFIC LOD and CITY LOD follow the selected preset or their individual values in CUSTOM. AUTO follows the graphics card; the row says what AUTO comes to, for example `AUTO (400M)`
-    - TRAFFIC RANGE (`traffic_unspawn_dist`): AUTO, 100M, 150M, 200M, 250M, 300M, 400M, 500M, 600M; AUTO is 400M on a fast graphics card, 300M on a mid-range one and 250M on integrated graphics
-    - PEDESTRIANS (`ped_density_scale`): AUTO, 0X, 0.25X, 0.5X, 0.75X, 1X, 1.5X, 2X; 1X is the game's own amount; AUTO is 1X on a fast graphics card, 0.75X on a mid-range one and 0.5X on integrated graphics
-    - PARKED CARS (`parked_car_scale`): AUTO, 0X, 0.25X, 0.5X, 0.75X, 1X, 1.5X, 2X; AUTO is 1X on a fast graphics card, 0.75X on a mid-range one and 0.5X on integrated graphics
-    - PROP DRAW DIST (`global_max_draw_distance`)
-    - TRAFFIC LOD (`lod_traffic_scale`): AUTO, 0.5X, 1X, 1.5X, 2X, 3X, 5X; AUTO is 3X on a fast graphics card, 2X on a mid-range one and 1.5X on integrated graphics
-    - CITY LOD (`lod_city_scale`): AUTO, 0.5X, 1X, 1.5X, 2X; AUTO is 2X on a mid-range or fast graphics card and 1X on integrated graphics
+    - PLANAR REFLECTION DETAIL (`mcla_gpu_reflection_resolution`). GAME, HIGH or ULTRA.
+    - SURFACE REFLECTIONS (`mcla_gpu_ssr`), SURFACE REFLECTIONS RT (`mcla_gpu_ssr_rt`). OFF, HIGH or ULTRA. The RT row needs SURFACE REFLECTIONS and ray tracing support.
+    - PAINT REFLECTION DETAIL (`mcla_gpu_env_resolution`). OFF or ON.
+    - CAR SELF-REFLECTIONS (`mcla_gpu_car_selfrefl`), CAR SELF-REFLECTIONS RT (`mcla_gpu_car_selfrefl_rt`). OFF or ON. The RT row needs CAR SELF-REFLECTIONS and ray tracing support.
+    - CITY IN CAR PAINT RT (`mcla_gpu_rt_reflections`). OFF or ON. Needs CAR SELF-REFLECTIONS RT and the city data.
+    - MIRRORS (`mcla_gpu_side_mirrors`). OFF or ON. Adds a working view to the side and cabin mirrors.
+  - WORLD DETAIL
+    - TRAFFIC RANGE (`traffic_unspawn_dist`)
+    - PEDESTRIAN DENSITY (`ped_density_scale`)
+    - PARKED CAR DENSITY (`parked_car_scale`)
+    - PROP DISTANCE (`global_max_draw_distance`)
+    - TRAFFIC DETAIL DISTANCE (`lod_traffic_scale`)
+    - CITY DETAIL DISTANCE (`lod_city_scale`)
 - GAMEPLAY
   - CAMERA
     - CHASE CAMERA
@@ -186,24 +178,24 @@ The renderer is not in the menus: the native one is the default, and the hidden 
 
 ### Graphics presets
 
-In the native renderer, open GRAPHICS > PRESET, immediately after DISPLAY. The preset sets options across IMAGE QUALITY, LIGHTING AND SHADOWS, REFLECTIONS and WORLD DETAIL. DISPLAY choices such as resolution, upscaling, frame generation, HDR and the vendor denoiser stay under your control.
+Open SETTINGS > GRAPHICS > PRESET in the native renderer. A preset sets IMAGE QUALITY, LIGHTING AND SHADOWS, REFLECTIONS and WORLD DETAIL. Choose resolution, anti-aliasing, upscaling, frame generation, HDR and the vendor denoiser on DISPLAY.
 
 | Preset | What it sets |
 |---|---|
-| VANILLA | The original console look at your chosen resolution and frame rate, with the fixes and performance improvements. Uses the game's anisotropy, stock LOD and draw distances, the original shadow atlas and 2x MSAA. |
-| ENHANCED | New effects tuned for a mid-range GPU, with the preset's ray traced effect rows off. |
-| ENHANCED ULTRA | Higher effect settings tuned for a high-end GPU, with the preset's ray traced effect rows off. |
-| ENHANCED RT | ENHANCED plus ray traced effects tuned for a mid-range ray tracing GPU. |
-| ENHANCED RT ULTRA | ENHANCED ULTRA plus ray traced effects tuned for a strong ray tracing GPU. |
-| CUSTOM | Your own settings on the effect pages. |
+| VANILLA | The original console look at your chosen resolution and frame rate, with LARecomp's fixes. |
+| ENHANCED | Enhanced lighting and screen-space effects, including surface reflections. |
+| ENHANCED RT | Enhanced graphics with ray traced lighting and reflections. Available on GPUs with ray tracing support. |
+| CUSTOM | Your own choices on the four effect pages. |
 
-The two RT presets appear when the GPU supports ray tracing. REFLECTIONS ON SURFACES (SSR) is off in all named presets. The game recommends a preset based on GPU class and ray tracing tier. A fresh configuration starts on VANILLA. An existing `larecomp.toml` with a covered graphics setting and no preset starts on CUSTOM and keeps its choices.
+The first start selects VANILLA on Low-class GPUs, ENHANCED RT on High-class GPUs with strong ray tracing, and ENHANCED on the rest. The menu marks that choice RECOMMENDED. Each effect level has the same quality on supported GPUs.
 
-Editing a covered row in the pause menu switches a named preset to CUSTOM and carries over its values. The game saves the preset name and keeps settings from a named preset in memory while it is selected. Command-line and environment overrides take precedence for that session without switching to CUSTOM.
+The old ENHANCED ULTRA and ENHANCED RT ULTRA presets load as ENHANCED and ENHANCED RT. An older file with covered settings and no preset starts on CUSTOM. Editing a covered row switches to CUSTOM and keeps the preset's values as a starting point.
 
 ### DEBUG menu
 
 A tester's menu, hidden from players. Unlock it with `--debug_menu` on the command line, `REX_DEBUG_MENU=1` in the environment, or `debug_menu = true` in `larecomp.toml` (written by hand; the game never writes it). The command line wins over the environment and the environment over the file, so `--debug_menu=false` locks it again for one run. The answer is fixed at start-up: a running game cannot unlock itself. Pages: FIXES (the fixes of the game's code), PICTURE FIXES (the fixes of the Plume renderer's picture; listed only while the Plume renderer runs), PERFORMANCE, RENDERING, CAMERA, TOOLS, LOGGING, INFO (`src/mc_engine/menus/debug_menu_pages.cpp`). A page holds at most 24 rows.
+
+RENDERER FIXES is under DEBUG > FIXES. It holds comparison switches for rendering fixes and performance changes.
 
 A setting tagged debug-only (the Effect column ends in "Debug only.") changed while the game runs, from the DEBUG menu, the F4 panel or the console, lasts for that session and is never written to `larecomp.toml`; a line you wrote in the file by hand keeps its value. The settings that differ from their default are listed in the log at every start, with where each value came from. REAL FRAME DELTA, for one, is a DEBUG row (FIXES), not a normal menu row.
 
@@ -298,7 +290,7 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 
 ## Graphics and performance
 
-### `MCLA/Patches` (36)
+### `MCLA/Patches` (39)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -309,9 +301,12 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `skip_intro` | bool | `false` | - | menu: RECOMP SETTINGS > SKIP INTRO VIDEOS (next start); toml / CLI | Skip the intro videos to prevent graphical issues. Needs a restart. | `src/mc_engine/hooks/ui.cpp` |
 | `disable_motion_blur` | bool | `false` | - | menu: GRAPHICS > IMAGE QUALITY > MOTION BLUR (row shows ON when the value is false); toml / CLI | Disable Motion Blur completely. | `src/mc_engine/hooks/graphics.cpp` |
 | `disable_imposter_shadows` | bool | `true` | - | menu: GRAPHICS > LIGHTING AND SHADOWS > FOLIAGE SHADOWS (row shows ON when the value is false; grey with `(NO SHADOW)` while SHADOWS is off); toml / CLI | Far trees are drawn as flat cards, and each casts a baked shadow silhouette into the sun's shadows. False refreshes those silhouettes, so far trees cast shadows; true skips the refresh, so they cast none. Daylight only, and only while `perf_no_shadows` is false (the pause menu's SHADOWS is on). | `src/mc_engine/hooks/graphics.cpp` |
-| `disable_msaa` | bool | `false` | - | menu: GRAPHICS > IMAGE QUALITY > MSAA (XENIA renderer only) (label shows RESTART); toml / CLI | Disable Anti-Aliasing (MSAA). Needs a restart. | `src/mc_engine/hooks/graphics.cpp` |
+| `disable_msaa` | bool | `false` | - | menu: GRAPHICS > DISPLAY > MSAA (XENIA renderer only); toml / CLI | Disables MSAA in the compatibility renderer. Needs a restart. | `src/mc_engine/hooks/graphics.cpp` |
 | `disable_dof` | bool | `true` | - | menu: GRAPHICS > IMAGE QUALITY > DEPTH OF FIELD (row shows ON when the value is false); toml / CLI | Disable Depth of Field (DoF) completely. | `src/mc_engine/hooks/graphics.cpp` |
-| `aspect_ratio` | string | `auto` | one of `auto`, `16:9`, `16:10`, `21:9`, `32:9` | menu: GRAPHICS > DISPLAY > ASPECT RATIO; toml / CLI | Shape of the picture: auto fills the window at any shape (a 21:9 or 32:9 window gets a wider view, a 16:10, 4:3 or taller one more above and below; the HUD stays 16:9 in the middle), or 16:9, 16:10, 21:9 or 32:9 whatever the window is, with black bars above and below where the window is narrower than that shape and at the sides where it is wider. | `src/mc_engine/hooks/graphics.cpp` |
+| `aspect_ratio` | string | `window` | one of `auto`, `window`, `16:9`, `16:10`, `21:9`, `32:9` | menu: GRAPHICS > DISPLAY > ASPECT RATIO; toml / CLI | FIT WINDOW fills the window. 16X9, 16X10, 21X9 and 32X9 keep a fixed shape with black bars where needed. Legacy auto uses FIT WINDOW. | `src/mc_engine/hooks/graphics.cpp` |
+| `mcla_fix_guest_density_work` | bool | `true` | - | debug menu: FIXES > DENSITY LOOKUP; toml / CLI | Reuse the ambient zone lookups and read density settings once per update. Live. Debug only. | `src/settings/generated/settings_patches.h` |
+| `mcla_fix_guest_mirror_work` | bool | `true` | - | debug menu: FIXES > MIRROR CAR LOOKUP; toml / CLI | Use an indexed lookup for cars selected for the rear view. Live. Debug only. | `src/settings/generated/settings_patches.h` |
+| `mcla_fix_guest_shadow_work` | bool | `true` | - | debug menu: FIXES > RENDERER FIXES > TRAFFIC SHADOW WORK; toml / CLI | Skip unused traffic-shadow viewport reads and select the two distances for the caster cutoff. Live. Debug only. | `src/settings/generated/settings_patches.h` |
 | `disable_rubberbanding` | bool | `false` | - | toml / CLI | Disable the computer-controlled opponents RubberBand system outright. Note this also removes MinThrottle, the leash that slows the computer-controlled opponents when it is AHEAD -- so it makes races harder, not fairer. Prefer the rubberband_* scales under MCLA/Difficulty. Needs a restart. Debug only. | `src/mc_engine/hooks/rubberband.cpp` |
 | `break_pairwise_collision` | bool | `false` | - | toml / CLI | Disables pairwise collision resolution. Live: the game's collision function is skipped or run again at its next call. Debug only. | `src/mc_engine/hooks/vehicle.cpp` |
 | `unlock_ride_height` | bool | `false` | - | toml / CLI | Allow the full stock ride-height table in the shop (down to rh_800 / -8). | `src/mc_engine/hooks/vehicle.cpp` |
@@ -339,7 +334,7 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `showroom_unlimited` | bool | `true` | - | toml / CLI | The garage's showroom lists every vehicle on sale. Off = the game's own showroom: 70 rows, and a picture for at most 7 vehicles past the game's own. Needs a restart. Debug only. | `src/mc_engine/hooks/showroom.cpp` |
 | `vehicle_records_relocate` | bool | `true` | - | toml / CLI | Keep the parts bought for each car model in a table sized to the roster, so the game takes more than 77 vehicles. Off = the game's own 77-slot table: past 77 vehicles it overwrites other profile data, and a large roster crashes the boot. Needs a restart. Debug only. | `src/mc_engine/hooks/vehicle_records.cpp` |
 
-### `MCLA/Performance` (40)
+### `MCLA/Performance` (41)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -352,7 +347,7 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `single_tile` | bool | `false` | - | debug menu: PERFORMANCE > SINGLE TILE; toml / CLI | Render the scene in a single predicated-tiling tile instead of two. Halves draw calls and state traffic with MSAA on. Requires the enlarged virtual EDRAM (SDK >= this build). Debug only. | `src/mc_engine/hooks/graphics.cpp` |
 | `submit_on_primary_buffer_end` | bool | `false` | - | toml / CLI | Drive the SDK's d3d12_submit_on_primary_buffer_end. Ends a D3D12 submission at every PM4 primary buffer end instead of batching the frame. Measured ~7% slower on a GTX 1650. With graphics_backend = vulkan the SDK's own vulkan_submit_on_primary_buffer_end (on by default) applies instead; not measured here, so it is left alone. Needs a restart. Debug only. | `src/mc_engine/hooks/graphics.cpp` |
 | `pump_wake_on_demand` | bool | `true` | - | debug menu: PERFORMANCE > FRAME PACING WAKE; toml / CLI | The game's frame-pacing thread (it frees the draw command ring's slots and sleeps out 7 ms a round) comes round at once when the main thread is waiting for a slot, instead of after its Sleep. Lifts the frame rate an uncapped game was held to when a frame takes less than 7 ms; changes nothing under a frame rate cap below that. Needs 4 or more logical processors, and a watchdog on the audio mixer turns it off if the audio runs dry. Off is the game's own Sleep. Debug only. | `src/mc_engine/hooks/pump_wake.cpp` |
-| `perf_no_shadows` | bool | `false` | - | menu: GRAPHICS > LIGHTING AND SHADOWS > SHADOWS; toml / CLI | Drop every real-time shadow render phase. Largest single framerate win; the world loses cast shadows. Applied straight to the renderer's phase enable mask, so it takes effect immediately. | `src/mc_engine/hooks/render_phases.cpp` |
+| `perf_no_shadows` | bool | `false` | - | menu: GRAPHICS > LIGHTING AND SHADOWS > SUN SHADOWS; toml / CLI | Turns off real-time sun shadows. Applies live. | `src/mc_engine/hooks/render_phases.cpp` |
 | `perf_shadow_phase_bits` | string | `0x65E0` | - | debug menu: PERFORMANCE > SHADOW PHASES; toml / CLI | Render phase bits perf_no_shadows clears in renderer+448 (hex). 0x65E0 = sun cascades (0x61E0, what the game's own 'noshadows' clears) plus the night/blend shadow phase 0x400 that it misses. 0x400 alone isolates the night path. Debug only. | `src/mc_engine/hooks/render_phases.cpp` |
 | `perf_no_race_shadows` | bool | `false` | - | toml / CLI | Drop the shadow pass during races only (dev switch 'noraceshadows'). Needs a restart. Debug only. | `src/mc_engine/hooks/render_phases.cpp` |
 | `race_line_max_hz` | int32 | `30` | 0 to 240 | debug menu: FIXES > RACE LINE RATE; toml / CLI | The most often the game improves an AI racer's driving line (its Race Line job), per second and per racer. 30 is the console's rate (it ran at 30 FPS); 0 runs the job every frame, as before. A job always runs in the frame where the racer's control points changed, so only the speed numbers along the line are older, by at most one interval. The rate counts the game's own time: with a fixed step (`mcla_fixed_step_fps`) or a take it is the updates run times the step, so it holds however fast the frames come. The DEBUG menu row steps EVERY FRAME (0), 30 A SECOND and 60 A SECOND; the file and the command line take any value from 0 to 240. Live. Debug only. | `src/mc_engine/hooks/race_line.cpp` |
@@ -372,12 +367,13 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `race_line_twin_mask` | int32 | `3` | 0 to 3 | toml / CLI | Which path functions take part when race_line_twin is 1 or 2, as bits: 1 sub_8216E408, 2 sub_8216F900. Read at start. Debug only. | `src/settings/generated/settings_performance.h` |
 | `render_wait_mode` | string | `auto` | one of `auto`, `wait`, `spin` | debug menu: PERFORMANCE > RENDER THREAD WAIT; toml / CLI | AUTO and WAIT block the native render thread until work arrives or a present is due. SPIN restores polling for comparison. Applies on the next wait. Debug only. | `src/settings/larecomp_app_settings.h` |
 | `mcla_gpu_vk_present_pacing` | bool | `false` | - | debug menu: PERFORMANCE > VULKAN PRESENT PACING (Windows); toml / CLI | For compositor timing comparisons on Windows with NVIDIA Vulkan, caps presentation in windowed and borderless modes at the display refresh rate or 120 FPS, whichever is lower. Uses 60 FPS if refresh is unknown. Lower frame limits still apply. Live within one second. Debug only. | `src/settings/larecomp_app_settings.h` |
+| `mcla_test_d3d12_latency_one` | bool | `false` | - | CLI | Test a Direct3D 12 frame queue of one with frame generation off. Requires the debug menu. Read at startup. Debug only. | `src/settings/larecomp_app_settings.h` |
 | `thread_qos` | int32 | `0` | -1 to 2 | toml / CLI | Windows 10 1709 or later. 0 = off (default). 1 = requests HighQoS for the game process (execution speed throttling off) while its window has focus. Windows manages process throttling again when focus is lost and always chooses which cores run the threads. 2 = also requests HighQoS for the render thread, audio threads and frame generation pacer for the whole session. On hybrid CPUs, level 2 selects Pro Audio when audio_mixer_priority is automatic (-1). An explicit audio_mixer_priority overrides the Pro Audio choice. -1 = automatic (level 1). The log's [qos] lines say what was applied. Takes effect at the next start. See perf/HYBRID-QOS.md. Debug only. | `src/settings/generated/settings_performance.h` |
-| `traffic_unspawn_dist` | double | `0.0` | 0.0 to 600.0 | menu: GRAPHICS > WORLD DETAIL > TRAFFIC RANGE; steps: AUTO, 100.0, 150.0, 200.0, 250.0, 300.0, 400.0, 500.0, 600.0; toml / CLI | How far from you traffic cars are kept, in metres: a car further away is removed. 0 (auto, the default) is 400 (the game's own) on a high-end graphics card, 300 on a mid-range one and 250 on integrated graphics (also what auto is with the XENIA renderer, which does not find the class). Less is faster (100 to 600; the menu has auto, 100, 150, 200, 250, 300, 400, 500 and 600). | `src/mc_engine/hooks/world_tuning.cpp` |
-| `ped_density_scale` | double | `-1.0` | -1.0 to 2.0 | menu: GRAPHICS > WORLD DETAIL > PEDESTRIANS; steps: AUTO, 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0; toml / CLI | How many people walk the streets, as a multiple of the game's own amount (0 = none, 1 = the game's). -1 (auto, the default) is 1.0 on a high-end graphics card, 0.75 on a mid-range one and 0.5 on integrated graphics (also with the XENIA renderer). Fewer is faster (0 to 2; the menu has auto, 0, 0.25, 0.5, 0.75, 1, 1.5 and 2). | `src/mc_engine/hooks/world_tuning.cpp` |
-| `parked_car_scale` | double | `-1.0` | -1.0 to 2.0 | menu: GRAPHICS > WORLD DETAIL > PARKED CARS; steps: AUTO, 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0; toml / CLI | How many cars are parked along the roads, as a multiple of the game's own amount (0 = none, 1 = the game's). -1 (auto, the default) is 1.0 on a high-end graphics card, 0.75 on a mid-range one and 0.5 on integrated graphics (also with the XENIA renderer). Fewer is faster (0 to 2; the menu has auto, 0, 0.25, 0.5, 0.75, 1, 1.5 and 2). | `src/mc_engine/hooks/world_tuning.cpp` |
+| `traffic_unspawn_dist` | double | `0.0` | 0.0 to 600.0 | menu: GRAPHICS > WORLD DETAIL > TRAFFIC RANGE; steps: 100M, 150M, 200M, 250M, 300M, 400M, 500M, 600M; toml / CLI | Distance at which traffic is removed. A shorter range reduces the work of keeping cars on the road. | `src/mc_engine/hooks/world_tuning.cpp` |
+| `ped_density_scale` | double | `-1.0` | -1.0 to 2.0 | menu: GRAPHICS > WORLD DETAIL > PEDESTRIAN DENSITY; steps: 0X, 0.25X, 0.5X, 0.75X, 1X, 1.5X, 2X; toml / CLI | How many pedestrians are on the streets. 1X is the original amount. | `src/mc_engine/hooks/world_tuning.cpp` |
+| `parked_car_scale` | double | `-1.0` | -1.0 to 2.0 | menu: GRAPHICS > WORLD DETAIL > PARKED CAR DENSITY; steps: 0X, 0.25X, 0.5X, 0.75X, 1X, 1.5X, 2X; toml / CLI | How many parked cars are on the streets. 1X is the original amount. | `src/mc_engine/hooks/world_tuning.cpp` |
 | `traffic_density_scale` | double | `1.0` | 0.0 to 2.0 | toml / CLI (debug) | Moving traffic density scale (0.0 = no new traffic cars, 1.0 = the game's own, 2.0 = double), at every speed. Live for the cars that spawn from the next frame; cars already on the road leave by the unspawn radius (`traffic_unspawn_dist`). Needs `enable_ambient_tuning`. Debug setting for trailers and repeatable tests (with `ped_density_scale` and `parked_car_scale` at 0). | `src/mc_engine/hooks/world_tuning.cpp` |
-| `global_max_draw_distance` | double | `0.0` | 0.0 to 6000.0 | menu: GRAPHICS > WORLD DETAIL > PROP DRAW DIST; steps: STOCK, 250.0, 500.0, 1000.0, 1500.0, 2000.0, 3000.0, 4000.0; toml / CLI | fragTuneStruct::GlobalMaxDrawingDistance -- draw distance for breakable props (poles, signs, fences). 0 = keep the tune file's value (3000); the engine's own constructor default is 250. | `src/mc_engine/hooks/world_tuning.cpp` |
+| `global_max_draw_distance` | double | `0.0` | 0.0 to 6000.0 | menu: GRAPHICS > WORLD DETAIL > PROP DISTANCE; steps: STOCK, 250M, 500M, 1000M, 1500M, 2000M, 3000M, 4000M; toml / CLI | Draw distance of breakable props such as poles, signs and fences. STOCK uses the original distance. | `src/mc_engine/hooks/world_tuning.cpp` |
 | `breaking_frame_rate_limit` | double | `0.0` | 0.0 to 120.0 | debug menu: PERFORMANCE > BREAK FPS FLOOR; toml / CLI | fragTuneStruct::BreakingFrameRateLimit -- framerate floor under which the engine stops spawning new fragment breaks. 0 = keep the tune file's value (10); the engine's own constructor default is 30. Debug only. | `src/mc_engine/hooks/world_tuning.cpp` |
 | `frame_pacing` | int32 | `1` | 0 to 1 | debug menu: FIXES > FRAME PACING; toml / CLI | 1: every frame stays on screen for exactly the time step the game simulated it with -- the renderer holds a frame that is ready early until its planned time, and the game steps by the planned interval. Stops the camera's back-and-forth jumps when the game does not hold the FPS LIMIT, for a few milliseconds of latency. 0: the step is the measured frame time and frames are shown when ready, as before. Needs the Plume renderer, and is idle with mcla_gpu_vsync. Debug only. | `src/mc_engine/hooks/frame_pacing.cpp` |
 | `lzx_native` | bool | `true` | - | toml / CLI | Decompress the game's streamed resources (LZX) with native code instead of the recompiled XMemDecompressStream. The first streams are decoded by both and compared; any difference switches the native decoder off for the rest of the session. Read at start. Needs a restart. Debug only. | `src/mc_engine/hooks/lzx_native.cpp` |
@@ -388,8 +384,8 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
-| `lod_traffic_scale` | double | `0.0` | 0.0 to 10.0 | menu: GRAPHICS > WORLD DETAIL > TRAFFIC LOD; steps: AUTO, 0.5, 1.0, 1.5, 2.0, 3.0, 5.0; toml / CLI | How far away traffic cars keep their detailed models, as a multiple of the original distance. 0 (auto, the default) is 3.0 on a high-end graphics card, 2.0 on a mid-range one and 1.5 on integrated graphics (also with the XENIA renderer). Higher keeps the detail longer and costs processor time; lower simplifies it sooner (0.1 to 10; the menu has auto, 0.5, 1, 1.5, 2, 3 and 5). | `src/mc_engine/hooks/graphics.cpp` |
-| `lod_city_scale` | double | `0.0` | 0.0 to 10.0 | menu: GRAPHICS > WORLD DETAIL > CITY LOD; steps: AUTO, 0.5, 1.0, 1.5, 2.0; toml / CLI | How far away buildings and other city scenery keep their detail, as a multiple of the original distance. 0 (auto, the default) is 2.0 on a mid-range or high-end graphics card and 1.0 (the original) on integrated graphics. 2.0 shows every loaded part of the city in full detail, so higher adds nothing and costs memory and speed; lower simplifies it sooner (0.1 to 10; the menu has auto, 0.5, 1, 1.5 and 2). | `src/mc_engine/hooks/graphics.cpp` |
+| `lod_traffic_scale` | double | `0.0` | 0.0 to 10.0 | menu: GRAPHICS > WORLD DETAIL > TRAFFIC DETAIL DISTANCE; steps: 0.5X, 1X, 1.5X, 2X, 3X, 5X; toml / CLI | How far away traffic keeps detailed models. 1X is the original distance. | `src/mc_engine/hooks/graphics.cpp` |
+| `lod_city_scale` | double | `0.0` | 0.0 to 10.0 | menu: GRAPHICS > WORLD DETAIL > CITY DETAIL DISTANCE; steps: 0.5X, 1X, 1.5X, 2X; toml / CLI | How far away the city keeps detailed models. 1X is the original distance. | `src/mc_engine/hooks/graphics.cpp` |
 
 ### `Graphics` (2)
 
@@ -628,14 +624,14 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `menu_cam_diag` | bool | `false` | - | toml / CLI | Log the camera the game hands to the renderer (mode id, position, matrix rows) once per mode change, and every shot this places. Turn on if a shot does not show up or points the wrong way. Debug only. | `src/mc_engine/camera/menu_camera.cpp` |
 | `menu_cam_dump` | command | n/a | - | toml / CLI | Append the current spot to &lt;exe dir&gt;/menu_cameras.txt as a ready-to-use 'cam' line. Fly there with debug_cam = free first (the free-fly pose gives both the position and the look direction); without it the player car's position is used. Also records the menu camera currently on screen. Debug only. | `src/mc_engine/camera/menu_camera.cpp` |
 
-### `MCLA/HUD` (19)
+### `MCLA/HUD` (22)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
-| `rearview` | bool | `false` | - | menu: GAMEPLAY > CAMERA > REAR VIEW > REAR VIEW; toml / CLI | Show the rear view mirror at the top right of the screen (a feature the retail game ships switched off). Takes effect immediately. | `src/mc_engine/hooks/rear_view.cpp` |
+| `rearview` | bool | `false` | - | menu: GAMEPLAY > CAMERA > REAR VIEW > REAR VIEW; toml / CLI | Shows the optional HUD rear-view widget. It hides while the cabin mirror is visible with MIRRORS on. Applies live. | `src/mc_engine/hooks/rear_view.cpp` |
 | `rearview_position` | string | `stock` | one of `stock`, `left_top`, `middle_top`, `left_down`, `middle_footer`, `right_down` | menu: GAMEPLAY > CAMERA > REAR VIEW > REAR VIEW POS; steps: stock, left_top (LEFT TOP), middle_top (MIDDLE TOP), left_down (LEFT DOWN), middle_footer (MIDDLE FOOTER), right_down (RIGHT DOWN); toml / CLI | Where the mirror sits: stock (under the race position, top right), left_top, middle_top, left_down, middle_footer or right_down. | `src/mc_engine/hooks/rear_view.cpp` |
 | `rearview_frame` | bool | `true` | - | menu: GAMEPLAY > CAMERA > REAR VIEW > REAR VIEW FRAME; toml / CLI | Draw the mirror's frame. The retail game ships the frame meshes without their textures (black_small.dds and rearView.dds are gone), so the frame comes out solid white. Off hides it and leaves just the mirror view. Takes effect immediately. | `src/mc_engine/hooks/rear_view.cpp` |
-| `rearview_cars` | bool | `false` | - | menu: GAMEPLAY > CAMERA > REAR VIEW > CARS IN REAR VIEW; toml / CLI | Show the racers' cars in the mirror. Retail's mirror phase leaves them out, and the game only treats a car as visible when the main camera sees it, so this runs the car's visibility test again with the mirror's camera and draws it with the colour pass. | `src/mc_engine/hooks/rear_view.cpp` |
+| `rearview_cars` | bool | `false` | - | menu: GAMEPLAY > CAMERA > REAR VIEW > CARS IN REAR VIEW; toml / CLI | Shows racers in the HUD widget when the shared MIRRORS view is off. The shared view includes racers. | `src/mc_engine/hooks/rear_view.cpp` |
 | `rearview_traffic` | bool | `false` | - | toml / CLI | Put ambient traffic back in the mirror's phase, where retail has it. It draws nothing useful there (cars show up as black silhouettes, or not at all) and a car close to the mirror's camera blacks the view out, so it is taken out of the phase unless this is on. Needs rearview on. Debug only. | `src/mc_engine/hooks/rear_view.cpp` |
 | `rearview_diag` | bool | `false` | - | debug menu: LOGGING > REARVIEW DIAG; toml / CLI | Log, every couple of seconds, how many objects each render client holds when the mirror's phase begins. For working out why cars and traffic do not draw in it. Debug only. | `src/mc_engine/hooks/rear_view.cpp` |
 | `rearview_shift_x` | int32 | `0` | - | toml / CLI | Fine-tunes the mirror and its frame horizontally on top of rearview_position, in 1280x720 pixels. Negative is left. Debug only. | `src/mc_engine/hooks/rear_view.cpp` |
@@ -645,11 +641,14 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `rearview_window_w` | int32 | `229` | - | toml / CLI | Width of the scene viewport in pixels. The widest rectangle that fits inside the leaning window is 229 wide. Debug only. | `src/mc_engine/hooks/rear_view.cpp` |
 | `rearview_window_h` | int32 | `44` | - | toml / CLI | Height of the scene viewport in pixels. The widest rectangle that fits inside the leaning window is 44 tall. Debug only. | `src/mc_engine/hooks/rear_view.cpp` |
 | `rearview_fov_scale` | double | `1.0` | 0.1 to 1.0 | debug menu: CAMERA > REAR VIEW FOV X; toml / CLI | Debug, the cheap mirror: a multiple of the mirror camera's field of view (the mirror's picture is 5.2 times wider than tall, so the game's own field of view is very wide). 1.0 (the default) leaves it; 0.5 shows roughly half the angle, so the game's own culling keeps fewer draws. Only narrows (0.1 to 1.0); the picture changes. Live. Debug only. | `src/mc_engine/hooks/rear_view.cpp` |
-| `rearview_far` | double | `0.0` | 0.0 to 5000.0 | debug menu: CAMERA > REAR VIEW FAR; toml / CLI | Debug, the cheap mirror: the far plane of the mirror's camera in metres; the game uses the main camera's. 0 (the default) leaves it. Only ever pulls the plane in (never beyond the main camera's), and never under 20 m. Takes effect when the game next builds the mirror's camera (every frame the mirror is up). Live. Debug only. | `src/mc_engine/hooks/rear_view.cpp` |
+| `rearview_far` | double | `150.0` | 0.0 to 5000.0 | debug menu: CAMERA > REAR VIEW FAR; toml / CLI | Limits the shared rear view's camera range in metres. 0 uses the game camera range. Applies live. Debug only. | `src/mc_engine/hooks/rear_view.cpp` |
 | `rearview_lod_distance` | double | `0.0` | 0.0 to 2000.0 | debug menu: CAMERA > REAR VIEW CITY; toml / CLI | Debug, the cheap mirror: while the mirror's phase runs, a city sector is drawn in detail only within this many metres (the game's own radius is 300 m times lod_city_scale); the rest is the coarse one-model-a-sector city. 0 (the default) leaves it. Only ever shrinks the radius. It has an effect only if the game walks the city's sectors inside the mirror's phase (not confirmed yet: rearview_diag and the log's mirror draw count show whether it does). Live. Debug only. | `src/mc_engine/hooks/rear_view.cpp` |
-| `rearview_cars_max` | int32 | `0` | 0 to 16 | debug menu: CAMERA > REAR VIEW CARS; toml / CLI | Debug, the cheap mirror: the most racers drawn in the mirror a frame: the first this many, in the game's own list order, that the mirror's camera sees. 0 (the default) draws every one it sees. Needs rearview_cars. Live. Debug only. | `src/mc_engine/hooks/rear_view.cpp` |
-| `rearview_cars_lod` | int32 | `0` | 0 to 2 | debug menu: CAMERA > REAR VIEW MODELS; toml / CLI | Debug, the cheap mirror: the least detailed level of the racers' models in the mirror: 0 (the default) the level the game chose for the main view, 1 at least the middle one, 2 only the coarsest. Only makes a car coarser, never finer; the main view's choice is put back after the mirror. Needs rearview_cars. Live. Debug only. | `src/mc_engine/hooks/rear_view.cpp` |
-| `rearview_every` | int32 | `1` | 1 to 8 | debug menu: CAMERA > REAR VIEW RATE; toml / CLI | Debug, the cheap mirror: the mirror's view is drawn every this many frames (1, the default, every frame). A frame that skips it asks for no mirror phase at all, so it costs nothing. The held picture is not made yet (the renderer keeps no copy of the mirror's picture): until it is, a skipped frame shows the main view in the mirror's rectangle, so this is a measuring switch. A camera cut (the eye jumps more than 20 m between frames) draws the mirror at once. Live. Debug only. | `src/mc_engine/hooks/rear_view.cpp` |
+| `rearview_cars_max` | int32 | `3` | 0 to 16 | debug menu: CAMERA > REAR VIEW CARS; toml / CLI | Limits the number of visible racers in the shared rear view, nearest first. 0 draws every visible racer. Applies live. Debug only. | `src/mc_engine/hooks/rear_view.cpp` |
+| `rearview_cars_lod` | int32 | `2` | 0 to 2 | debug menu: CAMERA > REAR VIEW MODELS; toml / CLI | Minimum detail level for racers in the shared rear view. 2 uses the coarsest models, 1 uses medium or coarser, and 0 uses the game's choice. Applies live. Debug only. | `src/mc_engine/hooks/rear_view.cpp` |
+| `rearview_every` | int32 | `1` | 1 to 8 | debug menu: CAMERA > REAR VIEW RATE; toml / CLI | Draw the shared rear view every N frames when timed refresh is disabled. 1 draws every frame. Applies live. Debug only. | `src/mc_engine/hooks/rear_view.cpp` |
+| `rearview_hide_with_interior` | bool | `true` | - | debug menu: CAMERA > HIDE HUD WITH CABIN MIRROR; toml / CLI | Hide the HUD rear view while the cabin mirror is drawn. Live. Debug only. | `src/settings/generated/settings_hud.h` |
+| `rearview_interior` | bool | `true` | - | debug menu: CAMERA > CABIN MIRROR; toml / CLI | Enable the functional cabin mirror when MIRRORS is on. Live. Debug only. | `src/settings/generated/settings_hud.h` |
+| `rearview_refresh_hz` | int32 | `30` | 0 to 240 | toml / CLI | shared rear view refreshes per second. 0 uses the frame interval. Camera cuts refresh immediately. Live. Debug only. | `src/settings/generated/settings_hud.h` |
 | `speed_units` | string | `mph` | one of `game`, `kmh`, `mph` | menu: INTERFACE > UI > SPEED UNITS; steps: game, kmh, mph; toml / CLI | Speedometer / distance units. Drives the game's own metric formatter (sub_8238DDF0): game = console profile default (mph on NTSC), kmh = metric (km/h, km, m), mph = imperial (mph, miles, ft). Converts both the number and the unit label; the analog dial tick art stays as authored. kmh also converts the live HUD speedometer, which does NOT go through that formatter: the HUD movie multiplies m/s by 2.237 in its own ActionScript, so hud_units.cpp rewrites that constant (and the per-glyph unit label) in guest memory. The radar detector's speed-limit sign follows it too, through the game's own km/h branch for it (rounded to the nearest 5), which the game never takes. | `src/mc_engine/hooks/ui.cpp` |
 
 ### `MCLA/UI` (13)
@@ -924,11 +923,12 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `fxc_probe` | bool | `false` | - | toml / CLI | Write the bytes of the two static rage streams' buffer (the effect loader's, at 0x82860C18 and 0x82860C40) to fxc_probe_&lt;n&gt;_&lt;stream&gt;_&lt;count&gt;.bin in the working directory, once per distinct content, for the first two hundred. Compares what the effect (.fxc) parser is handed on two platforms: the same file should give the same bytes. Observer only; off by default. Debug only. | `src/mc_engine/hooks/diagnostics.cpp` |
 | `input_probe` | bool | `false` | - | toml / CLI | Log what the SDK's input system hands the game for users 0 to 3 whenever it changes: the status, the packet number, the buttons and the sticks. Off by default. Polling it pumps the same input path the game uses, so it can only make a pad look better, never worse; if a pad shows nothing here, the game gets nothing either. Needs a restart. Debug only. | `src/mc_engine/hooks/diagnostics.cpp` |
 
-### `MCLA/Diagnostics` (9)
+### `MCLA/Diagnostics` (10)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
 | `tune_field_probe` | bool | `false` | - | toml / CLI | Log every tune field name as it registers. Debug only. | `src/mc_engine/hooks/diagnostics.cpp` |
+| `mcla_guest_timing` | bool | `false` | - | toml / CLI | Log mean and p95 elapsed time per frame for game updates, graphics submission and recomp hooks. Live. Debug only. | `src/settings/generated/settings_diagnostics.h` |
 | `photo_ui_trace` | bool | `false` | - | debug menu: LOGGING > PHOTO UI TRACE; toml / CLI | Log the UI statechart while the photo album scene is up (photo mode, the album, the Rate My Ride snapshots): events posted and dispatched, delayed events, the UI.* and photoAlbum.* commands with the states they touch, and the paced movies' frame counts every 10 seconds. Silent everywhere else. Debug only. | `src/mc_engine/hooks/photo_album.cpp` |
 | `ui_color_log` | bool | `false` | - | debug menu: LOGGING > UI COLOR LOG; toml / CLI | Log every distinct Flash UI color (movie, draw site, ARGB, bound texture) with a running count, to measure the families ui_theme_* recolors. Debug only. | `src/mc_engine/hooks/ui_theme.cpp` |
 | `warp_transition_trace` | bool | `false` | - | debug menu: LOGGING > WARP TRACE; toml / CLI | Log every frame the warper spends waiting on a cinematic warp transition: the transition's time, duration, active flag and the frame delta. Debug only. | `src/mc_engine/hooks/warper.cpp` |

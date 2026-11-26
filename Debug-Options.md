@@ -67,6 +67,8 @@ The selection is the cvar `mcla_compare_effect` (debug only; F4 and the command 
 
 The `[gpu] scene (interval)` log line breaks GPU wait time into present call, frame fence, image acquisition and present slot time, in milliseconds per frame. For D3D12 testing in a locked or screenless session, start with `--debug_menu --mcla_test_present_nowait=true` and frame generation off. This debug switch defaults to OFF and is read at startup. When DXGI cannot present immediately, the display skips that image and the renderer keeps the frame's fence. The log reports `dropped_present_count` and `dropped_present_total`. Vulkan uses its regular present path.
 
+When the graphics device is lost, the log can include Direct3D 12 or Vulkan fault details and the last named graphics passes. Include those lines with the main log when reporting a GPU crash.
+
 ## Visual comparison captures
 
 Set `mcla_capture_buffers` before starting a take to write raw renderer buffers under `buffers/` in the take folder. Use `all` or a selection of `final,hdr,ao,refl,gi,class,motion`. By default it is off. Set `mcla_capture_buffer_every` to sample frame 0 and every Nth frame after it. Set `mcla_capture_buffer_region=rects` to crop to the bounding rectangle of the scene capture key's rectangles. The default captures each selected buffer in full. A take with `sink none` can still write the buffers. See the [capture formats](https://github.com/mzzvxm/LARecomp/blob/main/documentation/VISUAL-CAPTURE.md).
