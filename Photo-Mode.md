@@ -8,7 +8,7 @@ The game takes its picture on the CPU: it locks the front buffer and encodes it 
 
 The album is paced separately: every Flash movie steps once per rendered frame, so above 30 FPS the gallery would play fast; the `ui_movie_pacing` cvar (a string, default `PHOTOALBUMMOVIE`, in `src/mc_engine/hooks/ui.cpp`) paces it and leaves captures alone.
 
-Enabled lighting, light beams and surface reflections also show in photo mode with the native renderer. See [Settings Reference](Settings-Reference#pause-menu-layout) for the graphics rows.
+With the native renderer, enabled lighting, light beams and surface reflections stay visible when moving from pause to photo mode. Ray traced ambient occlusion and bounce light can run in photo mode when their city data is ready. See [Settings Reference](Settings-Reference#pause-menu-layout) for the graphics rows.
 
 ## Mouse controls
 

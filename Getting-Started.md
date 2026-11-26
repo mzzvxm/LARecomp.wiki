@@ -78,7 +78,7 @@ Most settings are cvars. A cvar can be set three ways:
 - On the command line as `--name=value`.
 - In `larecomp.toml` beside the executable.
 
-On a fresh configuration, the native renderer picks the [graphics preset](Settings-Reference#graphics-presets) for your GPU. It renders at native resolution by default. To render at a lower resolution, open GRAPHICS > DISPLAY, choose FSR 3.1 or DLSS where available, and select a mode below native. Saved choices take precedence.
+On first start, the native renderer uses the [recommended graphics preset](Settings-Reference#graphics-presets) for your GPU. A saved preset takes precedence. An older file with saved effect settings starts on CUSTOM if it has no preset. The game renders at native resolution by default. To render at a lower resolution, open GRAPHICS > DISPLAY, choose FSR 3.1 or DLSS where available, and pick a lower render resolution.
 
 Every user-facing cvar is listed in [Settings Reference](Settings-Reference), with the menu row when one exists.
 

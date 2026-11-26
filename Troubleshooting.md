@@ -64,6 +64,7 @@ Error texts shown by the wizard (`src/isoinstaller/larecomp_iso_installer.cpp`):
 - HUD or minimap glitches: the README suggests `MCLA_ALLOW_INVALID_FETCH=false`.
 - Crashes: the crash handler writes the resolved call stack into the main log, not a separate file.
 - Reporting a graphics problem (a start that fails, a crash, wrong graphics): send `logs/larecomp_NNN.log` with its `[gpu]` lines. They name the card and driver, the video memory budget, the Windows version and, in one line, what the card and driver can do: `[gpu] capabilities: ...` (Direct3D 12: the shader model, the resource binding tier, wave operations, 16-bit shader operations, rasterizer ordered views, typed UAV loads of more formats; Vulkan: 64-bit integers in shaders, buffer device address, the descriptor indexing features, BC textures, the bound descriptor sets and push constant size). That line saves the reader from asking you to run a tool to find out.
+- A `[gpu] graphics pipeline ... failed` line now includes the Direct3D 12 or Vulkan error code. Include that line and any graphics validation messages when reporting a rendering failure.
 - A stop of several seconds as a race starts (mostly with the Vulkan graphics API, or while another program keeps the processor busy: a second game, a browser, a capture program): the game was waiting for one shader to be prepared by a background thread that the system was slow to run. The game no longer waits long for it: the thread is given a normal turn after a fraction of a second, and if it is still not done the game prepares the shader itself. The list of shaders prepared before the first frame also holds more of the ones a race needs, so fewer are made in the middle of a race. If it still stops for seconds, send `logs/larecomp_NNN.log`: a `[pipeline] sync wait handover` line says a wait was cut short.
 
 The native render thread now waits for work or the next presentation deadline, reducing idle CPU polling. On a normal fast exit the native renderer can leave final device cleanup to the operating system after the game's shutdown work. That avoids waiting on the graphics driver at close.
@@ -72,7 +73,11 @@ The native renderer keeps the current swap chain when the window reports an unch
 
 The renderer does less work for far sun shadows, the HUD radar and car paint reflections between refreshes. It also cuts work in ambient occlusion, bounce lighting, surface reflections and parts of the game's CPU update. These changes target smoother frame times, especially in busy scenes.
 
+Car and lamp shadows, distant ray traced bounce light and steady parts of light beams can reuse earlier work. The renderer also combines some lighting work and prepares upscaler inputs in fewer passes. City ray tracing can use less video memory.
+
 **PRESET (VRAM! ...)** means the game is close to its video memory budget or an allocation failed. The label points to a setting group to check. Try a lower RENDER SCALE, lower MSAA or fewer ray traced effects. The warning keeps your chosen quality settings.
+
+On Windows laptops with two GPUs, the game can skip a display update when the other GPU drives the monitor and the display queue is busy. This applies with VSync, present wait and frame generation off.
 
 ## Mods
 
