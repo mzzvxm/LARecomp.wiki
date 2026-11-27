@@ -3,7 +3,7 @@
 LARecomp is a static recompilation of Midnight Club: Los Angeles (Complete Edition) for Windows x86-64, built on the [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk). It runs the game's own code natively, with a renderer of its own (Plume), an in-game settings menu, a mod loader, online play through community servers, and many fixes for modern hardware.
 
 > [!IMPORTANT]
-> You need your own copy of the game. LARecomp ships no game data. See [Getting Started](Getting-Started) for what it asks for and where it goes.
+> You need your own copy of the game. LARecomp ships no game data. See [Dumping Your Game](Dumping-Your-Game) to get it from your disc, and [Getting Started](Getting-Started) for where it goes.
 
 The [README](https://github.com/mzzvxm/LARecomp#readme) has the project overview and build instructions. LARecomp is licensed under GPL-3.0-only with additional terms. The save picker shows the licence and team credits. [Licence and additional terms](https://github.com/mzzvxm/LARecomp#license)
 
@@ -22,6 +22,7 @@ The [README](https://github.com/mzzvxm/LARecomp#readme) has the project overview
 
 | Page | Contents |
 |---|---|
+| [Dumping Your Game](Dumping-Your-Game) | Get the game files from your own disc: what is accepted, the ways to dump, how to check them. |
 | [Getting Started](Getting-Started) | Requirements, game data folder, first launch, where settings and logs live, the ray tracing data, when `larecomp.toml` is rewritten, hotkeys. |
 | [Troubleshooting](Troubleshooting) | Known issues, log messages and their fixes, Linux and the Steam Deck, FAQ. |
 | [Glossary](Glossary) | Project terms. |
@@ -61,6 +62,12 @@ The [README](https://github.com/mzzvxm/LARecomp#readme) has the project overview
 | [Scenery Mods](Scenery-Mods) | Replacing the garage scenery: the `.xdr` format and how to build one. |
 | [Vinyls](Vinyls) | Export and import vinyls (`.vgp`). |
 | [String Replacement](String-Replacement) | Dump and replace game text. |
+
+### Development
+
+| Page | Contents |
+|---|---|
+| [Working on the Code](Working-on-the-Code) | Mid-asm hooks, regenerating the code, source layout. |
 
 ### Online
 

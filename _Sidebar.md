@@ -1,6 +1,7 @@
 **LARecomp**
 
 - [Home](Home)
+- [Dumping Your Game](Dumping-Your-Game)
 - [Getting Started](Getting-Started)
 - [Troubleshooting](Troubleshooting)
 - [Glossary](Glossary)
@@ -32,6 +33,10 @@
 - [Scenery Mods](Scenery-Mods)
 - [Vinyls](Vinyls)
 - [String Replacement](String-Replacement)
+
+**Development**
+
+- [Working on the Code](Working-on-the-Code)
 
 **Online**
 

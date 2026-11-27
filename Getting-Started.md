@@ -9,12 +9,14 @@ From the README:
 | Item | Requirement |
 |---|---|
 | SDK | ReXGlue SDK 0.11.0 (LAR-RXSDK, branch LARecomp). A prebuilt SDK needs nothing more; building the SDK from source needs a Vulkan SDK 1.4.313 or newer. |
-| Build tools | CMake 3.25 or newer, Clang (LLVM or Visual Studio), Ninja. MSVC does not build the project. |
+| Build tools | CMake 3.25 or newer, Clang 20.1.8 (LLVM or Visual Studio), Ninja. MSVC does not build the project. |
 | Game data | Your own copy of the game. The repository ships none. |
 | Platform | Windows x86-64 is the target; Linux x86-64 and the Steam Deck run through Vulkan. `LARECOMP_GPU` (the Plume renderer) defaults to ON (`CMakeLists.txt`). |
 | Linux and the Steam Deck | A Vulkan driver. A driver without `VK_KHR_sampler_mirror_clamp_to_edge` (Vulkan 1.2's `samplerMirrorClampToEdge`) still runs: the game's mirror-clamp texture modes are made as mirrored repeat and the log says so (`[gpu] sampler: this device cannot make mirror-once addressing ...`). A game installed with the LARecomp launcher is built with the launcher's build kit, which brings its own C++ library (libc++), so it needs no particular libstdc++. A build made with the system's compiler (by hand, or by the launcher where its kit cannot start) links the system's libstdc++, which must be version 13 or newer (SteamOS 3.5+, Ubuntu 24.04+, Fedora 39+, Arch kept up to date; the README's "Linux and the Steam Deck" lists them): an older system refuses to start and the terminal shows a `GLIBCXX_3.4.31 not found` line. The game needs no GTK: where it asks for a file (the ISO of the first-run setup, a save to import) it opens the system's file chooser (the desktop portal, or zenity) and, on a system that has neither, shows a box to type the path in. Online play is not available on Linux yet. |
 
 ## Game data folder
+
+To get the files from your disc, see [Dumping Your Game](Dumping-Your-Game).
 
 LARecomp needs a folder holding `default.xex` and at least one of `xarchive_cache.rpf`, `xarchive_audio.rpf`, `xarchive_audlo.rpf` (`src/larecomp_app.cpp`). A half-finished install is rejected.
 
@@ -101,11 +103,11 @@ Restart-only rows are different: the row's label carries `(RESTART)` or `(NEXT S
 
 ### Environment variables
 
-The README lists the variables the build reads (`REX_LOG_LEVEL`, `MCLA_GAME_DATA`, `MCLA_FPS_CAP`, `MCLA_MAX_FRAME_MS`, `MCLA_TIMING_LOG`, `MCLA_TEX_SOFT`, `MCLA_TEX_HARD`, `MCLA_TEX_RTT`, `MCLA_VSYNC`, `MCLA_REFRESH_RATE`, `MCLA_ALLOW_INVALID_FETCH`, `MCLA_NO_STUB_SWEEP`, `LARECOMP_LOG_FILE`). Defaults and effects are in [Settings Reference](Settings-Reference#environment-variables).
+The variables the build reads, with their defaults and effects, are in [Settings Reference](Settings-Reference#environment-variables).
 
 ### Log level
 
-Non-Release builds log at `trace` by default, which the README describes as enough synchronous disk writing to cause stutter. Set `REX_LOG_LEVEL=warn`. It has to be an environment variable (`documentation/RUNNING.md`).
+Non-Release builds log at `trace` by default, which is enough synchronous disk writing to cause stutter. Set `REX_LOG_LEVEL=warn`. It has to be an environment variable (`documentation/RUNNING.md`).
 
 ## Overlay and hotkeys
 
@@ -126,6 +128,7 @@ Non-Release builds log at `trace` by default, which the README describes as enou
 
 The README and `documentation/RUNNING.md` describe the pause menu as Start or Escape, then Options. The tab list in those files predates the current menu; use [Settings Reference](Settings-Reference#pause-menu-layout) for the layout in the source.
 
-## Known issues
+## Related
 
-See the README's "Known issues" table and [Troubleshooting](Troubleshooting).
+- [Dumping Your Game](Dumping-Your-Game)
+- [Troubleshooting](Troubleshooting)

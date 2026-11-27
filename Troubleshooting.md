@@ -1,14 +1,6 @@
 # Troubleshooting
 
-Built from log and error strings in the source and from the README's known issues. If a symptom is not here, the repository does not describe it. When a setting seems to do nothing, check where its value comes from: a command-line option beats an environment variable, which beats `larecomp.toml` (see [Getting Started](Getting-Started#when-the-game-rewrites-larecomptoml)).
-
-## Known issues (README)
-
-| Issue | Detail |
-|---|---|
-| Dithered alpha on shadows and foliage | A dither pattern on shadow edges and vegetation. The README says the cause is not pinned down: either the GPU plugin's handling of the dither pattern, or the game's shaders dithering at a pattern scale that assumes 1280x720 output. It is the only rendering issue the README lists as left. In the LARecomp renderer two causes are fixed: the soft and PCSS shadow filters no longer add a per-pixel grain (the noise turn runs only while a temporal upscaler runs), and in daylight your car's shadow comes from the car shadow map alone (GRAPHICS > LIGHTING AND SHADOWS > PLAYER CAR SHADOWS), with no second, dotted edge of the game's own. A stipple on some world shadow edges (buildings, poles) is still being looked into: it is the same with every SUN SHADOW FILTER value, so it does not come from the filter. |
-| Intro movies play fast | Pacing follows the frame rate unlock; a frame cap does not help. Press A to skip, or turn on `skip_intro`. `intro_original_speed` (menu: RECOMP SETTINGS > ORIGINAL INTRO SPEED, default `true`) presents the start-up legal screens and logos at 30 per second. |
-| Frame rate collapses below 10 FPS after a long session | The README traces it to an unsigned underflow in the SDK's vblank timer. Workaround: start with `--clock_no_scaling=true`. Whether the flag costs frame rate is stated as not settled. |
+Built from log and error strings in the source. If a symptom is not here, the repository does not describe it. When a setting seems to do nothing, check where its value comes from: a command-line option beats an environment variable, which beats `larecomp.toml` (see [Getting Started](Getting-Started#when-the-game-rewrites-larecomptoml)).
 
 ## Startup and game data
 
@@ -58,10 +50,10 @@ Error texts shown by the wizard (`src/isoinstaller/larecomp_iso_installer.cpp`):
 
 ## Performance
 
-- Stutter in a non-Release build with logging on: set `REX_LOG_LEVEL=warn`. The README says `trace` logs about 7,500 lines (1.4 MB) per second during gameplay.
+- Stutter in a non-Release build with logging on: set `REX_LOG_LEVEL=warn`. `documentation/RUNNING.md` says `trace` logs about 7,500 lines (1.4 MB) per second during gameplay.
 - Frame pacing: use `fps_limit` (30, 60, 120, 144, uncapped). `real_frame_delta` is not a cap; it feeds the simulation the measured frame time. Turning it off returns to the 30 Hz timestep; the cap, hitch clamp and city LOD keep working.
-- `MCLA_TIMING_LOG=1` writes a frame timing log. From `documentation/RUNNING.md`: `vblank` in the millions in the interrupt split is the SDK vblank underflow (use `--clock_no_scaling=true`); `cpu` climbing with `poison` above 0 is a corrupt command buffer by the game's own check; everything flat while fps falls points at guest CPU.
-- HUD or minimap glitches: the README suggests `MCLA_ALLOW_INVALID_FETCH=false`.
+- `MCLA_TIMING_LOG=1` writes a frame timing log. From `documentation/RUNNING.md`: `cpu` climbing with `poison` above 0 is a corrupt command buffer by the game's own check; everything flat while fps falls points at guest CPU.
+- HUD or minimap glitches: on the compatibility renderer, try `MCLA_ALLOW_INVALID_FETCH=false`.
 - Crashes: the crash handler writes the resolved call stack into the main log, not a separate file.
 - Reporting a graphics problem (a start that fails, a crash, wrong graphics): send `logs/larecomp_NNN.log` with its `[gpu]` lines. They name the card and driver, the video memory budget, the Windows version and, in one line, what the card and driver can do: `[gpu] capabilities: ...` (Direct3D 12: the shader model, the resource binding tier, wave operations, 16-bit shader operations, rasterizer ordered views, typed UAV loads of more formats; Vulkan: 64-bit integers in shaders, buffer device address, the descriptor indexing features, BC textures, the bound descriptor sets and push constant size). That line saves the reader from asking you to run a tool to find out.
 - A graphics pipeline failure can include a Direct3D 12 or Vulkan error code. A GPU crash can include the recent rendering passes. The main log contains these details and any graphics validation messages.
@@ -127,7 +119,7 @@ See the troubleshooting table in [Online Play](Online-Play#troubleshooting) and 
 
 ## FAQ
 
-**Where is my config file?** `larecomp.toml` beside the executable, per the README. It is created and edited by the game; see [Getting Started](Getting-Started).
+**Where is my config file?** `larecomp.toml` beside the executable. It is created and edited by the game; see [Getting Started](Getting-Started).
 
 **Can I set an option without the menu?** Yes, every cvar can be set in `larecomp.toml` or as `--name=value`; see [Settings Reference](Settings-Reference).
 

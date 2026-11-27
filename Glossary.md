@@ -19,7 +19,7 @@ Terms as this project uses them. Each entry names where the meaning is stated.
 | Real frame delta | `real_frame_delta`: feed the simulation the measured frame time instead of the fixed 30 Hz timestep. Not a frame rate cap. | README |
 | FPS limit | `fps_limit`: the wall-clock frame cap. 0 is uncapped. | README, `src/mc_engine/hooks/frame_timing.cpp` |
 | Hitch clamp | Cap on how far one frame can advance the clock (`MCLA_MAX_FRAME_MS`, default 125 ms, 16 to 1000). | README |
-| vblank | The display refresh interrupt of the guest. A broken vblank timer in the SDK is behind the long-session frame rate collapse. | README |
+| vblank | The display refresh interrupt of the guest. | `src/native_gfx/nocp/guest_gpu.cpp` |
 | Xenia renderer | The SDK's own GPU emulation, kept as the hidden compatibility renderer for graphics cards the Plume renderer will not run on: no ambient occlusion, HDR, upscalers or frame generation, and a lower frame rate. It is chosen with `gpu.driver` (`d3d12`, `vulkan`, or `any` for the API of the platform). A player meets it in the "could not start" box, the shader build's failure dialog and an offer after two failed starts; a tester uses the debug menu's RENDERING > RENDERER row. | `src/mc_engine/menus/debug_menu_pages.cpp`, `documentation/RUNNING.md` |
 | Plume renderer (NATIVE) | LARecomp's own renderer in `src/gpu`, built on the Plume rendering library; the menu calls it NATIVE. It is the default (`gpu.driver = larecomp`). Texture mods require it. | `CMakeLists.txt`, `src/gpu/` |
 | Legacy native runtime | The older `src/native_gfx` renderer. The menus no longer offer it, and the 0.11 build does not contain it (CMake option `LARECOMP_NATIVE_GFX_LEGACY`, off). | `src/mc_engine/menus/pause_menu.cpp`, `CMakeLists.txt` |

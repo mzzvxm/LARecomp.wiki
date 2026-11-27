@@ -21,6 +21,16 @@ Counts, from the rows of the tables below (the `REX_SETTING` rows of `src/settin
 
 The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 1121 (1118 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
 
+## Basics
+
+Set a setting in the pause menu, on the command line as `--name=value`, or in `larecomp.toml` beside the executable. Menu changes apply immediately and save when you leave the submenu.
+
+**FPS LIMIT** is the frame rate cap: 30, 60, 120, 144 or uncapped. High frame rates are correct because the simulation is fed the measured frame time instead of the fixed 30 Hz timestep (REAL FRAME DELTA, on by default). That switch is a fix, not a frame rate setting, so it lives on the hidden [DEBUG menu](#debug-menu)'s FIXES page.
+
+A flag the game cannot use does not stop it: the log (`logs/larecomp_NNN.log`) says `[cli] --name=value ignored: ` and why, and near its start it lists the debug settings that are not at their default (`[settings] name = value (command line)`). Check the log first when a setting seems to do nothing.
+
+Set `REX_LOG_LEVEL=warn` on builds that are not Release: they log at `trace`, which is enough disk writing to cause stutter. It has to be an environment variable.
+
 ## How to read the tables
 
 | Column | Meaning |
@@ -227,13 +237,12 @@ Read from the process environment. Sources: `src/larecomp_app.cpp`, `src/mc_engi
 | `LARECOMP_INSTALL_ISO` | unset | Path of an ISO to install unattended. | `src/isoinstaller/larecomp_iso_installer.cpp` |
 | `MCLA_FPS_CAP` | unset | Overrides the `fps_limit` cvar. Read once at startup. | `src/mc_engine/hooks/frame_timing.cpp` |
 | `MCLA_MAX_FRAME_MS` | unset | A fixed cap, in ms, on how far one frame can advance the clock after a stall; wins over the `frame_step_cap` cvar. Clamped to 16 to 1000; the cap cannot be turned off. | `src/mc_engine/hooks/frame_timing.cpp` |
-| `MCLA_TIMING_LOG` | off | Frame timing log when set (the README says `1`). | `src/mc_engine/hooks/timing_log.cpp` |
+| `MCLA_TIMING_LOG` | off | Frame timing log when set (`1`). | `src/mc_engine/hooks/timing_log.cpp` |
 | `MCLA_TEX_SOFT`, `MCLA_TEX_HARD` | derived from adapter VRAM | Texture cache soft and hard limits in MB. Without them, and when `larecomp.toml` does not set the SDK limits, the hard limit is half the VRAM clamped to 768 to 4096, the soft limit three quarters of that clamped to 384 to 2560; 2048 hard when VRAM cannot be read. | `src/larecomp_app.cpp` |
 | `MCLA_TEX_RTT` | `64` | Render-to-texture cache limit in MB, unless `larecomp.toml` sets it. | `src/larecomp_app.cpp` |
 | `MCLA_VSYNC` | `false` | Sets `gpu.vsync` (`vsync`) at startup. | `src/larecomp_app.cpp` |
 | `MCLA_REFRESH_RATE` | `60` | Sets `ui.video_mode_refresh_rate` (`video_mode_refresh_rate`) at startup. | `src/larecomp_app.cpp` |
 | `MCLA_ALLOW_INVALID_FETCH` | `true` | Sets `gpu.xenos.allow_invalid_fetch_constants` (`gpu_allow_invalid_fetch_constants`). | `src/larecomp_app.cpp` |
-| `MCLA_NO_STUB_SWEEP` | unset | Not read any more: the startup stub sweep was dropped with 0.11. The README still lists it. | `src/larecomp_app.cpp` |
 | `MCLA_PROFILE` | unset | `1` enables the guest profiler (same as `guest_profile`). | `src/mc_engine/core/guest_profiler.cpp` |
 | `MCLA_PROFILE_SLOW_MS` | built-in | Slow-frame threshold for the guest profiler; accepted when greater than 0.5 and less than 1000. | `src/mc_engine/core/guest_profiler.cpp` |
 | `MCLA_PROFILE_THREAD` | unset | Thread name filter for the guest profiler. | `src/mc_engine/core/guest_profiler.cpp` |
@@ -242,11 +251,9 @@ Read from the process environment. Sources: `src/larecomp_app.cpp`, `src/mc_engi
 | `MCLA_SLEEP_SPIN` | unset | `1` restores the legacy sleep spin. Undocumented beyond the code. | `src/mc_engine/core/threading.cpp` |
 | `MCLA_SPIN_COUNTERS` | unset | `1` turns on the fence spin counters. | `src/mc_engine/hooks/frame_timing.cpp` |
 
-The README lists the texture cache defaults as `1536` / `2048` / `64`. The code now derives the soft and hard limits from VRAM (see above); `64` for the render-to-texture limit still holds.
-
 ## Command line
 
-Any cvar: `--name=value`. Values from the command line are used for that run only and are never written to `larecomp.toml` (`src/mc_engine/core/config_save.cpp`). The README documents `--game_data_root` and `--clock_no_scaling=true`. A few cvars do a job and close the program: see the next heading.
+Any cvar: `--name=value`. Values from the command line are used for that run only and are never written to `larecomp.toml` (`src/mc_engine/core/config_save.cpp`). `--game_data_root` picks the game data folder. A few cvars do a job and close the program: see the next heading.
 
 The launch argument `--join_server=host[:port][,race|room:<gamertag>]` joins a server by itself: see [Online Play](Online-Play#joining-a-server-from-the-command-line).
 
@@ -276,7 +283,6 @@ These are registered by the ReXGlue SDK, not by code here, so type, default and 
 | `game_data_root` | `title.game_root` | `src/larecomp_app.cpp`, README | Game data folder. See [Getting Started](Getting-Started). |
 | `user_data_root` | `app.user_root` | `src/larecomp_app.cpp` | When set, LARecomp does not choose the user data folder itself. |
 | `user_name` | `kernel.user_name` | `src/profile/larecomp_profile_picker.cpp` | Name of the save to play. Interacts with the save picker and `profile_auto_select`. |
-| `clock_no_scaling` | `clock.no_scaling` | README | Workaround for the long-session frame rate collapse. |
 | `bind_settings`, `bind_debug_overlay`, `bind_achievements` | `ui.bind.settings`, `ui.bind.debug`, `ui.bind.achievements` | `src/larecomp_app.cpp` | The SDK's own overlay keys. The app unbinds them so that LARecomp's panels take F4, F3 and F7 (`ui.bind.mcla_settings`, `ui.bind.mcla_telemetry`, `ui.bind.mcla_achievements`); a value you set for one still applies to the SDK's own overlay. |
 | `gpu.driver` | `gpu.driver` (new in 0.11) | debug menu: RENDERING > RENDERER; `larecomp.toml`; `--gpu.driver`; `REX_GPU_DRIVER` | The renderer. `larecomp` (the default) is the native Plume renderer; `d3d12`, `vulkan` and `any` (`d3d12` on Windows, `vulkan` elsewhere) are the Xenia renderer, kept as the hidden compatibility renderer. Startup-only: the DEBUG row holds the choice and the next save writes it. A launch option or the environment variable beats the file. |
 
