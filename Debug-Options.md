@@ -69,7 +69,7 @@ The `[gpu] scene (interval)` log line breaks GPU wait time into present call, fr
 
 On Windows with separate rendering and display GPUs, the native renderer can skip a busy display update with VSync, present wait and frame generation off. For A/B testing use DEBUG > PERFORMANCE > CROSS-ADAPTER PRESENT FIX. The log reports `[gpu] present topology` and `[gpu] present path`. Vulkan can still wait inside the display driver.
 
-When the graphics device is lost, the log can include Direct3D 12 or Vulkan fault details and the last named graphics passes. Include those lines with the main log when reporting a GPU crash.
+When the graphics device is lost, the log can include Direct3D 12 or Vulkan fault details and the last named graphics passes. DEBUG > LOGGING > GPU CRASH DIAG (RESTART) defaults to AUTO, which collects extra detail on the launch after device loss. Include the main log when reporting a GPU crash.
 
 A graphics pipeline failure can also report the Direct3D 12 or Vulkan error code. Keep the nearby validation messages with the failure line.
 
@@ -77,7 +77,7 @@ A graphics pipeline failure can also report the Direct3D 12 or Vulkan error code
 
 Set `mcla_capture_buffers` before starting a take to write raw renderer buffers under `buffers/` in the take folder. Use `all` or a selection of `final,hdr,ao,refl,gi,class,motion,reflhit,roadrefl,vol,shafts`. By default it is off. Set `mcla_capture_buffer_every` to sample frame 0 and every Nth frame after it. Set `mcla_capture_buffer_region=rects` to crop to the bounding rectangle of the scene capture key's rectangles. The default captures each selected buffer in full. A take with `sink none` can still write the buffers. See the [capture formats](https://github.com/mzzvxm/LARecomp/blob/main/documentation/VISUAL-CAPTURE.md).
 
-Use `vol` or `shafts` to capture light beams or sunbeams separately.
+Use `reflhit` for reflection hit types and `roadrefl` for the game's road reflection. Use `vol` or `shafts` to capture light beams or sunbeams separately.
 
 For PNG takes used in noise comparisons, `mcla_capture_luma=full` or `mcla_capture_luma=x,y,width,height` writes a lossless luma stream with up to three colour previews. All four settings are read at the start of a take.
 

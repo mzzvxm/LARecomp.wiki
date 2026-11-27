@@ -111,6 +111,8 @@ Both `ffmpeg` and `png` need ffmpeg. Set `mcla_capture_ffmpeg` to the executable
 
 Take folders go under `mcla_capture_dir`. By default, look in `captures/<take-name>` in the game's working folder. `mcla_capture_out`, if set, specifies the exact take folder. The **TAKE** tab shows **LAST TAKE** with its path. On Windows, click **OPEN FOLDER** to open it. [Full cinematic settings](Settings-Reference#mclacinematic-49)
 
+For renderer comparisons, a take can export reflection data, light beams or sunbeams as separate buffers. [Visual comparison captures](Debug-Options#visual-comparison-captures)
+
 ## Limits and troubleshooting
 
 - No scene or camera control? Load a valid `.scene` file, load a save and return to the road. Look in the game log for `[scene]` file errors.
