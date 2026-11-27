@@ -123,7 +123,7 @@ A `parts.txt` that names a `donor` builds a car the game does not ship, from a c
 
 The loader's notes on the roster: it is read from `tune/vehicle/vehicle.lst` plus `vehicle0001.lst` to `vehicle0008.lst`, and "only 0001 and 0002 are taken". The format of these lists is not documented in the source.
 
-What the game asks for per car: three LOD drawables (`body_lod_0` to `body_lod_2`), two material packs (`<name>.xtl`, `<name>.xtp`), a tune (`<name>.xct`), a part manifest (`<name>.xspm`), and the slot drawables, each behind an existence check. A file the mod does not ship is simply not drawn. The donor supplies the non-geometry files (tune, packs, bound, manifest); the mod's mesh goes into the drawables. The whole model is placed with one transform measured from the donor's axles and the mod's wheels.
+What the game asks for per car: three LOD drawables (`body_lod_0` to `body_lod_2`), two material packs (`<name>.xtl`, `<name>.xtp`), a tune (`<name>.xct`), a part manifest (`<name>.xspm`), and the slot drawables, each behind an existence check. A file the mod does not ship is simply not drawn. The donor supplies the non-geometry files (tune, packs, bound, manifest); the mod's mesh goes into the drawables. The whole model is placed with one transform that **you** write (`scale`, `offset`, `yaw`, `pitch`, `roll`). The loader does not measure it: without a `scale` or `offset` line the model goes in exactly as exported. See "Wheels and wheel arches".
 
 Further behavior:
 
@@ -133,6 +133,143 @@ Further behavior:
 - The garage files of a new car (`tune/garage/<car>.Garage`, `<car>_Parts.gtun`, `<car>_exterior.gtun`, ...) are raw files the mod ships under `files/`, usually copies of the donor's.
 - A car config (`.xcc`) shipped as a raw file whose rim byte names a rim is resolved to the rim catalog index when archives are written, so the garage shows the wheels. The log line names `rim byte ... resolved to catalog index N`. How a car finds its wheels, and how to ship wheels of its own, is in [Wheel Mods](Wheel-Mods#how-a-car-gets-its-wheels).
 - A raw file that is an exact copy of another archive entry (header `LARC`) is supported for entries that cannot be rebuilt, such as a per-car config. The layout of that header is in `src/mc_engine/modloader/modloader.cpp`; it is not described further here.
+
+## Wheels and wheel arches
+
+The most common fault in a new car is a wheel that does not sit in its arch: too far forward at the back, too high, or inside the bumper. The wheels are not part of your model. The game draws them on the donor's skeleton, at the bones `axl_0` to `axl_3`. A new body does not move them, so **the model has to be moved and sized so that its arches land on the donor's axles**.
+
+Three things that do **not** move a wheel forward or back:
+
+- `model_mods_rim_offset_x`, and the TIRE OFFSET garage row: both move a wheel sideways only (see [Wheel Mods](Wheel-Mods)).
+- Shipping the donor's `.xct` under `files/` unchanged: it is the same tune the car would get anyway.
+- Reusing the `parts.txt` of another car mod. `scale`, `offset`, `frame.`, `license.` and `dial.` numbers belong to one model on one donor. With no `scale` or `offset` line the model goes in unplaced, whatever the comments in the copied file say.
+
+### 1. Pick the donor by wheelbase
+
+The wheelbase is the distance between the front and rear axles. Pick the donor whose wheelbase is closest to your model's: then the car keeps its size. The new car's name must not be longer than the donor's.
+
+Choose before writing the rest of `parts.txt`. Changing the donor later also changes the bones, the part slots and the shader numbers.
+
+Values read from the `axl_*` bones of each shipped car's `body_lod_0`, in metres. `z` is front to back and the nose is at `-z`. Where one `z` is given the axles are at `-z` and `+z`.
+
+<details>
+<summary><b>Donor table: wheelbase, axles and track of the shipped cars</b> (click to open)</summary>
+
+| Donor | Name length | Wheelbase | Axle z (front / rear) | Hub height y | Track |
+|---|---|---|---|---|---|
+| `vp_dsn_280z_75` | 14 | 2.329 | ±1.165 | 0.328 | 1.425 |
+| `vp_vw_golf_83` | 13 | 2.402 | ±1.201 | 0.356 | 1.328 |
+| `vp_mit_3000gt_99` | 16 | 2.405 | ±1.203 | 0.325 | 1.530 |
+| `vp_mzd_rx7_95` | 13 | 2.443 | ±1.221 | 0.314 | 1.454 |
+| `vp_vw_scirocco_88` | 17 | 2.444 | ±1.222 | 0.305 | 1.342 |
+| `vp_lam_miura_71` | 15 | 2.503 | ±1.251 | 0.336 | 1.418 |
+| `vp_pon_solstice_06` | 18 | 2.508 | ±1.254 | 0.343 | 1.543 |
+| `vp_lam_gallardo_06` | 18 | 2.547 | ±1.274 | 0.326 | 1.564 |
+| `vp_nsn_240sx_98` | 15 | 2.553 | ±1.276 | 0.315 | 1.442 |
+| `vp_mbz_sl65_07` | 14 | 2.560 | ±1.280 | 0.321 | 1.520 |
+| `vp_mit_eclipse_99` | 17 | 2.560 | ±1.280 | 0.322 | 1.453 |
+| `vp_frd_cobra_04` | 15 | 2.580 | ±1.290 | 0.315 | 1.507 |
+| `vp_vw_golf_07` | 13 | 2.580 | ±1.290 | 0.326 | 1.484 |
+| `vp_am_vantage_07` | 16 | 2.603 | ±1.301 | 0.326 | 1.564 |
+| `vp_aud_rs4_07` | 13 | 2.613 | ±1.306 | 0.318 | 1.525 |
+| `vp_frd_focus_04` | 15 | 2.622 | ±1.311 | 0.303 | 1.446 |
+| `vp_chv_cobalt_05` | 16 | 2.624 | ±1.312 | 0.327 | 1.460 |
+| `vp_lam_murcielago_06` (`_dub`) | 20 (24) | 2.626 | ±1.313 | 0.309 | 1.575 |
+| `vp_mit_evo_06` | 13 | 2.628 | ±1.314 | 0.328 | 1.498 |
+| `vp_nsn_350z_06` | 14 | 2.631 | ±1.315 | 0.324 | 1.532 |
+| `vp_aud_r8_08` | 12 | 2.650 | ±1.325 | 0.343 | 1.564 |
+| `vp_nsn_skyline_99` | 17 | 2.663 | ±1.331 | 0.326 | 1.460 |
+| `vp_chv_corvettez06_07` | 21 | 2.689 | ±1.345 | 0.323 | 1.604 |
+| `vp_mzd_rx8_06` | 13 | 2.706 | ±1.353 | 0.336 | 1.525 |
+| `vp_sln_s7_06` | 12 | 2.709 | ±1.354 | 0.351 | 1.662 |
+| `vp_frd_gt_06` | 12 | 2.710 | ±1.355 | 0.334 | 1.584 |
+| `vp_frd_mustang_06` | 17 | 2.723 | ±1.362 | 0.346 | 1.544 |
+| `vp_sln_s281_06` | 14 | 2.723 | ±1.362 | 0.346 | 1.544 |
+| `vp_chv_camaross_69` | 18 | 2.763 | ±1.381 | 0.351 | 1.430 |
+| `vp_frd_boss302_69` | 17 | 2.763 | ±1.381 | 0.319 | 1.524 |
+| `vp_nsn_gtr_08` | 13 | 2.784 | -1.435 / +1.349 | 0.369 | 1.591 |
+| `vp_buk_grandnational_87` | 23 | 2.788 | ±1.394 | 0.322 | 1.462 |
+| `vp_chv_camaro_06` (`_dub`) | 16 (20) | 2.790 | ±1.395 | 0.334 | 1.613 |
+| `vp_dge_challenger_70` | 20 | 2.828 | ±1.414 | 0.315 | 1.508 |
+| `vp_pon_transam_79` | 17 | 2.829 | ±1.415 | 0.365 | 1.520 |
+| `vp_chv_impala_96` | 16 | 2.945 | ±1.473 | 0.342 | 1.582 |
+| `vp_dge_challenger_06` (`_dub`) | 20 (24) | 2.946 | ±1.473 | 0.377 | 1.651 |
+| `vp_cry_300c_06` | 14 | 3.049 | ±1.524 | 0.361 | 1.550 |
+| `vp_dge_charger_06` | 17 | 3.049 | ±1.524 | 0.361 | 1.550 |
+| `vp_chv_police_96` | 16 | 3.081 | -1.569 / +1.512 | 0.337 | 1.588 |
+| `vp_mbz_s600_07` (`_dub`) | 14 (18) | 3.149 | ±1.574 | 0.326 | 1.595 |
+
+</details>
+
+### 2. Measure your model
+
+In your 3D editor, with the model facing the way it will face in the game (nose at `-z`), find the **centre of each wheel**:
+
+- If the model came with wheels, use the centre of the front wheel and of the rear wheel. Delete the wheels from the export afterwards.
+- If it has no wheels, use the centre of each wheel arch. A side view and a circle fitted inside the arch opening is enough. Brake discs left in the body are a second check.
+
+Write down three numbers: front wheel `z`, rear wheel `z`, wheel centre height `y`. These are in the exported file's axes (`y` up). Blender shows `z` up, and its glTF export turns that into `y` up.
+
+If the model faces `+z`, turn it with `yaw = 180` and measure as if it were already turned (the sign of every `z` flips).
+
+### 3. Compute `scale` and `offset`
+
+```text
+model_wheelbase = rear_z - front_z
+model_middle    = (front_z + rear_z) / 2
+donor_middle    = (donor_front_z + donor_rear_z) / 2     (0 for most donors)
+
+scale    = donor_wheelbase / model_wheelbase
+offset_y = donor_hub_y    - model_wheel_y * scale
+offset_z = donor_middle   - model_middle  * scale
+```
+
+```text
+scale  = 0.925
+offset = 0 0.010 0.019
+```
+
+`offset` is three numbers on one line separated by **spaces**, not commas. It is in metres, applied after the scale and the turn. A positive `z` moves the body back, which makes the wheels sit further forward in the arches.
+
+Worked example, with made-up measurements: a model with its wheel centres at `z = -1.40` and `z = +1.36`, at height `0.33`, on `vp_nsn_240sx_98`. With no `scale` or `offset` the front wheel sits about 12 cm behind the middle of its arch and the rear wheel about 8 cm ahead of it. The model's wheelbase is 2.76 against the donor's 2.553 and its middle is at -0.02, so `scale = 2.553 / 2.76 = 0.925`, `offset_z = 0 - (-0.02 * 0.925) = 0.019` and `offset_y = 0.315 - 0.33 * 0.925 = 0.010`. Both lines above come from this.
+
+The scale resizes the whole car, here by 7.5 percent. If that is too much, use a donor with a closer wheelbase: for a wheelbase of 2.76, `vp_frd_boss302_69` or `vp_chv_camaross_69` (2.763) need almost no scaling.
+
+### Reading the result in game
+
+Look at the car from the side in the garage.
+
+| What you see | Meaning | Change |
+|---|---|---|
+| Both wheels off by the same amount in the same direction | Wrong `offset_z` | Wheels too far toward the nose: **lower** `offset_z`. Too far toward the tail: raise it. |
+| One end right and the other wrong, or the two off in opposite directions | Wrong wheelbase, so wrong `scale` (or wrong donor) | Moving `offset_z` alone only trades one end for the other. Compute `scale` again, then `offset_z`. |
+| Tyres into the top of the arch, or a large gap above them | Wrong `offset_y` | Tyre into the arch: **raise** `offset_y`. Gap: lower it. |
+| Wheels buried in the body or standing far outside it | Track differs from the donor's | Compare your width at the arches with the donor's track. TIRE OFFSET can adjust a little per car. |
+
+Restart the game after each change, and check in the log the line `placed at scale ..., box (...) to (...)`. If that line is missing, the `parts.txt` has neither `scale` nor `offset`.
+
+Lines that hold car-space points (`license.`, `plate`, `exhaust.`, `locator.`, `dial.`, `driver_offset`, `lamp_box`) must match the model **after** placement. Change `scale` or `offset` and they need to be measured again.
+
+### Moving an axle bone
+
+`bone.<name>` (see "Driver and bones") finds a body bone by name, and the axle bones are `axl_0` and `axl_1` (front, `x` negative and positive) and `axl_2` and `axl_3` (rear). Moving them has **not been tested in game**: whether the drawn wheels and the driving physics both follow is unknown. Use `scale` and `offset`.
+
+## Files shipped under `files/`
+
+A mod can ship a file under `files/` at the same path as one the loader builds for a new car, for example the tune:
+
+```text
+<mod>/files/resources/vehicle/<car>/<car>.xct
+```
+
+The mod's copy wins:
+
+- **Tune, material packs and part manifest** (`.xct`, `.xtl`, `.xtp`, `.xspm`): the loader starts from your copy instead of the donor's and still applies what it would have applied, including `tune = rename` and `tune.<field>`. Log: `<file> is rewritten from the mod's files/ copy, not the donor's`. The copy must be an archive resource with its RSC5 header, exactly as extracted. A decompressed dump is kept as shipped and logs `from files/ kept as shipped, not rewritten (...)`.
+- **Body and part drawables** (`.xrsc`): the file is used as it is and the one from your model is not built. Log: `<file> comes from the mod's files/, not built`.
+
+You only need such a file if you edited it. Do not ship an untouched copy of the donor's tune. The loader has no `parts.txt` key that moves wheels through the tune, and editing the tune by hand to move them has not been verified.
+
+In builds made before 21 November 2026, a file shipped this way put the same path in the archive twice and the whole mod archive was refused, which removed every mod, not only this car. If that happens, update the game or remove the file.
 
 ## Hiding the donor's car
 
@@ -323,6 +460,8 @@ Messages carry the prefix `[mods] <mod>/vehicles/<car>`. See also [Troubleshooti
 | `tune.<field> = <value>: expected ...` | Bad tune value. |
 | `body_lod_N took no geometry at all` | Nothing from the model fit the body. |
 | `cannot measure the car body` | The body bounds could not be measured. |
+| A wheel does not sit in its arch (no log message) | See "Wheels and wheel arches". |
+| `<file> from files/ kept as shipped, not rewritten (...)` | The copy under `files/` has no RSC5 header. See "Files shipped under files/". |
 
 ## Not documented in the source
 
