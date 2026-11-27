@@ -76,7 +76,7 @@ Rules from `ScanRawFiles` and `Init`:
 - Names starting with `.` are skipped.
 - Archive paths are compared case-insensitively. A second mod shipping the same path is dropped with `already shipped by another mod, skipped`; the other mods are unaffected.
 - A path the game has never seen is added as a new file.
-- A file starting with the resource magic is treated as a resource. The `files/` path accepts two resource shapes, described in the code comments of `Init`; an uncompressed resource with the wrong flag or segment size is refused with a message naming the expected sizes. Details for resource authors are not documented outside the source.
+- A file starting with the resource magic is treated as a resource. The `files/` path accepts two resource shapes, described in the code comments of `Init`; an uncompressed resource with the wrong flag or segment size is refused with a message naming the expected sizes. For `.xdr` drawables, such as the garage scenery, see [Scenery Mods](Scenery-Mods).
 - The `textures_replace/` folder under `files/` is not shipped to the archive as game files; the texture system reads it directly.
 
 ## Load order

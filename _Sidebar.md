@@ -29,6 +29,7 @@
 - [Wheel Mods](Wheel-Mods)
 - [Texture Modding](Texture-Modding)
 - [Map Mods](Map-Mods)
+- [Scenery Mods](Scenery-Mods)
 - [Vinyls](Vinyls)
 - [String Replacement](String-Replacement)
 

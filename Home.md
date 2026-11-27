@@ -58,6 +58,7 @@ The [README](https://github.com/mzzvxm/LARecomp#readme) has the project overview
 | [Wheel Mods](Wheel-Mods) | Replace or add wheels; how a car finds its wheels. |
 | [Texture Modding](Texture-Modding) | Replace and dump textures; hash naming; formats. |
 | [Map Mods](Map-Mods) | `warps.txt`, `glows.bin`, `lights.bin`, `breakables.bin`. |
+| [Scenery Mods](Scenery-Mods) | Replacing the garage scenery: the `.xdr` format and how to build one. |
 | [Vinyls](Vinyls) | Export and import vinyls (`.vgp`). |
 | [String Replacement](String-Replacement) | Dump and replace game text. |
 
