@@ -14,6 +14,7 @@
 **Game Features**
 
 - [Photo Mode](Photo-Mode)
+- [Director Mode](Director-Mode)
 - [Custom Music](Custom-Music)
 - [Menu Cameras](Menu-Cameras)
 

@@ -942,7 +942,7 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 
 The trailer toolkit's scene files (the timeline, cameras and rigs, cars put at named `spot:` places, the Director's command channel) are written up in `documentation/SCENE-AUTHORING.md` in the repository.
 
-The Director panel is the toolkit's window for people. Open it with Ctrl+F12 (the key is `ui.bind.mcla_director`) or with the DEBUG menu's TOOLS > DIRECTOR PANEL row (`mcla_director_panel`); it switches the Director on itself. It is a dock over the picture with a timeline of the scene's keys to drag and six tabs: CAMERA (camera keys by framing, with the free camera), RIGS (sliders), CARS (spawn cars at the crosshair and place them), PATHS (routes to drive or to drop as points), TAKE (the button that records a take) and AGENT (the programs connected to the Director and what they proposed). Every action is a command of the Director and a line of the scene file. Authors of scenes: [documentation/SCENE-AUTHORING.md](https://github.com/mzzvxm/LARecomp/blob/main/documentation/SCENE-AUTHORING.md) in the repository.
+Use the trailer toolkit's Director panel to frame camera keys, place and route cars, and record takes in the running game. See [Director Mode](Director-Mode) for opening the panel, its controls and a first shot walkthrough.
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
