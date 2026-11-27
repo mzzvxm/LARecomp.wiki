@@ -26,6 +26,7 @@ Use the arrows at the ends of the tab strip to reach tabs that are out of view.
 | **PATHS** | Record a drive or drop and edit waypoints. Assign a route to a car. |
 | **TAKE** | Choose the frame rate, output format, name and time range. Render the take. |
 | **AGENT** | See connected tools and recent commands, review proposals, or enter a command. |
+| **WORLD** | Preview a graphics preset or key it and its label on the timeline. |
 
 External tools can send the same Director commands as the panel. [Director protocol](https://github.com/mzzvxm/LARecomp/blob/main/documentation/DIRECTOR-PROTOCOL.md)
 
@@ -93,6 +94,12 @@ F2, F4, F9, F10 and F11 still work. Move the pointer off the dock if it has capt
 5. In **PATHS**, enter a name in **ROUTE**, check **DROP WAYPOINTS**, and click the road in the picture. Start near the spawned car and drop at least two points at least a metre apart. Press **Esc** when done. To record a driven route instead, choose **GAME** on the **CAMERA** tab, play the scene, and name the recording at the bottom of **PATHS**. Click **RECORD A DRIVE (PLAYER)**, drive a short stretch, then click **STOP**.
 6. Scrub to when the car should start moving. With the spawned car selected in **CARS**, pick the route in **PATHS** and click **USE ON SELECTED CAR**. Switch to the **SCENE** camera and preview again. Successful edits are already saved to `first-shot.scene`.
 7. In **TAKE**, choose an **FPS** and **SINK**, then set **IN** and **OUT** in seconds or click **WHOLE SCENE**. Set **NAME** if you want a different folder name. Click **RENDER TAKE**.
+
+## Graphics preset tracks
+
+On the native renderer, open **WORLD** and choose a **PRESET**. **SET NOW** previews it until the next preset key, a seek or scene unload. **ADD PRESET KEY** saves the choice at the playhead. Set **ON-SCREEN PRESET LABEL** and click **ADD LABEL KEY** to save its visibility at the playhead. Unloading the scene restores your graphics settings.
+
+Wait for **ACTIVE PRESET** to finish **WARMING** before filming. ENHANCED RT needs ray tracing support. In developer builds, **Ctrl+F1** cycles the available named presets. Rebind it with `ui.bind.mcla_director_preset`. For separate takes of the same shot in each preset, see the [Director protocol](https://github.com/mzzvxm/LARecomp/blob/main/documentation/DIRECTOR-PROTOCOL.md#graphics-presets).
 
 ## Scene and take files
 

@@ -91,7 +91,7 @@ Names: since 0.11 the SDK's own settings have scoped names (`gpu.vsync`, `ui.ful
 Settings changed in the pause menu apply at once and are saved when the submenu is left (`src/mc_engine/menus/pause_menu.cpp`); closing the game with Alt+F4 or the window's close button while a page is still open saves its change too. Rules from `src/mc_engine/core/config_save.cpp` and `src/profile/larecomp_profile_store.h`:
 
 - Only cvars changed at runtime (by a menu, the F4 settings panel or the console) are written. Values that came from the command line, the environment or the file itself are not.
-- A cvar tagged debug-only that was changed while the game ran is never written, and its line in the file, if there is one, is not touched: debug settings last one session. That covers the DEBUG menu, the F4 panel and the console. The F4 panel's Ctrl+S says how many it left out. To keep one, use a launch argument or write the line by hand.
+- Debug-only changes made in the DEBUG menu, F4 panel or console normally last one session. The F4 panel's Ctrl+S reports how many it skipped. To keep a debug setting, use a launch argument or write it in `larecomp.toml`. The game saves `mcla_gpu_preset_from` when it records the starting preset for CUSTOM.
 - Only the affected lines are rewritten. Other lines, comments and keys the build does not know stay as they are.
 - A changed value that returned to its default only rewrites a line the file already has.
 - The vendor denoiser toggle saves an explicit ON or OFF. For older files, `mcla_gpu_denoiser=rr` means ON, `ours` means OFF, and `auto` follows the current default. A saved `mcla_gpu_vendor_denoiser` takes precedence.
@@ -99,7 +99,7 @@ Settings changed in the pause menu apply at once and are saved when the submenu 
 - The file is written to a temporary file and moved over the original, so a crash mid-write does not leave half a config.
 - A value that cannot be written as valid TOML is skipped with a warning in the log.
 
-Restart-only rows are different: the row's label carries `(RESTART)` or `(NEXT START)`, the new value is written to the file when the submenu is left, and the live value does not change until the next launch. Leaving a menu with such a change offers RESTART NOW or later. The menu writes them as they are listed in the log: `N restart-only setting(s) written to <file>; they apply on the next launch`. The renderer and the graphics API are not menu rows any more (see [Settings Reference](Settings-Reference#pause-menu-layout)).
+Restart-only rows are different: the row's label carries `(RESTART)` or `(NEXT START)`, the new value is written to the file when the submenu is left, and the live value does not change until the next launch. Leaving a menu with such a change offers RESTART NOW or later. The menu writes them as they are listed in the log: `N restart-only setting(s) written to <file>; they apply on the next launch`. On Windows and Linux, the restarted game waits for the previous session to finish before loading your settings and save. The renderer and the graphics API are not menu rows any more (see [Settings Reference](Settings-Reference#pause-menu-layout)).
 
 ### Environment variables
 

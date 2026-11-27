@@ -44,6 +44,7 @@ Error texts shown by the wizard (`src/isoinstaller/larecomp_iso_installer.cpp`):
 | `Config: no path to save to` | No config path known. |
 | A change in the menu did nothing | Restart-only rows take effect at the next launch. Native MSAA, TEXTURE FILTERING and the FSR1 render scale apply live. The label carries a `(RESTART)` or `(NEXT START)` suffix, and leaving the menu offers RESTART NOW. A debug-only setting changed in the DEBUG menu or the F4 panel lasts one session and is not written to `larecomp.toml`. A command-line option or an environment variable beats the file, so look there when a value in `larecomp.toml` has no effect. |
 | `[pause-menu] could not write the restart-only settings to <path>` | The toml could not be written. |
+| Could not restart the game | Your session stays open if the game cannot relaunch. Choose **Restart Game** to try again. |
 | A command-line value is not kept | By design: values from the command line or environment are never written back (see [Getting Started](Getting-Started#when-the-game-rewrites-larecomptoml)). |
 | Rows of the other renderer are missing | The menu lists only the rows of the renderer running at launch. |
 | Crash when clicking a pause-menu row | Update to a build with the menu mouse fix. Older builds could crash when a visible row had no usable menu entry. |
@@ -69,7 +70,11 @@ Car and lamp shadows, distant ray traced bounce light and steady parts of light 
 
 **PRESET (VRAM! ...)** means the game is close to its video memory budget or an allocation failed. The label points to a setting group to check. Review the named effect or choose a lower RENDER SCALE. The warning leaves your saved settings in place.
 
+Menu and HUD art can briefly appear without sharpening while the game prepares the sharpening pipeline in the background.
+
 On Windows systems with two GPUs, the game can skip a busy display update when one GPU renders the game and another drives the display. This applies with VSync, present wait and frame generation off.
+
+**PRESET (CITY RT ALLOC)** means a city ray tracing structure could not be allocated. **PRESET (CITY RT POOL)** and **PRESET (CITY RT CAP)** mean the hit-data pool or the structure limit is reducing city coverage. These warnings appear on the graphics preset row.
 
 ## Mods
 
@@ -131,7 +136,7 @@ See the troubleshooting table in [Online Play](Online-Play#troubleshooting) and 
 
 **Which options need a restart?** Rows with a `(RESTART)` suffix in the menu, and cvars marked "Needs a restart" in [Settings Reference](Settings-Reference).
 
-**Why did PRESET change to CUSTOM?** Editing a setting on one of the four effect pages switches a named preset to CUSTOM and keeps its values as the starting point. Existing files with covered settings and no preset also start on CUSTOM after updating. See [Graphics presets](Settings-Reference#graphics-presets).
+**Why did PRESET change to CUSTOM?** Editing a setting on one of the four effect pages switches a named preset to CUSTOM. It keeps that preset's values for settings you leave alone, including after restart. Existing files with covered settings and no preset also start on CUSTOM after updating. See [Graphics presets](Settings-Reference#graphics-presets).
 
 **Why is CAR SELF-REFLECTIONS RT grey?** It needs CAR SELF-REFLECTIONS and a GPU with support for DirectX Raytracing 1.1 or Vulkan ray queries. The log's `[gpu] car ray tracing:` line reports support. See [Ray traced car effects](Settings-Renderer-Advanced#ray-traced-car-effects).
 

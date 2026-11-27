@@ -87,6 +87,7 @@ The renderer is not in the menus: the native one is the default, and the hidden 
     - DEPTH OF FIELD (`disable_dof`)
     - MOTION BLUR (`disable_motion_blur`)
   - LIGHTING AND SHADOWS
+    - PHYSICALLY BASED LIGHTING (`mcla_gpu_pbr`) (NATIVE). OFF or ON. [Physically based lighting](Settings-Renderer-Advanced#physically-based-lighting)
     - SUN SHADOWS (`perf_no_shadows`)
     - SUN SHADOW DETAIL (`mcla_gpu_shadow_resolution`), SUN SHADOW FILTER (`mcla_gpu_shadow_filter`) (NATIVE)
     - FOLIAGE SHADOWS (`disable_imposter_shadows`)
@@ -199,7 +200,9 @@ Open SETTINGS > GRAPHICS > PRESET in the native renderer. A preset sets IMAGE QU
 
 On first start, the game selects the preset marked (RECOMMENDED). Low-class GPUs get VANILLA, High-class GPUs with strong ray tracing get ENHANCED RT, and all other GPUs get ENHANCED, including when the GPU class is unknown. Each effect level has the same settings on supported GPUs.
 
-A saved preset takes precedence. A Preview 2 configuration with saved graphics effect settings and no preset starts on CUSTOM. The old MSAA, POST AA and RT mirror keys also count for this migration. The old ENHANCED ULTRA and ENHANCED RT ULTRA presets load as ENHANCED and ENHANCED RT. Editing a covered row switches to CUSTOM and keeps the preset's values as a starting point.
+ENHANCED and ENHANCED RT use 16X texture filtering. VANILLA uses GAME.
+
+A saved preset takes precedence. A Preview 2 configuration with saved graphics effect settings and no preset starts on CUSTOM. The old MSAA, POST AA and RT mirror keys also count for this migration. The old ENHANCED ULTRA and ENHANCED RT ULTRA presets load as ENHANCED and ENHANCED RT. Editing a covered row switches to CUSTOM. The game saves your edits and remembers the starting preset, so rows without a saved choice still inherit its values after a restart.
 
 ### DEBUG menu
 

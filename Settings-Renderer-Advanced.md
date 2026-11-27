@@ -4,7 +4,7 @@ Cvars of the two renderer implementations. Most are diagnostics, probes and tuni
 
 | Group | Cvars |
 |---|---|
-| Plume renderer, `src/gpu` | 498 |
+| Plume renderer, `src/gpu` | 500 |
 | Legacy native runtime, `src/native_gfx` | 121 |
 
 The renderer (NATIVE, the Plume renderer, or XENIA) is not chosen in the pause menu or the launcher: it is the SDK's `gpu.driver`, `larecomp` by default, and the XENIA renderer is the hidden compatibility renderer (see [Settings Reference](Settings-Reference#sdk-cvars-referenced-by-this-repository)). `mcla_gpu` and `mcla_native_gfx_nocp`, which chose it in 0.10, are removed and ignored with a note in the log. The graphics API is not chosen in the menu either: the launcher's Troubleshooting section sets it, and `--graphics_backend=auto|d3d12|vulkan` works on the command line. The legacy runtime is no longer offered at all, and the 0.11 build does not contain it (the CMake option `LARECOMP_NATIVE_GFX_LEGACY` is off: it was not ported); a `larecomp.toml` that still selects it shows as XENIA (`src/mc_engine/menus/pause_menu.cpp`). Its cvars are listed because they are still registered, so an old file keeps loading. Rows marked "Debug only." are tagged debug-only; see [Settings Reference](Settings-Reference#debug-menu).
@@ -48,7 +48,7 @@ PLANAR REFLECTION DETAIL sets the sharpness of the game's reflection on roads an
 
 ### Side mirrors
 
-GRAPHICS > REFLECTIONS > MIRRORS switches the shared rear view on or off. With it on, side mirrors and the cabin rear-view mirror show the road behind you. The cabin mirror shows the view through the car's rear window. ENHANCED and ENHANCED RT turn MIRRORS on.
+GRAPHICS > REFLECTIONS > MIRRORS switches the shared rear view on or off. With it on, side mirrors and the cabin rear-view mirror show the road behind you. The cabin mirror shows the view through the car's rear window. The game picks the mirror glass visible from the driver's seat. ENHANCED and ENHANCED RT turn MIRRORS on.
 
 The optional HUD rear view is under GAMEPLAY > CAMERA > REAR VIEW. It shares the view and hides while a working cabin mirror is visible. It can still appear on cars without one. The shared view refreshes at 30 Hz and updates immediately on camera cuts.
 
@@ -69,9 +69,13 @@ Use a launch argument or environment variable to persist a debug override. See [
 
 ### Noise in the effects
 
-LARecomp's built-in RT denoiser V2 is on by default for supported effects when a vendor filter is inactive. It uses information from nearby pixels and earlier frames to reduce sparkle and grain in ray traced surface reflections, shadows, ambient occlusion and bounce light.
+LARecomp's built-in RT denoiser V2 is on by default for supported effects when a vendor filter is inactive. It uses information from nearby pixels and earlier frames to reduce sparkle and grain in ray traced surface reflections, car paint and glass reflections, shadows, ambient occlusion and bounce light.
 
 Testers can compare the filters using RT DENOISE V2 in DEBUG > RENDERER FIXES and the noise switches under DEBUG > PICTURE FIXES.
+
+### Physically based lighting
+
+GRAPHICS > LIGHTING AND SHADOWS > PHYSICALLY BASED LIGHTING changes how surfaces such as paint, metal and road respond to LARecomp's added lights, reflections and bounce light. It applies live. ENHANCED and ENHANCED RT turn it on. VANILLA turns it off.
 
 ### Headlights and light shadows
 
@@ -97,7 +101,7 @@ LIGHT BEAMS makes street lamps and headlights light the air. It offers OFF, MEDI
 
 Enabled lighting, light beams and surface reflections carry through pause and photo mode. City RT ambient occlusion and bounce light can run in those views when their data is ready. The garage can show indoor lighting, light beams and floor reflections.
 
-### `MCLA/GPU` (498)
+### `MCLA/GPU` (500)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -154,7 +158,7 @@ Enabled lighting, light beams and surface reflections carry through pause and ph
 | `mcla_gpu_resolve_layout_memo` | bool | `true` | - | debug menu: RENDERER FIXES > RESOLVE LAYOUT CACHE; toml / CLI | Reuse texture level layouts for resolve bookkeeping. Debug only. | `src/settings/generated/settings_gpu.h` |
 | `mcla_gpu_resolve_memory_encode_delay` | uint32 | `2` | - | toml / CLI | Frames a colour resolve's encode into the resolve memory (and that of a depth resolve into k_8_8_8_8) may wait. 0: every encode of a frame is recorded at its end. Debug only. | `src/gpu/resolve_memory.cpp` |
 | `mcla_gpu_resolve_texture_copy` | bool | `true` | - | toml / CLI | Use a GPU texture copy for matching single-sample RGBA8 resolves that need no conversion. Live. Debug only. | `src/settings/generated/settings_gpu.h` |
-| `mcla_gpu_anisotropy` | string | `game` | - | menu: GRAPHICS > IMAGE QUALITY > TEXTURE FILTERING; toml / CLI | Anisotropic texture filtering. GAME, OFF, 2X, 4X, 8X or 16X. Applies live. | `src/gpu/samplers.cpp` |
+| `mcla_gpu_anisotropy` | string | `game` | - | menu: GRAPHICS > IMAGE QUALITY > TEXTURE FILTERING; toml / CLI | Anisotropic texture filtering. GAME, OFF, 2X, 4X, 8X or 16X. Applies live. ENHANCED and ENHANCED RT use 16X. VANILLA uses GAME. | `src/gpu/samplers.cpp` |
 | `mcla_ui_sharp` | bool | `true` | - | debug menu: RENDERER FIXES > SHARP UI; toml / CLI | Sharpens HUD and menu art when scaled up from 720p. Applies live. Debug only. | `src/gpu/ui_sharp.cpp` |
 | `mcla_ui_minimap_scale` | bool | `true` | - | debug menu: RENDERER FIXES > SHARP MINIMAP; toml / CLI | Sharpens the radar, quick map and other map views from 1.25x render scale. Applies live. Debug only. | `src/gpu/side_view_ui_map.cpp` |
 | `mcla_ui_sharp_strength` | double | `1.0` | 0.0 to 2.0 | debug menu: PICTURE FIXES > UI SHARP STRENGTH; toml / CLI | Debug: how hard SHARP UI (`mcla_ui_sharp`) works. 1 is full Catmull-Rom on the colour and an alpha edge about one pixel wide; 0.5 is half of it; 2 doubles the edge gain (a harder edge, more aliasing). Live. Debug only. | `src/gpu/ui_sharp.cpp` |
@@ -406,8 +410,9 @@ Enabled lighting, light beams and surface reflections carry through pause and ph
 | `mcla_gpu_pause_world_fx` | bool | `true` | - | debug menu: PERFORMANCE > PAUSE AND PHOTO FX; toml / CLI | Use the enabled lighting, volumetric and surface reflection effects in the city behind the pause menu and in photo mode. Live. Debug only. | `src/settings/generated/settings_gpu.h` |
 | `mcla_gpu_present_dither` | bool | `true` | - | debug menu: PICTURE FIXES > PRESENT DITHER; toml / CLI | Adds a faint noise, at most half of one colour step of the screen, to the finished picture just before it is shown, so that smooth gradients (the sky at dusk) show fewer bands. Live. Debug only. | `src/gpu/present.cpp` |
 | `mcla_gpu_present_release_check` | bool | `false` | - | toml / CLI | Diagnostic, with mcla_gpu_present_release: checks what that rests on. It releases the guest at every guest present (also when the GPU is behind), and from the release to the end of the present it counts, and logs the first 16, each read or write of guest memory by the render thread. The count is in the '[gpu] present release:' line at shutdown; it must be 0. Needs a restart. Debug only. | `src/gpu/renderer.cpp` |
+| `mcla_gpu_pbr` | bool | `true` | - | menu: GRAPHICS > LIGHTING AND SHADOWS > PHYSICALLY BASED LIGHTING; toml / CLI | Use physically based shading for added lights, reflections and indirect lighting. Applies live. | `src/settings/generated/settings_gpu.h` |
 | `mcla_gpu_preset` | string | `vanilla` | one of `vanilla`, `enhanced`, `enhanced_rt`, `custom`, `enhanced_ultra`, `enhanced_rt_ultra` | menu: GRAPHICS > PRESET; toml / CLI | Select VANILLA, ENHANCED, ENHANCED RT or CUSTOM. See [Graphics presets](Settings-Reference#graphics-presets) for the first-start choice and older files. | `src/gpu/gfx_preset.h` |
-| `mcla_gpu_preset_from` | string | `none` | one of `none`, `vanilla`, `enhanced`, `enhanced_rt`, `enhanced_ultra`, `enhanced_rt_ultra` | toml / CLI | Records the preset that CUSTOM started from. Missing covered values follow that preset. NONE uses the registered defaults. Debug only. | `src/gpu/gfx_preset_apply.cpp` |
+| `mcla_gpu_preset_from` | string | `none` | one of `none`, `vanilla`, `enhanced`, `enhanced_rt`, `enhanced_ultra`, `enhanced_rt_ultra` | toml / CLI | The game saves the preset that CUSTOM started from. Missing covered values follow that preset. NONE uses the registered defaults. Debug only. | `src/gpu/gfx_preset_apply.cpp` |
 | `mcla_gpu_process_memory_log` | uint32 | `0` | - | debug menu: LOGGING > MEMORY LOG EVERY; toml / CLI | Diagnostic: every this many frames, log what the process's memory is made of (the commit charge and working set, the committed address space by kind, the private regions by size, the process heaps, the biggest regions). It walks the whole address space, which takes some milliseconds on the render thread each time. 0: off. Debug only. | `src/gpu/process_memory.cpp` |
 | `mcla_gpu_ray_regen` | string | `auto` | one of `auto`, `off`, `probe`, `on` | toml / CLI | Override the AMD toggle. AUTO follows the toggle when a supported reflection or bounce effect can use AMD's filter. OFF omits the runtime. PROBE logs runtime support on Radeon RX 9000 with Direct3D 12. ON requests the runtime even with no supported effect active. Read at startup. Needs a restart. Debug only. | `src/gpu/ray_regen_rules.h` |
 | `mcla_gpu_ray_regen_ssr` | int32 | `1` | 0 to 1 | F4 / toml / CLI | With AMD FSR Ray Regeneration active, 1 lets AMD filter the combined Reflections on Surfaces trace including its city ray traced fallback. 0 uses LARecomp's reflection filter for comparisons. Live. Debug only. | `src/gpu/ssr.cpp` |
