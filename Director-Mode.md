@@ -120,6 +120,20 @@ Take folders go under `mcla_capture_dir`. By default, look in `captures/<take-na
 
 For renderer comparisons, a take can export reflection data, light beams or sunbeams as separate buffers. [Visual comparison captures](Debug-Options#visual-comparison-captures)
 
+## Work with an agent
+
+An AI agent (or any script) can work on a scene with you through the same Director commands as the panel. The helper tools are in `tools/director` in the LARecomp repository. They need Python 3.10 or newer. [Quick start](https://github.com/mzzvxm/LARecomp/blob/main/tools/director/README.md)
+
+1. Start the game with the Director listening: run `python -I -B tools/director/scene_tool.py launch --exe path/to/larecomp.exe` from the checkout, or start the game yourself with `--mcla_director=true --mcla_director_info=director.json`. The game listens on this PC only and writes `director.json` beside the executable. Keep that file local: it holds the connection token.
+2. Load a save and get onto the road in free roam.
+3. Point the agent at `tools/director`, the [scene authoring guide](https://github.com/mzzvxm/LARecomp/blob/main/documentation/SCENE-AUTHORING.md) and the [Director protocol](https://github.com/mzzvxm/LARecomp/blob/main/documentation/DIRECTOR-PROTOCOL.md), and tell it where `director.json` is.
+
+Then choose who leads:
+
+- **You lead** in the panel, and the agent lints the saved scene or suggests edits.
+- **The agent leads**: it edits the scene file, which the game reloads in place, or sends a proposal that you review on the **AGENT** tab.
+- **The agent works alone**: it starts from a recipe, lints, previews stills and renders a take in the running game.
+
 ## Limits and troubleshooting
 
 - No scene or camera control? Load a valid `.scene` file, load a save and return to the road. Look in the game log for `[scene]` file errors.
