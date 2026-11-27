@@ -5,12 +5,12 @@ LARecomp is a static recompilation of Midnight Club: Los Angeles (Complete Editi
 > [!IMPORTANT]
 > You need your own copy of the game. LARecomp ships no game data. See [Getting Started](Getting-Started) for what it asks for and where it goes.
 
-The project overview, build instructions and credits are in the [README](https://github.com/mzzvxm/LARecomp#readme). Everything in this wiki is derived from the repository; where the source does not say, the page says so.
+The [README](https://github.com/mzzvxm/LARecomp#readme) has the project overview and build instructions. LARecomp is licensed under GPL-3.0-only with additional terms. The save picker shows the licence and team credits. [Licence and additional terms](https://github.com/mzzvxm/LARecomp#license)
 
 ## Where to start
 
 - **First time here:** [Getting Started](Getting-Started), then [Troubleshooting](Troubleshooting) if something does not look right.
-- **Want to change a setting:** [Settings Reference](Settings-Reference) lists every setting and where it lives in the menu.
+- **Want to change a setting:** [Settings Reference](Settings-Reference) lists the menu pages and settings.
 - **Want to play online:** [Online Play](Online-Play).
 - **Want to install or make a mod:** [Mod Browser](Mod-Browser) to install one, [Mod Loader](Mod-Loader) to make one.
 - **Want to host a server:** [Relay Server](Relay-Server).
@@ -39,6 +39,7 @@ The project overview, build instructions and credits are in the [README](https:/
 | Page | Contents |
 |---|---|
 | [Photo Mode](Photo-Mode) | Photo mode and the photo album: fixes, EXPORT ALBUM and options. |
+| [Director Mode](Director-Mode) | Set up a shot with camera keys and car routes, then record a take. |
 | [Custom Music](Custom-Music) | Put your own MP3 files on the radio: format, manifest, limits. |
 | [Menu Cameras](Menu-Cameras) | Place the camera of the menus with `menu_cameras.txt`. |
 
@@ -77,7 +78,7 @@ The project overview, build instructions and credits are in the [README](https:/
 
 ## Status
 
-The pages describe the `main` branch as of 26 November 2026. The project changes quickly: when a page and the game disagree, the game's log is the truth, and the page is out of date.
+The pages describe the `main` branch as of 27 November 2026. The project changes quickly: when a page and the game disagree, the game's log is the truth, and the page is out of date.
 
 ## Conventions
 

@@ -35,7 +35,7 @@ Several dialogs can appear before the game starts. Each is skipped when it has n
 |---|---|---|---|
 | ISO install wizard | No valid game data folder was found. Validates that the ISO is an Xbox 360 image whose `default.xex` carries the expected title, then installs into the game data folder. | `LARECOMP_INSTALL_ISO` environment variable runs an unattended install. | `src/isoinstaller/larecomp_iso_installer.cpp` |
 | Save import wizard | No usable `mc4.sav` exists in the content store yet. Imports a save from Xenia (`mc4.sav`, copied as is) or RPCS3 (`RAGE.SAV`, build tag patched). | `skip_save_import` cvar. Skipping is not an error; the game creates a new save. | `src/saveporter/larecomp_save_porter.cpp` |
-| Save picker | Opens at each start by default, even when there is one save. Choose an existing save, start a new one or tick Always use this save. | Always use this save sets `profile_auto_select` with `user_name`. Hold Shift at startup to open the picker for one run. | `src/profile/larecomp_profile_picker.cpp` |
+| Save picker | Opens at each start by default, even when there is one save. Choose an existing save, start a new one or tick Always use this save. The footer shows the licence and LARecomp credits. | Always use this save sets `profile_auto_select` with `user_name`. Hold Shift at startup to open the picker for one run. | `src/profile/larecomp_profile_picker.cpp` |
 
 The ISO install wizard and the other dialogs are ImGui windows drawn before the runtime exists.
 
@@ -78,7 +78,7 @@ Most settings are cvars. A cvar can be set three ways:
 - On the command line as `--name=value`.
 - In `larecomp.toml` beside the executable.
 
-On first start, the native renderer uses the [recommended graphics preset](Settings-Reference#graphics-presets) for your GPU. A saved preset takes precedence. An older file with saved effect settings starts on CUSTOM if it has no preset. The game renders at native resolution by default. To render at a lower resolution, open GRAPHICS > DISPLAY, choose FSR 3.1 or DLSS where available, and pick a lower render resolution.
+On first start, the native renderer uses the recommended graphics preset for your GPU. A saved preset takes precedence. Preview 2 files with saved effect settings and no preset start on CUSTOM. The game renders at native resolution by default. Choose upscaling and render scale separately on GRAPHICS > DISPLAY. [Graphics presets](Settings-Reference#graphics-presets)
 
 Every user-facing cvar is listed in [Settings Reference](Settings-Reference), with the menu row when one exists.
 
