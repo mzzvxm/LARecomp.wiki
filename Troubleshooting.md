@@ -50,7 +50,7 @@ Error texts shown by the wizard (`src/isoinstaller/larecomp_iso_installer.cpp`):
 | `Config: could not write <path>; the file is as it was` | The settings file could not be replaced. It is written to a temporary file and moved over, so the old file is intact. |
 | `Config: <name> not saved, its value cannot be written as TOML` | The value is not valid TOML (for example a string that is not UTF-8). The setting is not saved. |
 | `Config: no path to save to` | No config path known. |
-| A change in the menu did nothing | Restart-only rows (native MSAA and anisotropy, FSR1 preset and the like) are held until the next launch. The label carries a `(RESTART)` or `(NEXT START)` suffix, and leaving the menu offers RESTART NOW. A debug-only setting changed in the DEBUG menu or the F4 panel lasts one session and is not written to `larecomp.toml`. A command-line option or an environment variable beats the file, so look there when a value in `larecomp.toml` has no effect. |
+| A change in the menu did nothing | Restart-only rows take effect at the next launch. Native MSAA, TEXTURE FILTERING and the FSR1 render scale apply live. The label carries a `(RESTART)` or `(NEXT START)` suffix, and leaving the menu offers RESTART NOW. A debug-only setting changed in the DEBUG menu or the F4 panel lasts one session and is not written to `larecomp.toml`. A command-line option or an environment variable beats the file, so look there when a value in `larecomp.toml` has no effect. |
 | `[pause-menu] could not write the restart-only settings to <path>` | The toml could not be written. |
 | A command-line value is not kept | By design: values from the command line or environment are never written back (see [Getting Started](Getting-Started#when-the-game-rewrites-larecomptoml)). |
 | Rows of the other renderer are missing | The menu lists only the rows of the renderer running at launch. |
@@ -64,7 +64,7 @@ Error texts shown by the wizard (`src/isoinstaller/larecomp_iso_installer.cpp`):
 - HUD or minimap glitches: the README suggests `MCLA_ALLOW_INVALID_FETCH=false`.
 - Crashes: the crash handler writes the resolved call stack into the main log, not a separate file.
 - Reporting a graphics problem (a start that fails, a crash, wrong graphics): send `logs/larecomp_NNN.log` with its `[gpu]` lines. They name the card and driver, the video memory budget, the Windows version and, in one line, what the card and driver can do: `[gpu] capabilities: ...` (Direct3D 12: the shader model, the resource binding tier, wave operations, 16-bit shader operations, rasterizer ordered views, typed UAV loads of more formats; Vulkan: 64-bit integers in shaders, buffer device address, the descriptor indexing features, BC textures, the bound descriptor sets and push constant size). That line saves the reader from asking you to run a tool to find out.
-- A `[gpu] graphics pipeline ... failed` line now includes the Direct3D 12 or Vulkan error code. Include that line and any graphics validation messages when reporting a rendering failure.
+- A graphics pipeline failure can include a Direct3D 12 or Vulkan error code. A GPU crash can include the recent rendering passes. The main log contains these details and any graphics validation messages.
 - A stop of several seconds as a race starts (mostly with the Vulkan graphics API, or while another program keeps the processor busy: a second game, a browser, a capture program): the game was waiting for one shader to be prepared by a background thread that the system was slow to run. The game no longer waits long for it: the thread is given a normal turn after a fraction of a second, and if it is still not done the game prepares the shader itself. The list of shaders prepared before the first frame also holds more of the ones a race needs, so fewer are made in the middle of a race. If it still stops for seconds, send `logs/larecomp_NNN.log`: a `[pipeline] sync wait handover` line says a wait was cut short.
 
 The native render thread now waits for work or the next presentation deadline, reducing idle CPU polling. On a normal fast exit the native renderer can leave final device cleanup to the operating system after the game's shutdown work. That avoids waiting on the graphics driver at close.
@@ -75,9 +75,9 @@ The renderer does less work for far sun shadows, the HUD radar and car paint ref
 
 Car and lamp shadows, distant ray traced bounce light and steady parts of light beams can reuse earlier work. The renderer also combines some lighting work and prepares upscaler inputs in fewer passes. City ray tracing can use less video memory.
 
-**PRESET (VRAM! ...)** means the game is close to its video memory budget or an allocation failed. The label points to a setting group to check. Try a lower RENDER SCALE, lower MSAA or fewer ray traced effects. The warning keeps your chosen quality settings.
+**PRESET (VRAM! ...)** means the game is close to its video memory budget or an allocation failed. The label points to a setting group to check. Review the named effect or choose a lower RENDER SCALE. The warning leaves your saved settings in place.
 
-On Windows laptops with two GPUs, the game can skip a display update when the other GPU drives the monitor and the display queue is busy. This applies with VSync, present wait and frame generation off.
+On Windows systems with two GPUs, the game can skip a busy display update when one GPU renders the game and another drives the display. This applies with VSync, present wait and frame generation off.
 
 ## Mods
 
@@ -143,9 +143,9 @@ See the troubleshooting table in [Online Play](Online-Play#troubleshooting) and 
 
 **Why is CAR SELF-REFLECTIONS RT grey?** It needs CAR SELF-REFLECTIONS and a GPU with support for DirectX Raytracing 1.1 or Vulkan ray queries. The log's `[gpu] car ray tracing:` line reports support. See [Ray traced car effects](Settings-Renderer-Advanced#ray-traced-car-effects).
 
-**Why did the game prepare shaders again after an update?** The shaders are built from your own game files on the first start, and an update that changes the shader packs (the variant pack moved to version 3 in November 2026) builds them once more: a PREPARING CONTENT window says "Updating the shaders from your game files...". It happens once per such update. The packs live in the `cache/shaders` folder (`shader_pack_dir`), and `shader_pack_threads` sets how many threads build them.
+**Why did the game prepare shaders again after an update?** The shaders are built from your own game files on the first start, and an update that changes the shader packs rebuilds the affected packs: a PREPARING CONTENT window says "Updating the shaders from your game files...". It happens once per such update. The packs live in the `cache/shaders` folder (`shader_pack_dir`), and `shader_pack_threads` sets how many threads build them.
 
-During startup pipeline precaching, the renderer also prepares the enabled shader variants that belong to records in the starter list, including car paint variants. This can prevent first-use hitches when those variants appear.
+Startup also prepares common graphics pipelines, including enabled variants such as car paint. This can reduce hitches when those effects first appear.
 
 On Vulkan, the game saves compiled pipelines in `cache/vulkan_pso_*.cache` and reuses compatible data on later launches. This can shorten pipeline preparation after the first run. A change of graphics card or driver can require a fresh cache.
 
@@ -159,17 +159,19 @@ On Vulkan, the game saves compiled pipelines in `cache/vulkan_pso_*.cache` and r
 
 **Why are there thin diagonal lines on kerbs or stripes on a wet road?** To identify the effect, compare AMBIENT OCCLUSION / RT, CONTACT SHADOWS, BOUNCE LIGHT and SURFACE REFLECTIONS one at a time. For a report, include a picture and the active settings. See [Noise in the effects](Settings-Renderer-Advanced#noise-in-the-effects).
 
-**Which graphics preset does the Steam Deck start with?** The Deck is in the Low GPU class, which starts with VANILLA. Change PRESET to ENHANCED to try the extra effects, or edit individual rows to use CUSTOM. See [Graphics presets](Settings-Reference#graphics-presets).
+**Which graphics preset does the Steam Deck start with?** A fresh Steam Deck configuration starts on VANILLA. Saved settings keep their priority. See [Graphics presets](Settings-Reference#graphics-presets).
 
 **Why does my car's neon not light the road?** Turn on NEON UNDERGLOW under GRAPHICS > LIGHTING AND SHADOWS. LIGHT BOUNCE adds reflected light from neon, headlights and tail lights. See [Neon light](Settings-Renderer-Advanced#neon-light).
 
-**Why is the vendor denoiser missing, grey or asking for a restart?** GRAPHICS > DISPLAY shows DLSS RAY RECONSTRUCTION on GeForce RTX, or AMD FSR RAY REGENERATION on Radeon RX 9000 with Windows 11. Other systems use LARecomp's denoisers. NEEDS DLSS means to select DLSS under UPSCALING. D3D12 ONLY means to use Direct3D 12 for the AMD option. N/A means the hardware, driver or build refused the feature, SETUP points to missing runtime files, and FAILED means the session fell back to its own denoiser. NOT NEEDED means none of the effects the option can clean is active. RESTART on the NVIDIA row means the game needs to restart to load the plugin. AMD's option applies live. See [Denoiser](Settings-Renderer-Advanced#denoiser-dlss-ray-reconstruction-and-amd-fsr-ray-regeneration) for the runtime files.
+**Why is the vendor denoiser missing, grey or asking for a restart?** GRAPHICS > DISPLAY shows DLSS RAY RECONSTRUCTION on GeForce RTX, or AMD FSR RAY REGENERATION on Radeon RX 9000 with Windows 11. Other systems use LARecomp's denoisers. NEEDS DLSS means to select DLSS under UPSCALING. D3D12 ONLY means to use Direct3D 12 for the AMD option. N/A means the hardware, driver or build refused the feature, SETUP points to missing runtime files, and FAILED means that vendor filter stopped for this session. With DLSS, Super Resolution continues while LARecomp filters the effects. NOT NEEDED means none of the effects the option can clean is active. RESTART on the NVIDIA row means the game needs to restart to load the plugin. AMD's option applies live. See [Denoiser](Settings-Renderer-Advanced#denoiser-dlss-ray-reconstruction-and-amd-fsr-ray-regeneration) for the runtime files.
 
 **Why is a ray tracing row grey?** NO RT GPU means the GPU or driver lacks support. SUN SHADOWS RT needs CONTACT SHADOWS. SURFACE REFLECTIONS RT needs SURFACE REFLECTIONS. CITY IN CAR PAINT RT needs CAR SELF-REFLECTIONS RT and may report NOT READY if the city data could not be built. See [Ray traced city](Settings-Renderer-Advanced#ray-traced-city-shadows-reflections-bounce-light).
 
 **Why does the row say BUILDING DATA?** The game is making the city data from your game files in the background (the launcher's setup normally does it before the first start). The row is not grey: your choice works, and the effect comes in by itself when the files are done. Until then the paint keeps the game's reflection and the shadows are the game's. See [Ray tracing data](Getting-Started#ray-tracing-data).
 
 **What happens when BOUNCE LIGHT RT is unavailable?** The screen-space BOUNCE LIGHT can take over when enabled. The `[gi]` and `[gi apply]` lines in the log report why the ray traced effect could not draw.
+
+**What changed in rainy title shots?** The title camera now places the road reflection at the height of the ground it looks at. Bright puddle patches can still appear.
 
 **How do I check or rebuild the ray tracing data?** `larecomp.exe --check_city_hit` says whether it is in place and current (add `--check_city_hit_deep=true` to read it all back), and deleting the `city` folder of the shader pack folder (`cache/shaders/city`) makes the game or the launcher build it again. The logs are `logs/city_pack_build.txt`, `logs/city_hit_build.txt` and `logs/city_hit_check.txt`. See [Launch actions that do a job and close](Settings-Reference#launch-actions-that-do-a-job-and-close).
 
