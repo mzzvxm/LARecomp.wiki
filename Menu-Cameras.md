@@ -19,13 +19,23 @@ stock <slot>
 | `px py pz` | Camera position. |
 | `lx ly lz` | Look-at point. |
 | `fov_degrees` | Optional. `0` or omitted keeps the game's field of view for that frame. |
-| `hour` | Optional, 0 to 24. Lights the shot at that hour. Omitted leaves the clock alone. |
+| `hour` | Optional. Lights the shot at that hour; see [Hour values](#hour-values). Omitted or negative leaves the clock alone. |
 | `weather` | Optional: `nice`, `cloudy`, `stormy` or `foggy`. Omitted leaves the sky alone. |
 | `stock <slot>` | Reserves a place in the rotation and shows the game's own camera when it comes up. |
 
 `#` and `;` start a comment. Any other line is ignored, so a dump can interleave commented context.
 
 Log on load: `[MenuCam] loaded N custom shot(s) + M stock step(s) from menu_cameras.txt`.
+
+### Hour values
+
+- Any number from `0` up is taken, decimals included (`18.5` is half past six in the evening). It is kept to a thousandth of an hour.
+- `24` and above wrap round: `24` is the same as `0`, and `25.5` the same as `1.5`.
+- A negative number leaves the clock alone. The fields go by position, so to give a weather without an hour, write `-1` as the hour.
+- If the field is not a number, the shot gets neither the hour nor the weather.
+- While a cinematic scene is running, its hour comes before the shot's.
+
+Source: the line reader in `menu_camera.cpp`, `ResolvePin` in `src/mc_engine/gameplay/time_of_day_rules.h`.
 
 ## Options
 
@@ -61,5 +71,4 @@ All are cvars, set in `larecomp.toml` or on the command line. None has a pause m
 
 ## Not documented in the source
 
-- Valid hour values beyond "hour 0-24".
 - Which slot numbers the game uses for which menu. The code states that the slot table the game probes holds no data at runtime, so slots are not tied to named locations.

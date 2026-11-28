@@ -105,6 +105,18 @@ per prop: u32 id, f32 base[3], f32 fall[3], f32 radius, f32 height,
 | `mod_breakables` | `true` | Enable breakable mod props. |
 | `mod_breakable_speed_scale` | `1.0` | Multiplier on the speed a prop needs to break. |
 
+## The `id` fields
+
+| Field | What uses it |
+|---|---|
+| `id` of a prop in `breakables.bin` | Names the prop within its mod folder: whether it is knocked over is kept under it, the log prints it (`[breakables] prop N knocked over ...`), and a glow can follow it. |
+| Last field of a record in `glows.bin` | Not an id of the glow. It is the `id` of the prop the glow follows, looked up only in the **same mod folder**; `0xFFFFFFFF` follows none. |
+| `id` of a light in `lights.bin` | The Plume renderer joins it with the mod folder's name to know a light again from one frame to the next. The loader's light grid does not use it. |
+
+Give every prop of a `breakables.bin` its own number: two with the same one share the knocked-over state, so a glow cannot tell them apart. Give every light of a `lights.bin` its own number too. The two sets are separate: a light and a prop with the same number have nothing to do with each other.
+
+Source: `src/mc_engine/modloader/features/mod_breakables.cpp`, `mod_glows.cpp`, `mod_lights.cpp`, `src/gpu/light_id.h`.
+
 ## Garage start
 
 `start_garage` (menu: EXTRAS > START GARAGE) chooses the district garage the car starts at: `hollywood`, `beaches`, `sc` (SOUTH CENTRAL) or `last`. `start_garage_last` is kept up to date by the game. These are listed in [Settings Reference](Settings-Reference#mclaworld-17) and are not mod-specific.
@@ -112,4 +124,3 @@ per prop: u32 id, f32 base[3], f32 fall[3], f32 radius, f32 height,
 ## Not documented in the source
 
 - Tools or editors for authoring these files. The formats above are the only description in the repository.
-- Meaning of `id` fields beyond cross-linking glows to breakable props.
