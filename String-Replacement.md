@@ -1,17 +1,17 @@
 # String Replacement
 
-Dump the game's text to TOML and replace it with your own, for translations or text mods. Source: `src/mc_engine/core/string_dumper.h` and `.cpp`, `src/mc_engine/menus/string_table.cpp`.
+Dump the text of the game's string tables to TOML and replace it with your own, for translations or text mods. Source: `src/mc_engine/core/string_dumper.h` and `.cpp`, `src/mc_engine/menus/string_table.cpp`.
 
 ## Options
 
 | Option | Type | Default | Effect |
 |---|---|---|---|
 | `string_dump_enabled` | bool | `false` | Capture encountered strings to TOML. Hot reload. |
-| `string_replace_enabled` | bool | `false` | Inject replacement strings from disk when available. Hot reload. |
+| `string_replace_enabled` | bool | `false` | Inject replacement strings from disk when available. Hot reload. Turning it on also reads `replace/` again. |
 | `string_folder` | string | `""` | Override the strings folder. Empty means `strings/` under the game data folder. Needs a restart. |
-| `string_language` | string | `""` | Language code for per-language replacements, for example `pt_BR` or `es_ES`. Hot reload. |
+| `string_language` | string | `""` | Language code for per-language replacements, for example `pt_BR` or `es_ES`. Used when `replace/` is read. |
 
-Source of all four: `src/mc_engine/core/string_dumper.cpp`. When the SDK in use provides its own dumper with the same cvar names, those are used instead; the file formats are the same.
+Source of all four: `src/mc_engine/core/string_dumper.cpp`.
 
 ## Folder layout
 
@@ -65,7 +65,32 @@ Rules from the code:
 
 Log lines: `StringDumper: N replacement(s) indexed from <dir>`, `loaded N replacement(s) from <file>`.
 
-## Not documented in the source
+## The `context` value
 
-- Which `context` values exist; they are what the dump records.
-- Whether replacement text may be longer than the original; the code does not state a limit here.
+It is not a category, and there is no fixed list of values. It is `mcla:` followed by 8 upper-case hex digits: the hash under which the game's string table files that text. Take it from the dump. `address` is where the text was in the game's memory when it was dumped.
+
+## What is dumped and replaced
+
+- Every text of the string tables the game has loaded (`ui/mc4stringtable*.strtbl`, in the current language), as the table stores it. A text that is built from other texts keeps its `<D>name</D>` parts.
+- The `!!name!!` text the game shows for a name its tables lack.
+- Not the text the game writes into its own buffers while it runs (money, scores, counters, names). It is not dumped.
+
+## Rules for a replacement
+
+- It keeps the original's `<D>...</D>` parts: the same names, each as many times (letter case does not matter).
+- It keeps the original's `%` codes, such as `%s` or `%d`, in the same order. `%%` and a `%` followed by a space are not codes.
+- At most 1023 bytes, valid UTF-8. A letter outside ASCII takes two bytes or more.
+- A replacement of a `!!name!!` text is cut to 131 bytes, at a whole letter: `[string-table] <context>: replacement cut to 131 bytes`.
+- A text that has only a buffer size inside a `<D>` part, such as `<D>128</D>`, is never dumped or replaced.
+
+A replacement that breaks a rule is not used: `[string-table] <context>: replacement refused: <reason>`.
+
+## When changes take effect
+
+- `replace/` is read when the dumper starts, and again each time `string_replace_enabled` goes from off to on. After editing a file or changing `string_language`, turn it off and on.
+- Replacements go in when the game loads its string tables (at start and at every language change) and when replacement is turned on. Turning it off puts the game's text back.
+- While the game runs, a text that is part of another one or is built from others is not made longer than it is, and neither is a text past what a buffer the game already holds for it takes. Such a replacement waits for the next language change or the next start: `[string-table] <context>: waits for the next language change (the game sized a buffer for the current text)`. The same holds when turning replacement off puts a longer original back.
+- Dumps written by earlier builds also hold texts that are no longer dumped (built texts with their parts filled in, and run-time values). Entries for those in `replace/` match nothing.
+- Turning replacement off and on while the game runs has not been checked in game yet.
+
+Source: `src/mc_engine/menus/string_table.cpp`, `src/mc_engine/core/string_dumper.cpp`.
