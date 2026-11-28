@@ -19,13 +19,14 @@ The first time a scanned folder is found without a manifest, a `manifest.txt` is
 | Item | Rule | Source |
 |---|---|---|
 | Container | Plain `.mp3`, extension compared case-insensitively. Other files in the folder are ignored by this route. | `custom_music.cpp` |
-| Codec | MPEG-1 Layer III only, at 32, 44.1 or 48 kHz. Frames are copied untouched; no re-encode. MPEG-2 and 2.5 and other rates are refused with `only MPEG-1 at 32, 44.1 or 48 kHz plays; re-encode the file`. | `wave_bank.cpp` |
+| Codec | MPEG-1 Layer III only, at 32, 44.1 or 48 kHz. Nothing is re-encoded. In the bank's copy, the gain of each MPEG-1 frame without a CRC is lowered by 3 dB; your file is not changed. MPEG-2 and 2.5 and other rates are refused with `only MPEG-1 at 32, 44.1 or 48 kHz plays; re-encode the file`. | `wave_bank.cpp` |
 | Not an MP3 | `no MPEG Layer III frames (only plain MP3 is supported)`. | `wave_bank.cpp` |
 | Length | Capped by a wave-bank header budget, not by file size. A track that does not fit is skipped with `track is N s but only about M s of it fit in a header budget of B bytes at this bitrate`. The written manifest template says roughly 5 minutes at 128 kbps or 2.5 minutes at 320 kbps. The budget is raised above the stock value only when the wave slot table can be patched within a measured memory pool; otherwise the stock budget stays and `[music] ... tracks stay inside the stock N byte header` is logged. | `wave_bank.cpp`, `custom_music.cpp` |
 | Bank name | Derived from the file name. Two tracks cannot share one; the second is skipped with `another track already claims the bank name`. Set `bank` in the manifest to change it. | `custom_music.cpp` |
+| Files per folder | No limit of its own. Every `.mp3` directly in the folder is taken; subfolders are not read. | `custom_music.cpp` |
 | Songs per genre list | A group holds at most 255 songs (a count stored in one byte). Overflow is listed in another genre's group and still plays under its own genre. | `custom_music.cpp` |
-| Total songs | 7 genres x 255 = 1785. Beyond that: `the radio is full at N songs -- M track(s) skipped`. | `custom_music.cpp` |
-| Archives | Banks go into `xarchive_music_NN.rpf`, at most four archives. | `modloader.cpp` |
+| Total songs | 7 genre lists x 255 = 1785, **counting the songs the game's radio already lists**, so fewer than 1785 of yours fit. Beyond that: `the radio is full at N songs -- M track(s) skipped`. | `custom_music.cpp` |
+| Archives | Banks go into `xarchive_music_NN.rpf`, at most four archives of up to 3 GiB of banks each. | `modloader.cpp` |
 
 ## Naming and manifest
 
@@ -95,7 +96,17 @@ Full rows in [Settings Reference](Settings-Reference#mclaaudio-9).
 | Song plays silently | Enable `music_bank_log` and check whether the bank was opened and found. |
 | `[music] more than 4 music archives are required; custom music will not be mounted` | Library too large for four archives. |
 
-## Not documented in the source
+## Variable bit rate
 
-- An upper bound on the number of files per folder other than the 1785 song limit.
-- Behavior with MP3 files carrying variable bit rate beyond the checks above.
+The bank builder has no separate path for variable bit rate (VBR) files, and handles them like any other:
+
+- The length of each frame is worked out from that frame's own header, so a bit rate that changes from frame to frame is followed.
+- Time is counted in frames (1152 samples each), not estimated from a bit rate.
+- The sample rate and the MPEG version are taken from the **first** frame only. Later frames are not checked against it.
+- Free-format frames (bit rate index 0) are not recognised and are skipped.
+- A `Xing` or `Info` header frame gets no special treatment: it goes in as a frame.
+- The length limit depends on how many bytes of audio the track has, so for a VBR file the average bit rate is what counts. The `only about M s of it fit` message is worked out from that average.
+
+This describes how the bank is built. VBR playback in game has not been checked for this page.
+
+Source: `src/mc_engine/music/wave_bank.cpp`.
