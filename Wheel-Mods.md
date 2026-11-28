@@ -23,8 +23,8 @@ Replace a shipped wheel, or add a wheel the game does not ship. Source: `src/mc_
 A new car's stock wheel is looked up by a name derived from the car's (the game strips `vp_` and asks for `whl_stk_<rest>`), so a new car needs a wheel with that name, and no template exists under it. A one-line sidecar names the shipped wheel to use as the template:
 
 ```text
-rims/whl_stk_bmw_740i_98.glb
-rims/whl_stk_bmw_740i_98.donor      contains: whl_am_bbs_ch
+rims/whl_stk_my_car.glb
+rims/whl_stk_my_car.donor      contains: whl_am_bbs_ch
 ```
 
 The sidecar has the same base name as the mesh and extension `.donor`. Leading and trailing whitespace is trimmed; only the first line is read. The wheel lands under the new name, built from the donor's resources. A donor wheel's paint is written under the new name too.
@@ -33,7 +33,7 @@ The sidecar has the same base name as the mesh and extension `.donor`. Leading a
 
 Wheels are not part of a car's model. A car's wheels are a separate resource found through its car config (`<car>.xcc`), which holds one byte (offset `0x844`) naming a rim:
 
-- The byte is an index into the rim catalog: the `rims` block of `tune/vehicle/wheel_models.list`, then those of `wheel_models0001.list` to `wheel_models0007.list`, in that order.- A byte past the end of the catalog (new cars use `0xFF`) means "the car's own wheel". The game then builds a name from the car's and looks that wheel up: drop the first three characters (`vp_`) and prefix `whl_stk_`, so `vp_bmw_740i_98` asks for `whl_stk_bmw_740i_98`. A car name with `vpd_` drops four and prefixes `whld_stk_`; a name containing `DUB` gets `whl_am_tis_tis07`.
+- The byte is an index into the rim catalog: the `rims` block of `tune/vehicle/wheel_models.list`, then those of `wheel_models0001.list` to `wheel_models0007.list`, in that order.- A byte past the end of the catalog (new cars use `0xFF`) means "the car's own wheel". The game then builds a name from the car's and looks that wheel up: drop the first three characters (`vp_`) and prefix `whl_stk_`, so a new car named `vp_my_car` asks for `whl_stk_my_car`. A car name with `vpd_` drops four and prefixes `whld_stk_`; a name containing `DUB` gets `whl_am_tis_tis07`.
 - That lookup only happens once the car is driven. The loader resolves it earlier: a car config shipped as a raw file (`files/...xcc`) that names its rim is written with the catalog index already filled in, so the garage shows the wheels at once. Log: `rim byte ... resolved to catalog index N`. Without it a bought car stands in the garage with no wheels until it has been on the street.
 
 So a car mod has two ways to get its own wheels:

@@ -22,7 +22,7 @@ A server's mod list is fetched over the relay's HTTP service. A mod is installed
 Optional file at the root of a mod folder. The mod loader reads meshes only, so it never sees this file. Fields:
 
 ```toml
-title = "Nissan Silvia S15"
+title = "My Car Mod"
 description = "..."
 author = "..."
 version = "1.2.0"
