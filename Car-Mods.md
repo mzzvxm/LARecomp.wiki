@@ -132,7 +132,7 @@ Further behavior:
 - Driver animations: the game files them under the car's name without `vp_`. The loader aliases the new car's name to the donor's (or `driver`) while the cars are built, through hooks on the three name formatters. The log line is `driver animations from <car>`. With `driver_offset`, the car ships packs of its own instead (see "Driver and bones").
 - The garage files of a new car (`tune/garage/<car>.Garage`, `<car>_Parts.gtun`, `<car>_exterior.gtun`, ...) are raw files the mod ships under `files/`, usually copies of the donor's.
 - A car config (`.xcc`) shipped as a raw file whose rim byte names a rim is resolved to the rim catalog index when archives are written, so the garage shows the wheels. The log line names `rim byte ... resolved to catalog index N`. How a car finds its wheels, and how to ship wheels of its own, is in [Wheel Mods](Wheel-Mods#how-a-car-gets-its-wheels).
-- A raw file that is an exact copy of another archive entry (header `LARC`) is supported for entries that cannot be rebuilt, such as a per-car config. The layout of that header is in `src/mc_engine/modloader/modloader.cpp`; it is not described further here.
+- A raw file that is an exact copy of another archive entry (header `LARC`) is supported for entries that cannot be rebuilt, such as a per-car config. See [The LARC header](#the-larc-header).
 
 ## Wheels and wheel arches
 
@@ -271,6 +271,26 @@ You only need such a file if you edited it. Do not ship an untouched copy of the
 
 In builds made before 21 November 2026, a file shipped this way put the same path in the archive twice and the whole mod archive was refused, which removed every mod, not only this car. If that happens, update the game or remove the file.
 
+### The LARC header
+
+It ships one archive entry as an archive holds it. All numbers are big-endian.
+
+| Offset | Size | Content |
+|---|---|---|
+| 0 | 4 | The letters `LARC`. |
+| 4 | 4 | Resource type of the entry. Only its low 8 bits are kept. For a plain file the value is ignored and `0` is used. |
+| 8 | 4 | Flag word of the entry. |
+| 12 | 4 | Not read. |
+| 16 | the rest | The entry's bytes, as the source archive stores them. |
+
+The loader takes off the 16 bytes and writes the rest into the mod archive unchanged, with that type and flag word. The file has to be longer than 16 bytes.
+
+A compressed resource behind a LARC header has to keep its RSC5 header after the 16 bytes, and gets the same XCompress marker check as one shipped with its RSC5 header: a marker other than `0x0FF512EF` over a stream that decodes whole is rewritten (`XCompress marker ... rewritten to 0x0ff512ef`); otherwise the file is left out (`compressed resource with XCompress marker ... left out`).
+
+One kind is refused: a flag word with bit 31 set and bit 30 clear marks an uncompressed resource, which this route cannot lay out. The log says `marks an uncompressed resource, which this path ships unchanged and so cannot lay out`. Ship its segments behind an RSC5 header instead, and the loader packs them.
+
+Source: `src/mc_engine/modloader/modloader.cpp` (`kLarcMagic`).
+
 ## Garage pictures
 
 The garage shows each car as a picture: in the showroom, in the vehicle list and on reward screens. The pictures are raw files a mod ships under `files/`. A new car has none until the mod ships them, and a mod can ship its own for a shipped car.
@@ -317,7 +337,7 @@ A file can be shipped compressed, as extracted from an archive, or as bare segme
 
 ### Refused pictures
 
-The loader checks every picture under these folders when it builds the mod archives. A faulty one is **left out**: a shipped car then shows the game's own picture (unless a later mod ships a good one), and a new car shows none. The log has an error line, and a pop-up named `MOD FILE REFUSED` comes up when the game starts. It names the mod, each file (four at most, then a count) and the problem, and closes by itself after 15 seconds. It sits on the same side of the screen as the controller notification, at the other end.
+The loader checks every `.xtd` under `resources/ui/textures/garage/dyntextures/` when it builds the mod archives. A faulty one is **left out**: a shipped car then shows the game's own picture (unless a later mod ships a good one), and a new car shows none. The log has an error line, and a pop-up named `MOD FILE REFUSED` comes up when the game starts. It names the mod, each file (four at most, then a count) and the problem, and closes by itself after 15 seconds. It sits on the same side of the screen as the controller notification, at the other end.
 
 | Pop-up text | Log line (abridged) | Fix |
 |---|---|---|
@@ -347,7 +367,7 @@ Each name in the list is a slot plus its index, written exactly as it is in the 
 
 - One name hides one variant. A car that ships five bumpers needs `bumper_f0, bumper_f1, bumper_f2, bumper_f3, bumper_f4` to hide all of them, or the donor's bumper appears when the player picks that variant in the garage.
 - What the garage menu offers comes from the car's garage list, not from `silence` (see "Garage list"). A variant you silence but leave in the list is offered and draws nothing.
-- `silence` is written for a car with a `donor`. Whether it also applies to an `extend` car has not been checked.
+- `silence` works on a car with a `donor` and on an `extend` car. With a donor, the file is left out of the mod archive (`<file> left out (silence)`). On an `extend` car the game's own file stays in the game's archive, so the part is switched off in the car's part manifest instead (`<file> switched off in <car>.xspm (silence)`). A name that is not a part name is logged as `silence: <name> is not a part name`. The manifest the loader builds has been checked; the look of an `extend` car with a silenced part has not been checked in game yet.
 
 ### `keep`
 
@@ -416,7 +436,7 @@ Source: the game's list reader (`sub_823971D0` for the files, `sub_823964C0` for
 
 ### Format
 
-Plain text. The shipped files use CRLF line ends and are stored compressed in the archive; a mod's copy under `files/` can be plain text. Each block is a keyword, `{`, one `Key value` pair per line (some keys are a bare word), and `}`:
+Plain text. The shipped files use CRLF line ends and are stored compressed in the archive; a mod's copy under `files/` can be plain text. Each block is a keyword, `{`, its keys with their values, and `}`. The game reads words separated by spaces, tabs or line ends, so the line breaks are only for reading; a value with a space in it goes in double quotes, and `;` starts a comment. The shipped files put one `Key value` pair on each line (some keys are a bare word):
 
 ```text
 Vehicle
@@ -441,9 +461,9 @@ Vehicle
 }
 ```
 
-All `Manufacturer` blocks of a file come before its first `Vehicle` block.
+All `Manufacturer` blocks of a file come before its first `Vehicle` block; a `Manufacturer` block after a `Vehicle` block, and anything following it, is not read.
 
-**The order of the keys matters.** The game does not search the block: it looks for each key in turn, in the order of the table below. A key written out of that order is not seen, nothing is logged for it, and what is left of the block is skipped. An optional key can be left out. `Name`, `PoliceDesc`, `Class` and `Manufacturer` must all be there: the game takes the next line as that key without checking the word. All 69 shipped entries follow this order.
+**The order of the keys matters.** The game does not search the block: it looks for each key in turn, in the order of the table below. Reading stops at the first key that comes earlier in the table than one already read: that key and everything after it in the block is skipped, with nothing in the log. An optional key can be left out. `Name`, `PoliceDesc`, `Class` and `Manufacturer` must all be there: the game takes the next word as that key without checking it. Key names are compared without regard to case. All 69 shipped entries follow this order.
 
 | Order | Key | Value | Meaning |
 |---|---|---|---|
@@ -476,7 +496,7 @@ Values are compared without regard to case:
 
 - `Class`: `Tuner`, `Muscle`, `Exotic`, `SportBike`, `Luxury`, `Cop`, `SUV`, `LowRider`, `Misc1`.
 - `Group` and `UnlockingGroup`: `D0` to `D4`, `C0` to `C4`, `B0` to `B4`, `A0` to `A4`.
-- `DistrictFilter`: `Hollywood`, `Beaches`, `Hills`, `Downtown`, `SouthCentral` (also `SC` or `South Central`), `Unknown`, `All`.
+- `DistrictFilter`: `Hollywood`, `Beaches`, `Hills`, `Downtown`, `SouthCentral` (also `SC`, or `"South Central"` in double quotes), `Unknown`, `All`.
 
 A `Manufacturer` block has `Name` and then, optionally, `CanBeOnFire` with an integer. The shipped `vehicle.lst` declares these 33: `Mercedes`, `Nissan`, `Dodge`, `Chevy`, `Hotmatch`, `Chrysler`, `Lamborghini`, `Datsun`, `Mitsubishi`, `Volkswagen`, `Pontiac`, `Buick`, `Audi`, `Ducati`, `Kawasaki`, `Saleen`, `Ford`, `Mazda`, `Cadillac`, `AstonMartin`, `LandRover`, `MC3`, `Other`, `Downloadable1`, `Downloadable2`, `Downloadable3`, `Downloadable4`, `Downloadable5`, `Downloadable6`, `Downloadable7`, `Downloadable8`, `Downloadable9`, `Downloadable10`.
 
@@ -687,7 +707,7 @@ Car space: `x` lateral, `y` up, `z` back (the nose is at `-z`).
 
 Lit surfaces are `CarLight`. CarLight has no colour map: the images given to its materials become the lamp's relief (its normal map) and glow mask, and the lamp's role and colour come from its lamp index (`lamp_box`). Those images are packed once into one atlas for every lamp drawable of the car (`lamps share one ... atlas of N image(s) across every CarLight drawable`).
 
-The index is a lamp **type**. The names below are the game's own: its executable holds one name for each index, in a table whose first entry is at `0x827E9818`.
+The index is a lamp **type**. The names below are the game's own: its executable holds a list of 19 names starting at `0x827E9818`. No code that reads that list has been found, so its order alone does not prove which index is which; it matches the indices measured on the shipped cars (below).
 
 | Index | The game's name |
 |---|---|
