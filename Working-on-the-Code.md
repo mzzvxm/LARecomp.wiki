@@ -148,7 +148,6 @@ larecomp/
     RUNNING.md              # run and debug quick reference
     DEBUG.md                # the hidden debug menu and developer switches
     TECHNICAL_NOTES.md      # engine findings, corrections, gotchas
-    MCLA_WORKPLAN.md        # investigation log and open work
   src/
     larecomp_app.h          # paths, cvars, GPU flags, stub sweep
     mc_engine/              # hooks, pause menu, HUD, music, mod loader, online
