@@ -91,7 +91,7 @@ The renderer is not in the menus: the native one is the default, and the hidden 
     - SUN SHADOWS (`perf_no_shadows`)
     - SUN SHADOW DETAIL (`mcla_gpu_shadow_resolution`), SUN SHADOW FILTER (`mcla_gpu_shadow_filter`) (NATIVE)
     - FOLIAGE SHADOWS (`disable_imposter_shadows`)
-    - TRAFFIC SHADOWS (`mcla_gpu_traffic_shadows`), PLAYER CAR SHADOWS (`mcla_gpu_car_shadow_map`), CONTACT SHADOWS (`mcla_gpu_contact_shadows`) (NATIVE). OFF, HIGH or ULTRA. TRAFFIC SHADOWS uses HIGH for nearby traffic and ULTRA for a wider area.
+    - TRAFFIC SHADOWS (`mcla_gpu_traffic_shadows`), PLAYER CAR SHADOWS (`mcla_gpu_car_shadow_map`), CONTACT SHADOWS (`mcla_gpu_contact_shadows`) (NATIVE). OFF, HIGH or ULTRA. TRAFFIC SHADOWS uses HIGH for nearby traffic and ULTRA for a wider area. With PLAYER CAR SHADOWS or TRAFFIC SHADOWS on, the shadow under those cars follows the car's height, its turn and the sun; OFF keeps the game's own shadow under them.
     - SUN SHADOWS RT (`mcla_gpu_rt_shadows`) (NATIVE). OFF, HIGH or ULTRA. Needs CONTACT SHADOWS and ray tracing support.
     - AMBIENT OCCLUSION / RT (`mcla_gpu_ao`) (NATIVE). OFF, ON or RT. ON uses screen-space occlusion.
     - CAR OCCLUSION RT (`mcla_gpu_ao_rt`) (NATIVE). OFF, OCCLUSION, SUN or BOTH.
