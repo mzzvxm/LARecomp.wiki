@@ -8,7 +8,7 @@ At startup the loader scans the mod folder, converts meshes to the game's drawab
 
 The loader reads the shipped `xarchive_cache.rpf` as the template for meshes. A mod that only ships loose files does not need it; if it is missing, mesh mods are disabled and the log says so.
 
-Building runs once per launch, before guest code runs (`Init`). Changes to the mod folder take effect on the next launch. The pack is rewritten only when its contents changed.
+Building runs once per launch, before guest code runs (`Init`). Changes to the mod folder take effect on the next launch. The pack is rewritten only when its contents changed. Wheels, cars and characters that were built before are taken from the [build cache](#build-cache). **If you are making a mod, read [Working on a mod](#working-on-a-mod) first.**
 
 ## Mod folder
 
@@ -93,11 +93,84 @@ The number of archives the game can mount is limited. The loader's comments reco
 
 | Item | Reload |
 |---|---|
-| Meshes, cars, wheels, raw files, music | Restart. Rebuilt at launch; unchanged archives are not rewritten. |
+| Meshes, cars, wheels, raw files, music | Restart. Read at launch; meshes, cars and wheels come from the [build cache](#build-cache) while their inputs are unchanged. Unchanged archives are not rewritten. |
 | Texture replacements | Live. `texture_reload` or the TEXTURE MODS menu row. |
 | `menu_cameras.txt` | Re-read when its modification time changes. See [Menu Cameras](Menu-Cameras). |
 | Mod browser changes | The browser restarts the game itself. |
 | `glows.bin`, `lights.bin`, `breakables.bin`, `warps.txt` | Read once on first use; restart to change. |
+
+## Build cache
+
+Building a wheel, car or character (geometry rewrite, shading, textures, packing) is the slow part of a launch, and a large pack takes minutes. What each build puts in the archive is kept in `.cache/built/`, one file per item, and the next launch adds those bytes without building (`build_cache.h`). The first launch with a new mod is still slow; the loading popup shows a `Wheels` and a `Cars` line while they are built.
+
+An item is built again when any of these changed:
+
+| Change | What is built again |
+|---|---|
+| A wheel's or character's model, its `.overlay` or `.donor`, or anything in the `textures/` folder beside it | The items that use it. A `textures/` folder is shared by every model next to it. |
+| Any file in a car's folder under `vehicles/` | That car. |
+| A file another mod ships under `files/` that a car's build looks for | That car. |
+| A `model_mods_*` setting the build reads | Everything. |
+| The game's `xarchive_cache.rpf` | Everything. |
+| The mod loader's own code, in a new build of LARecomp | Everything. Other changes to the program keep the cache. |
+
+Not cached:
+
+- Models in `.gltf` form, and a car folder holding one: they name other files. `.glb` and `.obj` are cached.
+- Files under `files/`, including map mods. They are copied, not built.
+- A wheel or character whose build failed in a way the loader detects. It is tried again at the next launch.
+
+A car's build can report problems and still be cached. Its messages are then in the log of the launch that built it only; later launches log one line saying it came from the cache:
+
+```text
+[mods] <mod> -> <car>: <n> file(s) from cache (what its build had to say is in the log of the start that built it)
+[mods] rims: <n> of <n> from cache, <n> ms
+[mods] cars: <n> of <n> from cache, <n> ms
+```
+
+### A file that could not be read
+
+If a file is there but cannot be read while an item is built (held by another program, a disk error, game data that does not unpack), the item is **not cached**, a `MOD LOAD WARNING` pop-up names the mod, the item and the file, and the log has the full path. The item may be missing or look wrong in that session; the next launch builds it again. A file that is simply absent does not count. If the warning keeps coming back, check that no other program has the file open.
+
+```text
+[mods] WARNING: <mod> -> <item>: could not read <path>
+[mods] WARNING: <mod> -> <item> may be missing or look wrong this time. It was not cached and is built again at the next start.
+```
+
+### A modded item looks wrong
+
+Close the game, delete the `.cache` folder inside the mod folder and start again. Everything is built from scratch, so that launch is slow. If the item still looks wrong, the cache is not the cause: look at the log of that launch.
+
+## Working on a mod
+
+Two settings are meant for mod authors. Both are off the menu: set them in `larecomp.toml` (with the game closed) or on the command line, and restart.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `model_mods_cache` | `true` | Set to `false` to build every wheel, car and character at every launch, as the loader did before the cache. Launches are slower, and every build message is in the log each time. Nothing in the cache is read or written while it is off. |
+| `model_mods_load_refused` | `false` | Set to `true` to load files the loader would otherwise leave out to protect the game. See the warning below. |
+
+Recommended while authoring:
+
+```toml
+model_mods_cache = false
+```
+
+`model_mods_diag = true` also builds everything at every launch, and writes the `.diag` files described below.
+
+### Loading refused files
+
+The loader leaves out a file when the game cannot take it:
+
+| Refused file | What the game does with it |
+|---|---|
+| A picture dictionary whose texture object is broken | Crashes when it loads it. |
+| A picture dictionary holding another texture name than the game looks up (a renamed `.xtd`) | Does not find the picture. |
+| A compressed resource whose XCompress marker cannot be repaired | Stops on it. |
+
+> **Warning:** `model_mods_load_refused = true` loads these files anyway. Expect a crash, a hang or a black picture. Use it only to reproduce one of these failures, and turn it off afterwards. Do not ask players to enable it.
+
+While it is on, each such file raises a `MOD LOAD WARNING` pop-up and a `loaded anyway, model_mods_load_refused is on` line in the log. It does not change anything else the loader rejects, such as a mesh that does not fit its slot or a resource header that does not match its file: there is nothing valid to load in those cases.
 
 ## Caches and diagnostics
 
@@ -105,11 +178,11 @@ Created inside the mod folder, skipped by the mod scan because their names start
 
 | Folder | Contents |
 |---|---|
-| `.cache/` | Decompressed templates of shipped resources (`<variant>.tpl`), and per-car data. |
+| `.cache/` | Decompressed templates of shipped resources (`<variant>.tpl`), per-car data, and in `built/` the [build cache](#build-cache). The build cache grows with the number of built items, mostly cars: allow a few hundred MB for a large set. |
 | `.diag/` | Per-asset diagnostic files: `<mod>__<variant>.txt` plus `_before.obj`, `_after.obj`, `_template.obj` when the rewrite produced them. |
 | `.custommusic/` | Built music banks and metadata. See [Custom Music](Custom-Music). |
 
-Deleting a cache folder forces a rebuild.
+Deleting a cache folder forces a rebuild. Players' mod files are not in these folders.
 
 ## Minimal worked example
 
