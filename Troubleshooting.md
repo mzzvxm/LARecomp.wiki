@@ -47,6 +47,7 @@ Error texts shown by the wizard (`src/isoinstaller/larecomp_iso_installer.cpp`):
 | Could not restart the game | Your session stays open if the game cannot relaunch. Choose **Restart Game** to try again. |
 | A command-line value is not kept | By design: values from the command line or environment are never written back (see [Getting Started](Getting-Started#when-the-game-rewrites-larecomptoml)). |
 | Rows of the other renderer are missing | The menu lists only the rows of the renderer running at launch. |
+| The game says "You are not signed in" and YES does nothing; nothing is saved | Update the game: every connected controller now plays as player one (`hid.shared_pads`, on by default). It happened when the controller in your hands was not the first one the system listed: a second controller, or one that a remapping tool lists twice. On an older build, add `[hid]` and `shared_pads = true` to `larecomp.toml` and restart, or press Enter on the keyboard at the title screen. |
 | Crash when clicking a pause-menu row | Update to a build with the menu mouse fix. Older builds could crash when a visible row had no usable menu entry. |
 
 ## Performance
