@@ -61,7 +61,7 @@ image = "preview.png"
 |---|---|
 | `[browser] server mod file rejected: <mod>/<path>` | A server listed a file path the client will not accept. |
 | `[browser] mod download failed: <error>` | The download failed; the old copy stays. |
-| `[browser] could not start the restart helper (<code>)` | The automatic restart could not be set up; restart manually. |
+| `[restart] could not start the game again (error <code>)` | The game could not start itself again. It stays open and says so; close it and open it yourself. |
 | window message `Cannot rename <folder> (<reason>)` | The folder could not be renamed (for example because a file is in use). |
 
 ## Related
