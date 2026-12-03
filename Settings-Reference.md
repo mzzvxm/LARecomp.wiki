@@ -100,7 +100,7 @@ The renderer is not in the menus: the native one is the default, and the hidden 
     - HEADLIGHTS (`mcla_gpu_headlights`) (NATIVE)
     - LOCAL LIGHT SHADOWS (`mcla_gpu_light_shadows`), LOCAL LIGHT SHADOWS RT (`mcla_gpu_rt_lights`) (NATIVE). The first offers OFF, MEDIUM, HIGH or ULTRA. The RT row offers OFF or ON.
     - NEON UNDERGLOW (`mcla_gpu_neon_light`), LIGHT BOUNCE (`mcla_gpu_light_bounce`) (NATIVE). LIGHT BOUNCE reflects light from vehicle lamps, neon, street lamps and decorative lights onto nearby surfaces.
-    - SUNBEAMS (`mcla_gpu_sun_shafts`), LIGHT BEAMS (`mcla_gpu_volumetrics`) (NATIVE). SUNBEAMS offers OFF or levels 1 to 5. LIGHT BEAMS offers OFF, MEDIUM, HIGH or ULTRA.
+    - SUNBEAMS (`mcla_gpu_sun_shafts`), LIGHT BEAMS (`mcla_gpu_volumetrics`), LIGHT BEAM STRENGTH (`mcla_gpu_vol_strength`) (NATIVE). SUNBEAMS offers OFF or levels 1 to 5. LIGHT BEAMS offers OFF, MEDIUM, HIGH or ULTRA. LIGHT BEAM STRENGTH offers levels 1 to 5, with 3 the default.
   - REFLECTIONS (NATIVE)
     - PLANAR REFLECTION DETAIL (`mcla_gpu_reflection_resolution`). GAME, HIGH or ULTRA.
     - SURFACE REFLECTIONS (`mcla_gpu_ssr`), SURFACE REFLECTIONS RT (`mcla_gpu_ssr_rt`). OFF, HIGH or ULTRA. The RT row needs SURFACE REFLECTIONS and ray tracing support. ULTRA reaches farther than HIGH.
