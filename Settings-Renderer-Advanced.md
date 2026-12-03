@@ -7,7 +7,7 @@ Cvars of the two renderer implementations. Most are diagnostics, probes and tuni
 | Plume renderer, `src/gpu` | 500 |
 | Legacy native runtime, `src/native_gfx` | 121 |
 
-The renderer (NATIVE, the Plume renderer, or XENIA) is not chosen in the pause menu or the launcher: it is the SDK's `gpu.driver`, `larecomp` by default, and the XENIA renderer is the hidden compatibility renderer (see [Settings Reference](Settings-Reference#sdk-cvars-referenced-by-this-repository)). `mcla_gpu` and `mcla_native_gfx_nocp`, which chose it in 0.10, are removed and ignored with a note in the log. The graphics API is not chosen in the menu either: the launcher's Troubleshooting section sets it, and `--graphics_backend=auto|d3d12|vulkan` works on the command line. The legacy runtime is no longer offered at all, and the 0.11 build does not contain it (the CMake option `LARECOMP_NATIVE_GFX_LEGACY` is off: it was not ported); a `larecomp.toml` that still selects it shows as XENIA (`src/mc_engine/menus/pause_menu.cpp`). Its cvars are listed because they are still registered, so an old file keeps loading. Rows marked "Debug only." are tagged debug-only; see [Settings Reference](Settings-Reference#debug-menu).
+The renderer (NATIVE, the Plume renderer, or XENIA) is not chosen in the pause menu or the launcher: it is the SDK's `gpu.driver`, `larecomp` by default, and the XENIA renderer is the hidden compatibility renderer (see [Settings Reference](Settings-Reference#sdk-cvars-referenced-by-this-repository)). `mcla_gpu` and `mcla_native_gfx_nocp`, which chose it in 0.10, are removed and ignored with a note in the log. The graphics API is not chosen in the menu either: the launcher's Troubleshooting section sets it, and `--graphics_backend=auto|d3d12|vulkan` works on the command line. The legacy runtime is no longer offered at all, and builds since SDK 0.11 do not contain it (the CMake option `LARECOMP_NATIVE_GFX_LEGACY` is off: it was not ported); a `larecomp.toml` that still selects it shows as XENIA (`src/mc_engine/menus/pause_menu.cpp`). Its cvars are listed because they are still registered, so an old file keeps loading. Rows marked "Debug only." are tagged debug-only; see [Settings Reference](Settings-Reference#debug-menu).
 
 Table columns are described in [Settings Reference](Settings-Reference#how-to-read-the-tables).
 
@@ -610,7 +610,7 @@ Enabled lighting, light beams and surface reflections carry through pause and ph
 
 ## Legacy native runtime (`mcla_native_gfx*`)
 
-Not in the 0.11 game: the CMake option `LARECOMP_NATIVE_GFX_LEGACY` is off, because the runtime was not ported. The rows stay so that an old `larecomp.toml` keeps loading.
+Not in the game since SDK 0.11: the CMake option `LARECOMP_NATIVE_GFX_LEGACY` is off, because the runtime was not ported. The rows stay so that an old `larecomp.toml` keeps loading.
 
 ### `MCLA/NativeGfx` (121)
 
