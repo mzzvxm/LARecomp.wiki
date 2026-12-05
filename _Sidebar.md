@@ -27,6 +27,7 @@
 **Content Modding**
 
 - [Car Mods](Car-Mods)
+- [Car Rigs](Car-Rigs)
 - [Wheel Mods](Wheel-Mods)
 - [Texture Modding](Texture-Modding)
 - [Map Mods](Map-Mods)

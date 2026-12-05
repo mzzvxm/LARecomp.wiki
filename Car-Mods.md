@@ -6,7 +6,7 @@ A car mod does one of three things:
 - **adds** a new vehicle built on a shipped "donor" car ("Adding a car");
 - **adds parts** to a vehicle the game ships, leaving the rest of it as it is ("Adding parts to a shipped car").
 
-Source: `src/mc_engine/modloader/modloader.cpp` (the `vehicles/` scan, `parts.txt` reader, `BuildVehicleMods`, `BuildDonorCar`, `ShipGarageLines`), `src/mc_engine/modloader/rsc5.cpp` (bones, manifest, driver packs) and `src/mc_engine/hooks/mods.cpp`. Read [Mod Loader](Mod-Loader) first for the folder rules and reload behavior.
+Source: `src/mc_engine/modloader/modloader.cpp` (the `vehicles/` scan, `parts.txt` reader, `BuildVehicleMods`, `BuildDonorCar`, `ShipGarageLines`), `src/mc_engine/modloader/rsc5.cpp` (bones, manifest, driver packs) and `src/mc_engine/hooks/mods.cpp`. Read [Mod Loader](Mod-Loader) first for the folder rules and reload behavior. To make parts of the car move or glow, see [Car Rigs](Car-Rigs).
 
 A car is not one asset. A player car ships as many resources (the code comment gives "around a hundred and seventy"), one per part, so a mod states which of its own parts fills which slot. That statement is `parts.txt`.
 

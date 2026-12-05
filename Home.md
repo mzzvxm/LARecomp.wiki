@@ -56,6 +56,7 @@ The [README](https://github.com/mzzvxm/LARecomp#readme) has the project overview
 | Page | Contents |
 |---|---|
 | [Car Mods](Car-Mods) | Replace or add cars, hide the donor's car, add parts to a shipped car, garage lists. |
+| [Car Rigs](Car-Rigs) | Moving parts and light effects on a mod's car, and leaving out some of the game's effects, with data files only. |
 | [Wheel Mods](Wheel-Mods) | Replace or add wheels; how a car finds its wheels. |
 | [Texture Modding](Texture-Modding) | Replace and dump textures; hash naming; formats. |
 | [Map Mods](Map-Mods) | `warps.txt`, `glows.bin`, `lights.bin`, `breakables.bin`. |
