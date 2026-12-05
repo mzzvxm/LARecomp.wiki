@@ -92,7 +92,7 @@ See the full table in [Mod Loader](Mod-Loader#common-failures). Quick checks:
 | Mod not loading | Is it in the folder the loader reads? Only the first of `modloader/`, `mods/`, `models/` is read; the log warns about the others (`<dir>/ is ignored`). |
 | Mod loads nothing, old mod still active | `nothing built, model replacement disabled` removes the old archive; otherwise fix the first `[mods] ... :` error line. |
 | Character stays the original driver | The asset name must match a shipped one. `<mod>/<asset>: not found in xarchive_cache.rpf` means it does not. The game can switch to a variant; a mesh named `all` replaces every character. |
-| Mesh refused as too big | Turn on `model_mods_decimate`, or reduce the mesh yourself. |
+| Mesh refused as too big | A wheel grows by itself up to a limit (see [Wheel Mods](Wheel-Mods#mesh-size-limits)); past it, reduce the mesh. Turning on `model_mods_decimate` welds a mesh down instead, and also stops wheels from growing. |
 | Mod textures wrong on a wheel | Try `model_mods_rim_keep_badge`, and see `model_mods_rim_texture_mode` in [Wheel Mods](Wheel-Mods). |
 | Car skipped | See the table in [Car Mods](Car-Mods#failure-modes). |
 | `already shipped by another mod, skipped` | Two mods ship the same file path. Remove one. |

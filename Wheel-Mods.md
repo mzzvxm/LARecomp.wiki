@@ -67,7 +67,6 @@ Applied automatically, with restart-only cvars to adjust. Full rows in [Settings
 | `model_mods_rim_shade_occlusion` | `true` | Bake the shade lane from occlusion measured on the replacement. |
 | `model_mods_rim_band_profile` | `false` | Carry the template's material bands onto the replacement. |
 | `model_mods_rim_inherit_shade` | `false` | Diagnostic: copy the shipped shading vertex by vertex. |
-| `model_mods_grow` | `false` | Give the wheel buffers of its own instead of welding it down. |
 
 ## Failure modes
 
@@ -80,25 +79,46 @@ Applied automatically, with restart-only cvars to adjust. Full rows in [Settings
 
 ## Mesh size limits
 
-There is no one limit: the mesh is written into the buffers of the template wheel (the shipped wheel being replaced, or the one the `.donor` file names), so the room differs from wheel to wheel.
+A wheel does not have to fit the shipped wheel it replaces. The loader grows it by itself when it needs to; there is no file or setting to add.
 
-The room is the vertex count and the index count of all the template's submeshes, each added up. When the mod brings an image and `model_mods_rim_keep_badge` is on, the submeshes drawn by the shader that samples the wheel's texture are held back and do not count, unless that would leave none. With `model_mods_submeshes` off, only the largest submesh counts.
+1. The mesh is first written into the buffers of the template wheel (the shipped wheel being replaced, or the one the `.donor` file names). A wheel that fits is built into them and nothing is enlarged.
+2. If it does not fit, the loader starts again from the untouched template, gives the wheel a larger physical segment and enlarges its submeshes, the largest first, until the whole mesh fits. Nothing is welded away.
 
-| Settings | A mesh that does not fit |
+The room before growing is the vertex count and the index count of all the template's submeshes, each added up, so it differs from wheel to wheel. When the mod brings an image and `model_mods_rim_keep_badge` is on, the submeshes drawn by the shader that samples the wheel's texture are held back and do not count, unless that would leave none. With `model_mods_submeshes` off, only the largest submesh counts.
+
+### How far a wheel can grow
+
+| Limit | Value |
 |---|---|
-| `model_mods_decimate` off, `model_mods_grow` off (both default) | The wheel is not built and the shipped one stays. |
-| `model_mods_decimate` on | Vertices are merged until the mesh fits. If triangles are still left over when they are dealt to the submeshes, it tries again with four fifths of the vertex target, a limited number of times, and then gives up. |
-| `model_mods_grow` on | The submeshes are enlarged, the largest first, until the mesh fits. One submesh takes at most 65,535 vertices and 65,535 indices (21,845 triangles). What is still too big after that follows the `model_mods_decimate` row that applies. |
+| Vertices of the whole wheel | About 37,400. The wheel's vertex data, 28 bytes a vertex, has to fit one 1 MB block of memory. |
+| Triangles of one submesh | 21,845 (65,535 indices). A bigger mesh is dealt over several submeshes, so the total depends on how many the template has. |
 
-The `model_mods_...` settings named in this section are debug settings: set them in `larecomp.toml` or on the command line, and restart.
+The vertex count is the one after import: a vertex is split wherever the model has a hard edge or a UV seam, so it can be well above what a modelling program shows.
 
-The log lines for a refused wheel, after `[mods] <mod>/rims/<wheel>:`:
+### When a wheel does not grow
 
-- `mesh needs N vertices and M indices, the drawable holds A and B across K submesh(es); decimation is off, so the shipped model is kept`. `A` and `B` are that wheel's room.
-- `mesh does not fit the drawable's submeshes: X of Y triangles left over` (with `and decimation is off` when it is). The totals can fit and this still happen, because a triangle has to go whole into one submesh.
-- `mesh cannot be reduced to N vertices / M indices`.
+| Case | A mesh that does not fit |
+|---|---|
+| `model_mods_decimate` on | Growth is off. Vertices are merged until the mesh fits the template. If triangles are still left over when they are dealt to the submeshes, it tries again with four fifths of the vertex target, a limited number of times, and then gives up. |
+| A wheel with an `.overlay` file beside it | It stays inside the template's buffers. If it does not fit, the shipped wheel is kept. |
+| Tires | They are never grown; a tire that does not fit is welded down. |
 
-Source: `RewriteDrawableGeometry` in `src/mc_engine/modloader/rsc5.cpp`, `BuildRimMods` in `modloader.cpp`.
+`model_mods_grow` has no effect on wheels: it concerns car parts and characters. The `model_mods_...` settings named in this section are debug settings: set them in `larecomp.toml` or on the command line, and restart.
+
+### Log lines
+
+A grown wheel ends its build line with `grown past the donor`:
+
+`[mods] <mod> -> rim <wheel> (N tris in S submesh(es), grown past the donor, ...)`
+
+A wheel that is not built keeps the shipped model and logs the reason after `[mods] <mod>/rims/<wheel>:`:
+
+- `cannot grow: N vertices do not fit one block`. The mesh is over the vertex limit above; reduce it.
+- `mesh does not fit the drawable's submeshes: X of Y triangles left over` (with `and decimation is off` when it is). The submeshes cannot hold all the triangles; reduce the mesh.
+- `mesh needs N vertices and M indices, the drawable holds A and B across K submesh(es); decimation is off, so the shipped model is kept`. A wheel that cannot grow (`.overlay`) is larger than its template.
+- `mesh cannot be reduced to N vertices / M indices`. Only with `model_mods_decimate` on.
+
+Source: `BuildRimMods` and `GrowRimBlocks` in `src/mc_engine/modloader/modloader.cpp`, `RewriteDrawableGeometry` in `rsc5.cpp`.
 
 ## Shipped wheels
 

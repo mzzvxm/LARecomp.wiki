@@ -4,9 +4,6 @@ A car mod can give its car **moving parts**, **light effects** (exhaust flames, 
 
 Source: `src/mc_engine/modloader/features/mod_rig.cpp` (the file, bones, `[effects]`), `mod_rig_rules.h` (expressions, smoothing, posing), `mod_rig_visuals.h` (`[[value]]`, `[[mesh]]`, `[[sprite]]`), `src/gpu/vehicle_fx.h` and `vehicle_fx_pass.cpp` (drawing).
 
-> [!NOTE]
-> Car rigs are new (December 2026) and come with the next update. A build without them ignores the `rigs/` folder.
-
 ## Contents
 
 - [Where the file goes](#where-the-file-goes)
