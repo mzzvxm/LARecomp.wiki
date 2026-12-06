@@ -51,6 +51,33 @@ Wheel mods and car mods do not touch each other's files. A wheel mod changes wha
 
 For four-wheel cars, the garage's WHEELS > DIMENSIONS screen lets you set the wheel tilt for the front, rear or both axles. CAMBER runs from -15 to +5 degrees and is saved with the car. 0 keeps the wheels upright. `garage_camber` enables the row and defaults to on.
 
+## Tires
+
+A mod's `tires/` folder is built like its `rims/`: a mesh, an optional `.donor`, and two sidecars.
+
+```text
+<mod folder>/<mod>/
+  tires/
+    <tire name>.glb
+    <tire name>.donor        optional, one line: the shipped tire to build from
+    <tire name>.stretch      optional, one number 0.3 to 1.0: narrows the tread of the donor tire
+    <tire name>.name         optional, one line: what the garage calls it
+```
+
+- `.stretch` narrows the tread of the donor tire in place, as a fraction of the bead (1.0 leaves it as it is). A value outside 0.3 to 1.0 is refused in the log: `the tread scale must be 0.3 to 1.0`.
+- `.name` is the garage label; without it the label is made from the tire's name.
+- The garage's wheels menu gets a TIRE row. The car stores a 16-bit hash of the tire's name in two bytes its config never used (`CarConfig+0x89E`), not a position in the catalog, so installing or removing another mod does not change which tire a car asks for. A car whose tire is not installed wears the regular one and keeps its choice.
+
+## Keeping the rim catalog's order
+
+A car stores its rim as a position in the catalog, so adding or removing a mod used to change the wheels of saved cars. The order of the first run with mods is kept in `models/rim_order.txt`:
+
+- A rim new to the file goes last.
+- A removed rim keeps its place, so the rims after it keep theirs, and it returns to it when reinstalled. In the middle of the catalog the place is filled with the game's placeholder wheel; at the end the catalog stops before it, and a car that wore it gets its own rim back.
+- Deleting the file renumbers from the lists as they are.
+
+Two mods that ship the same `wheel_models000N.list` do not lose a wheel: only one copy of a list can ship, so what the later copies add is moved to the end of the last list, where it renumbers nothing.
+
 ## Orientation, size and texture
 
 Applied automatically, with restart-only cvars to adjust. Full rows in [Settings Reference](Settings-Reference#mclamods-45).

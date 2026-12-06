@@ -335,6 +335,10 @@ Do not build the file from nothing, or with a converter that writes the texture 
 
 A file can be shipped compressed, as extracted from an archive, or as bare segments behind a 16-byte RSC5 header with the compression bit clear; the loader packs the second kind.
 
+### Listing the pictures
+
+A picture in the archive is not enough: the game reads `resources/ui/textures/streamables.xlist` at boot and finds a garage picture only by a name listed there. The loader appends the name of every `.xtd` the mods ship under `garage/dyntextures/` to the game's own copy of that list, once each (`resources/ui/textures/streamables.xlist: N garage picture(s) of mods listed`). A mod that ships its own `streamables.xlist` is not merged: the pictures are not added and the log warns.
+
 ### Refused pictures
 
 The loader checks every `.xtd` under `resources/ui/textures/garage/dyntextures/` when it builds the mod archives. A faulty one is **left out**: a shipped car then shows the game's own picture (unless a later mod ships a good one), and a new car shows none. The log has an error line, and a pop-up named `MOD FILE REFUSED` comes up when the game starts. It names the mod, each file (four at most, then a count) and the problem, and closes by itself after 15 seconds. It sits on the same side of the screen as the controller notification, at the other end.
@@ -668,6 +672,11 @@ The garage menus read `tune/garage/<car>_Parts.gtun`. Each menu is a section hea
 | variant | The slot index the line selects. It is the variant the game loads, not the number in the name: `skirts_3` with variant `4` loads `skirts4`. |
 
 `garage.<section> = key brand price variant` adds a line to that section (raising its count), or appends the section when the car has none. The text amended is the one a mod already ships under `files/tune/garage/` if there is one, else the car's own from the game's archive, else the donor's (for a new car that ships no list). The log line is `N garage line(s) added to tune/garage/<car>_Parts.gtun`.
+
+Two limits of the game apply, and the loader keeps inside them:
+
+- A part list of more than 10 lines stops the game. The lines a mod ships beyond what the car's section has room for are left out, with the log line `the <section> list holds N lines, M left out`.
+- The save remembers only the first 8 variants of a part. A bought variant past that is not saved, so a `garage.` line with a price at variant 8 or more is warned about; give it price `0`.
 
 ### Names
 
