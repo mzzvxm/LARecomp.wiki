@@ -6,7 +6,7 @@ Counts, from the rows of the tables below (the `REX_SETTING` rows of `src/settin
 
 | Page | Cvars |
 |---|---|
-| Graphics and performance | 90 |
+| Graphics and performance | 91 |
 | Audio | 9 |
 | Input (controller, keyboard, wheel) | 105 |
 | Camera and HUD | 90 |
@@ -15,11 +15,11 @@ Counts, from the rows of the tables below (the `REX_SETTING` rows of `src/settin
 | Mods | 45 |
 | Startup, saves and text | 9 |
 | Debug and diagnostics | 70 |
-| This page, total | 502 |
-| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 619 |
-| All | 1121 |
+| This page, total | 503 |
+| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 622 |
+| All | 1125 |
 
-The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 1121 (1118 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
+The README states "155 settings". The `REX_SETTING` rows and commands found in the source number 1125 (1122 settings and 3 console commands, `gpu_trace_next`, `menu_cam_dump` and `warp`); the README figure is not reproduced here.
 
 ## Basics
 
@@ -339,11 +339,11 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `mcla_fix_neon_pulse_pin` | double | `-1.0` | -1.0 to 1.0 | toml / CLI | Diagnostic (the neon underglow's pulse, for tests): a number from 0 to 1 that every flashing neon shows at every update, whatever the game's clock, so that two runs of a scene show the same underglow (the pulse is a function of the clock, and a picture A/B of the neon's light cannot be judged when it differs by run). Below 0 (the default): the game's own pulse. Live. Debug only. | `src/mc_engine/hooks/neon_pulse.cpp` |
 | `mcla_fast_exit` | bool | `true` | - | debug menu: FIXES > FAST EXIT; toml / CLI | Fix: the game ends its process right after its orderly shutdown (saves, settings and logs written, the renderer and audio stopped), without running the destructors of its global objects. The SDK leaves a game thread that is slow to leave running while the game ends; a thread like that could still use an object the exit had just destroyed, and the game crashed a few milliseconds after it said it was exiting (about once in 1400 exits). On: the process ends at once, with the same exit code. Off: the old end through the C runtime's exit. Whatever this says, a shutdown that gets stuck is ended by a watchdog after 5 seconds without progress (8 seconds while the graphics driver takes the graphics device down, 12 at the most), with exit code 124 (not 0), and the log says `[quit] close watchdog`. Debug only. | `src/larecomp_app.cpp` |
 | `mcla_fix_checkpoint_fade` | bool | `true` | - | debug menu: FIXES > CHECKPOINT SMOKE; toml / CLI | Fix: the smoke of a closed race checkpoint dissipates over about half a second at every frame rate. The game fades it by dt x 25 at every update, which is 0.83 per update on the console's 30 updates a second but 0.42 at 60 FPS and 0.17 at 144 FPS, so above 30 FPS the smoke vanished with the checkpoint. On: the same decay per second as the console at any frame rate. Off: the game's own number at every update. Debug only. | `src/mc_engine/hooks/checkpoint_effect_fade.cpp` |
-| `mcla_skip_gpu_teardown` | bool | `true` | - | debug menu: FIXES > SKIP GPU TEARDOWN; toml / CLI | With FAST EXIT enabled on a normal native-renderer shutdown, let the OS reclaim final GPU objects. The driver still tears them down on device loss or in diagnostics mode. Debug only. | `src/gpu/shutdown_rules.h` |
+| `mcla_skip_gpu_teardown` | bool | `true` | - | debug menu: FIXES > SKIP GPU TEARDOWN; toml / CLI | With FAST EXIT on, a normal shutdown leaves the final GPU objects for the operating system to reclaim. GPU validation, the debug layer, debug builds and device loss still tear them down in full. Read at quit. Turning it off also turns off the D3D12 driver's background work from the next start. Debug only. | `src/gpu/shutdown_rules.h` |
 | `showroom_unlimited` | bool | `true` | - | toml / CLI | The garage's showroom lists every vehicle on sale. Off = the game's own showroom: 70 rows, and a picture for at most 7 vehicles past the game's own. Needs a restart. Debug only. | `src/mc_engine/hooks/showroom.cpp` |
 | `vehicle_records_relocate` | bool | `true` | - | toml / CLI | Keep the parts bought for each car model in a table sized to the roster, so the game takes more than 77 vehicles. Off = the game's own 77-slot table: past 77 vehicles it overwrites other profile data, and a large roster crashes the boot. Needs a restart. Debug only. | `src/mc_engine/hooks/vehicle_records.cpp` |
 
-### `MCLA/Performance` (43)
+### `MCLA/Performance` (44)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -376,6 +376,7 @@ Types, defaults and ranges below are copied from the `REX_SETTING` rows. Where a
 | `race_line_twin_mask` | int32 | `3` | 0 to 3 | toml / CLI | Which path functions take part when race_line_twin is 1 or 2, as bits: 1 sub_8216E408, 2 sub_8216F900. Read at start. Debug only. | `src/settings/generated/settings_performance.h` |
 | `render_wait_mode` | string | `auto` | one of `auto`, `wait`, `spin` | debug menu: PERFORMANCE > RENDER THREAD WAIT; toml / CLI | AUTO and WAIT block the native render thread until work arrives or a present is due. SPIN restores polling for comparison. Applies on the next wait. Debug only. | `src/settings/larecomp_app_settings.h` |
 | `mcla_gpu_vk_present_pacing` | bool | `false` | - | debug menu: PERFORMANCE > VULKAN PRESENT PACING (Windows); toml / CLI | For compositor timing comparisons on Windows with NVIDIA Vulkan, caps presentation in windowed and borderless modes at the display refresh rate or 120 FPS, whichever is lower. Uses 60 FPS if refresh is unknown. Lower frame limits still apply. Live within one second. Debug only. | `src/settings/larecomp_app_settings.h` |
+| `mcla_performance_card_log` | bool | `false` | - | toml / CLI | Writes the F3 PERFORMANCE card's samples to the log once a second while the card is open, for comparisons. Live. Debug only. | `src/mc_engine/ui/debug_overlay.cpp` |
 | `mcla_gpu_cross_adapter_present` | bool | `true` | - | debug menu: PERFORMANCE > CROSS-ADAPTER PRESENT FIX (Windows); toml / CLI | On Windows, can skip a busy display update when the monitor and game use different GPUs. Applies live when VSync, present wait and frame generation are off. Debug only. | `src/settings/larecomp_app_settings.h` |
 | `mcla_test_d3d12_latency_one` | bool | `false` | - | CLI | Test a Direct3D 12 frame queue of one with frame generation off. Requires the debug menu. Read at startup. Debug only. | `src/settings/larecomp_app_settings.h` |
 | `thread_qos` | int32 | `0` | -1 to 2 | toml / CLI | Windows 10 1709 or later. 0 = off (default). 1 = requests HighQoS for the game process (execution speed throttling off) while its window has focus. Windows manages process throttling again when focus is lost and always chooses which cores run the threads. 2 = also requests HighQoS for the render thread, audio threads and frame generation pacer for the whole session. On hybrid CPUs, level 2 selects Pro Audio when audio_mixer_priority is automatic (-1). An explicit audio_mixer_priority overrides the Pro Audio choice. -1 = automatic (level 1). The log's [qos] lines say what was applied. Takes effect at the next start. See perf/HYBRID-QOS.md. Debug only. | `src/settings/generated/settings_performance.h` |
