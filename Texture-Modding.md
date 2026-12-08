@@ -1,6 +1,6 @@
 # Texture Modding
 
-Replace or dump game textures. This page covers the Plume renderer's texture mods (`src/gpu/texture_mods.*`, `src/gpu/textures.cpp`) and the dump helper (`src/mc_engine/texture_dump.*`). Model textures (images inside a mesh mod) are a different path; see [Mod Loader](Mod-Loader).
+Replace or dump game textures. This page covers the Plume renderer's texture mods (`src/gpu/texture_mods.*`, `src/gpu/textures.cpp`) and the dump helper (`src/mc_engine/core/texture_dump.*`). Model textures (images inside a mesh mod) are a different path; see [Mod Loader](Mod-Loader).
 
 Texture mods need the NATIVE renderer (the Plume renderer). The pause menu row TEXTURE MODS is shown only for it (`NativeOnly` in `src/mc_engine/menus/pause_menu.cpp`).
 

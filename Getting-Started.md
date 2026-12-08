@@ -76,7 +76,7 @@ The machine report includes per-API ray tracing and Ray Regeneration facts for D
 
 Most settings are cvars. A cvar can be set three ways:
 
-- In the pause menu: Options, then the Settings tab. Rows are listed in [Settings Reference](Settings-Reference).
+- In the pause menu: Options, then the Settings tab. Rows are listed in [Settings Reference](Settings-Reference). On the PAUSE tab, QUIT GAME follows SAVE GAME and opens the same Yes/No confirmation as QUIT on the SETTINGS tab.
 - On the command line as `--name=value`.
 - In `larecomp.toml` beside the executable.
 
