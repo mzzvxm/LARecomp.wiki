@@ -7,13 +7,15 @@ An in-game window (F5, `bind_mod_browser`) for the mods installed in the mod fol
 | Action | How it works |
 |---|---|
 | List installed mods | Every folder in the mod folder that the mod loader would treat as a mod, plus disabled and backup copies. Shows each mod's size, file count and its `mod.toml` information. |
-| Switch a mod off or on | Renames its folder. Off adds the prefix `.disabled_`; on removes it. A folder starting with `.` is skipped by the mod loader, so the mod stops loading. |
+| Switch a mod off or on | Moves its folder without replacing an existing destination. Off adds the prefix `.disabled_`; on removes it. A folder starting with `.` is skipped by the mod loader, so the mod stops loading. |
 | Clear old copies | Removes `.old_<mod>_<time>` backup folders that the browsers keep. |
 | Update a mod | Installs a newer version a server offers. |
 | Install a mod | Downloads a mod a server offers into the mod folder. |
 | Restart | Changes take a restart; the window restarts the game with the same command line. |
 
-Downloads go to `.download_<mod>/` first. Only when every file has arrived and matched its hash does the old folder move aside as `.old_<mod>_<time>` and the new one take the mod's name. File hashes use FNV-1a 64-bit. What the client takes from a server is in [What the client accepts](#what-the-client-accepts).
+Downloads go to `.download_<mod>/` first. Only when every file has arrived and matched its hash does the old folder move aside as `.old_<mod>_<time>` and the new one take the mod's name. If publishing an update fails after moving the old mod aside, the browser tries to restore it. Pending restores are retried at startup and when Installed Mods is scanned. If a restore is blocked, Installed Mods can offer **Restore** or **Delete** on the old copy; fix the cause and retry, or delete the backup if you no longer need it. File hashes use FNV-1a 64-bit. What the client takes from a server is in [What the client accepts](#what-the-client-accepts).
+
+Installed Mods keeps readable entries when a scan is partial and reports unreadable folders or files; a folder's size can say **partial scan**. Use **Refresh** to scan again.
 
 A server's mod list is fetched over the relay's HTTP service. A mod is installed, missing or outdated; versions are compared as dotted numbers piece by piece (`1.10` is newer than `1.9`), and non-numeric parts compare as text.
 
@@ -60,9 +62,9 @@ image = "preview.png"
 | Message | Meaning |
 |---|---|
 | `[browser] server mod file rejected: <mod>/<path>` | A server listed a file path the client will not accept. |
-| `[browser] mod download failed: <error>` | The download failed; the old copy stays. |
+| `[browser] mod download failed: <error>` | The download or update failed; read the error for any restore problem. |
 | `[restart] could not start the game again (error <code>)` | The game could not start itself again. It stays open and says so; close it and open it yourself. |
-| window message `Cannot rename <folder> (<reason>)` | The folder could not be renamed (for example because a file is in use). |
+| window message `Cannot rename <folder> (<reason>)` or `Safe rename is unavailable ...` | The folder could not be moved safely. Check the reason and retry. |
 
 ## Related
 

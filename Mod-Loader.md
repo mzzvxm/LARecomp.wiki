@@ -97,7 +97,7 @@ The number of archives the game can mount is limited. The loader's comments reco
 | Meshes, cars, wheels, raw files, music | Restart. Read at launch; meshes, cars and wheels come from the [build cache](#build-cache) while their inputs are unchanged. Unchanged archives are not rewritten. |
 | Texture replacements | Live. `texture_reload` or the TEXTURE MODS menu row. |
 | `menu_cameras.txt` | Re-read when its modification time changes. See [Menu Cameras](Menu-Cameras). |
-| Mod browser changes | The browser restarts the game itself. |
+| Mod browser changes | The browser offers **Restart now**; changes load on the next start. |
 | `glows.bin`, `lights.bin`, `breakables.bin`, `warps.txt` | Read once on first use; restart to change. |
 
 ## Build cache

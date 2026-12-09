@@ -78,15 +78,7 @@ F2, F4, F9, F10 and F11 still work. Move the pointer off the dock if it has capt
 
 ## Your first shot
 
-1. Load a save, get onto the road in free roam and open the panel. Create a plain text file named `first-shot.scene` in the game's `scenes` folder. Create the folder if needed. Use this text for a 12-second scene with a clear road.
-
-   ```text
-   scene first-shot fps 60 step 1/60
-   world traffic off peds off parked off police off
-   end 12
-   ```
-
-   Move the pointer off the dock and press **F4**. Search for `mcla_scene`, type `first-shot` into its value and press **Enter**. Close the settings panel.
+1. Load a save, get onto the road in free roam and open the panel. Under **NEW SCENE**, enter `first-shot` and set **END (SECONDS)** to 12, then click **CREATE**. If a scene is already open, click **NEW SCENE** first. A taken name shows **NAME TAKEN**; choose another. Names use 1 to 64 ASCII letters, digits, hyphens or underscores, excluding reserved device names. The new file goes in `scenes` under the working folder. If the message says the write root does not include it, set `mcla_director_root` to include that folder. The scene starts after the free camera takes over; if that takes more than ten seconds, it starts with the current camera and shows a notice.
 
 2. Click the start of the timeline ruler to hold the playhead at 0. If the scene already ended, click **RESTART** first. On **CAMERA**, click **FREE**. Fly to frame your opening view, then click **ADD KEY HERE** or press **K**. Click the ruler around 6 seconds, fly to frame the next view, and add a second key.
 3. Click **SCENE** on the **CAMERA** tab to see the keyed camera. Drag along the ruler to scrub, or move the playhead to the start and click **PLAY**. Drag a key to change its time. Right-click a camera key to set **EASE**, which controls how the move starting at that key speeds up or slows down.
@@ -100,6 +92,12 @@ F2, F4, F9, F10 and F11 still work. Move the pointer off the dock if it has capt
 On the native renderer, open **WORLD** and choose a **PRESET**. **SET NOW** previews it until the next preset key, a seek or scene unload. **ADD PRESET KEY** saves the choice at the playhead. Set **ON-SCREEN PRESET LABEL** and click **ADD LABEL KEY** to save its visibility at the playhead. Unloading the scene restores your graphics settings.
 
 Wait for **ACTIVE PRESET** to finish **WARMING** before filming. ENHANCED RT needs ray tracing support. In developer builds, **Ctrl+F1** cycles the available named presets. Rebind it with `ui.bind.mcla_director_preset`. For separate takes of the same shot in each preset, see the [Director protocol](https://github.com/mzzvxm/LARecomp/blob/main/documentation/DIRECTOR-PROTOCOL.md#graphics-presets).
+
+## Stock player vehicle and stills
+
+While driving in unpaused free roam, use `cars.list catalogue=true` to find stock vehicle names, then enter `car.player_model model=<name>` on the **AGENT** tab. Add `paint=<number>` for a paint seed from 0 to 9999. Use `car.player_model restore=true` to restore the original garage car; ending the scene also restores it.
+
+For `shot.schedule`, give each still a time that rounds to a different millisecond and falls on a different update of the scene's fixed step. The command refuses a collision before scheduling any stills.
 
 ## Scene and take files
 

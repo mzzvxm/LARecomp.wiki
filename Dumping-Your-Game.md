@@ -92,7 +92,7 @@ A "Games on Demand" container or a game installed to the console's hard drive fr
 
 ## Installing
 
-**From an ISO:** start LARecomp. When it finds no game data it opens the install wizard. Select the ISO and an install folder. For an unattended install, set the `LARECOMP_INSTALL_ISO` environment variable to the ISO's path.
+**From an ISO:** start LARecomp. When it finds no game data it opens the install wizard. Select the ISO and an install folder. If extraction fails, the wizard shows the error and lets you select an ISO again; an existing destination file is kept if its replacement fails. For an unattended install, set the `LARECOMP_INSTALL_ISO` environment variable to the ISO's path.
 
 **From a folder:** name it `MCLA_Game_Files` and put it beside the executable, or start with `--game_data_root=<folder>`, or set the `MCLA_GAME_DATA` environment variable. The full lookup order is in [Getting Started](Getting-Started#game-data-folder).
 

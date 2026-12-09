@@ -37,7 +37,7 @@ Several dialogs can appear before the game starts. Each is skipped when it has n
 |---|---|---|---|
 | ISO install wizard | No valid game data folder was found. Validates that the ISO is an Xbox 360 image whose `default.xex` carries the expected title, then installs into the game data folder. | `LARECOMP_INSTALL_ISO` environment variable runs an unattended install. | `src/isoinstaller/larecomp_iso_installer.cpp` |
 | Save import wizard | No usable `mc4.sav` exists in the content store yet. Imports a save from Xenia (`mc4.sav`, copied as is) or RPCS3 (`RAGE.SAV`, build tag patched). | `skip_save_import` cvar. Skipping is not an error; the game creates a new save. | `src/saveporter/larecomp_save_porter.cpp` |
-| Save picker | Opens at each start by default, even when there is one save. Choose an existing save, start a new one or tick Always use this save. The footer shows the licence and LARecomp credits. | Always use this save sets `profile_auto_select` with `user_name`. Hold Shift at startup to open the picker for one run. | `src/profile/larecomp_profile_picker.cpp` |
+| Save picker | Opens at each start by default, even when there is one save. Choose an existing save, start a new one or tick Always use this save. The footer shows the licence, LARecomp credits and build identity. | Always use this save sets `profile_auto_select` with `user_name`. Hold Shift at startup to open the picker for one run. | `src/profile/larecomp_profile_picker.cpp` |
 
 The ISO install wizard and the other dialogs are ImGui windows drawn before the runtime exists.
 

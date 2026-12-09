@@ -30,7 +30,7 @@ Error texts shown by the wizard (`src/isoinstaller/larecomp_iso_installer.cpp`):
 | `The selected ISO is not MCLA: CE. Found Title ID: <id>` | Wrong game. |
 | `Title ID could not be found in the ISO's default.xex.` / `default.xex is not a valid Xbox 360 executable (Missing XEX2 magic).` / `Failed to read default.xex header.` | The executable in the image could not be validated. |
 | `Unable to create the game directory: ...` / `Unable to create an install subdirectory: ...` / `Unable to create <path>.` / `Failed to write <path>.` | Target is not writable or has no space. |
-| `Failed to read <path> from the ISO.` | Read error in the image. |
+| `Could not extract <path>: Failed to read from the ISO.` | Read error in the image. Check the image and select it again. |
 | `The ISO contains an unsafe file path.` | The image holds a path outside the install folder; the install refuses it. |
 | `The ISO directory tree is unexpectedly large.` / `Failed to read an ISO directory entry.` / `...name.` / `The ISO contains an invalid directory entry name.` | Image structure problems. |
 | `Installation completed, but game files are missing from the install directory (see the log for which).` | Check the log. |
@@ -49,6 +49,8 @@ Error texts shown by the wizard (`src/isoinstaller/larecomp_iso_installer.cpp`):
 | Rows of the other renderer are missing | The menu lists only the rows of the renderer running at launch. |
 | The game says "You are not signed in" and YES does nothing; nothing is saved | Update the game: every connected controller now plays as player one (`hid.shared_pads`, on by default). It happened when the controller in your hands was not the first one the system listed: a second controller, or one that a remapping tool lists twice. On an older build, add `[hid]` and `shared_pads = true` to `larecomp.toml` and restart, or press Enter on the keyboard at the title screen. |
 | Crash when clicking a pause-menu row | Update to a build with the menu mouse fix. Older builds could crash when a visible row had no usable menu entry. |
+
+On Windows, if the log says `[devwatch] ... Windows could not list HID interfaces`, the game keeps known controllers and retries the list automatically.
 
 ## Performance
 
