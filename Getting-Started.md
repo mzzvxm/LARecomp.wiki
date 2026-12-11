@@ -8,8 +8,8 @@ From the README:
 
 | Item | Requirement |
 |---|---|
-| SDK | ReXGlue SDK 0.13.0 (LAR-RXSDK, branch LARecomp). A prebuilt SDK needs nothing more; building the SDK from source needs a Vulkan SDK 1.4.313 or newer. |
-| Build tools | CMake 3.25 or newer, Clang 20.1.8 (LLVM or Visual Studio), Ninja. MSVC does not build the project. |
+| SDK | ReXGlue SDK 0.14.0 (LAR-RXSDK, branch LARecomp). A prebuilt SDK needs nothing more; building the SDK from source needs a Vulkan SDK 1.4.313 or newer. |
+| Build tools | CMake 3.25 or newer, Clang 23.1.7 (LLVM or Visual Studio), Ninja. MSVC does not build the project. |
 | Game data | Your own copy of the game. The repository ships none. |
 | Platform | Windows x86-64 is the target; Linux x86-64 and the Steam Deck run through Vulkan. `LARECOMP_GPU` (the Plume renderer) defaults to ON (`CMakeLists.txt`). |
 | Linux and the Steam Deck | A Vulkan driver. A driver without `VK_KHR_sampler_mirror_clamp_to_edge` (Vulkan 1.2's `samplerMirrorClampToEdge`) still runs: the game's mirror-clamp texture modes are made as mirrored repeat and the log says so (`[gpu] sampler: this device cannot make mirror-once addressing ...`). A game installed with the LARecomp launcher is built with the launcher's build kit, which brings its own C++ library (libc++), so it needs no particular libstdc++. A build made with the system's compiler (by hand, or by the launcher where its kit cannot start) links the system's libstdc++, which must be version 13 or newer (SteamOS 3.5+, Ubuntu 24.04+, Fedora 39+, Arch kept up to date; the README's "Linux and the Steam Deck" lists them): an older system refuses to start and the terminal shows a `GLIBCXX_3.4.31 not found` line. The game needs no GTK: where it asks for a file (the ISO of the first-run setup, a save to import) it opens the system's file chooser (the desktop portal, or zenity) and, on a system that has neither, shows a box to type the path in. Online play is not available on Linux yet. |
