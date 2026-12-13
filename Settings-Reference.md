@@ -71,6 +71,7 @@ The renderer is not in the menus: the native one is the default, and the hidden 
     - RESOLUTION (`resolution`)
     - ASPECT RATIO (`aspect_ratio`) (NATIVE). FIT WINDOW, 16X9, 16X10, 21X9 or 32X9.
     - HDR (NATIVE), a page with HDR (`mcla_gpu_hdr`), PAPER WHITE (`mcla_gpu_hdr_paper_white_nits`), PEAK BRIGHTNESS (`mcla_gpu_hdr_peak_nits`), HIGHLIGHTS (`mcla_gpu_hdr_highlights`) and TEST PATTERN (`mcla_gpu_hdr_test_pattern`).
+    - TONE MAPPING (`mcla_gpu_tone_mapper`) (NATIVE). GAME (the original curve, the default), GT7, ACES or AGX.
     - DISPLAY GAMMA (`display_gamma`)
     - FPS LIMIT (`fps_limit`)
     - MSAA (`mcla_gpu_msaa` on NATIVE, `disable_msaa` on XENIA)
