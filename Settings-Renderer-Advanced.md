@@ -101,7 +101,7 @@ LIGHT BEAMS makes street lamps and headlights light the air. It offers OFF, MEDI
 
 Enabled lighting, light beams and surface reflections carry through pause and photo mode. City RT ambient occlusion and bounce light can run in those views when their data is ready. The garage can show indoor lighting, light beams and floor reflections.
 
-### `MCLA/GPU` (508)
+### `MCLA/GPU` (527)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -614,6 +614,24 @@ Enabled lighting, light beams and surface reflections carry through pause and ph
 | `precache_pipelines_threads` | int32 | `0` | 0 to 16 | toml / CLI | With precache_pipelines: how many threads compile the pipelines. 0 uses every processor but one. A lower number leaves the PC more usable meanwhile, and the preparation takes longer. Needs a restart. Debug only. | `src/bootprogress/larecomp_pipeline_build.cpp` |
 | `shader_pack_dir` | string | `""` | - | toml / CLI | The folder the shader packs (mcla_shaders.v8.pack and mcla_shaders_variants.v3.pack) are read from and built into. Empty: the cache/shaders folder next to the program or, where that folder cannot be written to, larecomp/cache/shaders in the local application data folder; a pack left in the program's assets folder by an older install is still used when there is none in that folder. When this is set, only this folder is used. Needs a restart. Debug only. | `src/gpu/shaders.cpp` |
 | `shader_pack_threads` | int32 | `0` | 0 to 64 | toml / CLI | How many threads build the shader packs from your game files on the first start. 0 chooses by itself from the processor's cores and the free memory. A lower number leaves the PC more usable during the build, which then takes longer. Needs a restart. Debug only. | `src/bootprogress/larecomp_shader_build.cpp` |
+| `mcla_gpu_contact_bend_thickness` | double | `0.005` | 0.0001 to 0.1 | toml / CLI | Diagnostic: assumed depth thickness of a contact shadow caster. Live. Debug only. | `src/gpu/ao.cpp` |
+| `mcla_gpu_contact_bend_threshold` | double | `0.02` | 0.001 to 1.0 | toml / CLI | Diagnostic: depth difference used to detect contact shadow edges. Live. Debug only. | `src/gpu/ao.cpp` |
+| `mcla_gpu_contact_bend_contrast` | double | `4.0` | 1.0 to 16.0 | toml / CLI | Diagnostic: contact shadow contrast. Live. Debug only. | `src/gpu/ao.cpp` |
+| `mcla_gpu_contact_bend_ignore_edges` | bool | `true` | - | toml / CLI | Diagnostic: omit detected depth edges from contact shadow casting. Live. Debug only. | `src/gpu/ao.cpp` |
+| `mcla_gpu_contact_bend_offset` | bool | `false` | - | toml / CLI | Diagnostic: offset contact shadow samples to the shared ray. Live. Debug only. | `src/gpu/ao.cpp` |
+| `mcla_gpu_contact_bend_precision` | bool | `false` | - | toml / CLI | Diagnostic: offset contact shadow samples for limited depth precision. Live. Debug only. | `src/gpu/ao.cpp` |
+| `mcla_gpu_contact_bend_view` | int32 | `0` | 0 to 2 | toml / CLI | Diagnostic: contact shadow view, 0 off, 1 depth edges, 2 wave index. Live. Debug only. | `src/gpu/ao.cpp` |
+| `mcla_gpu_contact_shadows_legacy` | bool | `false` | - | toml / CLI | Diagnostic: compare the previous contact shadow march with Bend's screen-space shadows. Live. Debug only. | `src/gpu/ao.cpp` |
+| `mcla_gpu_city_rt_distance_view` | bool | `false` | - | toml / CLI | Debug: replace city sun visibility with the nearest accepted hit along the centre of the sun disc. In the contact shadows' view 7, black is untraced, white is a miss, and grey encodes 0 to 8 metres. Live. Debug only. | `src/gpu/city_rt_shadow.cpp` |
+| `mcla_gpu_city_rt_fixed_selection` | bool | `true` | - | toml / CLI | Use fixed city ray tracing build limits and charge sectors by their triangle count. Changing this refills the city streaming ring. Live. Debug only. | `src/gpu/city_rt_scene.cpp` |
+| `mcla_gpu_gbuffer_texture_rows` | int32 | `1` | 0 to 3 | toml / CLI | Diagnostic (G-buffer, PBR level 2): which per-texture material rows change what the G-buffer's draws carry. 1: the compiled-in table (our classification of the game's textures, tools/gbuffer_materials), then the files (the generated table beside the shader pack, the mods folder's gbuffer_texture_materials.txt, MCLA_GBUFFER_TEXTURE_MATERIALS). 0: no row at all, every draw has its shader family's own material (the A/B switch, and what a census run sees). 2: the compiled-in table only. 3: the files only. Live: the next frame reads the rows again. Debug only. | `src/gpu/gbuffer_materials.cpp` |
+| `mcla_gpu_headlight_vehicle_response` | bool | `true` | - | toml / CLI | Use the calibrated deferred headlight response on vehicle finishes. Off uses full beam strength on those finishes. Live. Debug only. | `src/gpu/local_lights.cpp` |
+| `mcla_gpu_pipeline_trace` | bool | `false` | - | toml / CLI | Log the queue and build times of pipelines requested by draws while they are pending. Takes effect on restart. Needs a restart. Debug only. | `src/gpu/pipelines.cpp` |
+| `mcla_gpu_ui_sharp_background` | bool | `true` | - | toml / CLI | Draw with the original UI shader when its pipeline is ready while the sharper one builds. Live. Debug only. | `src/gpu/scene.cpp` |
+| `mcla_gpu_metal_frame_log` | bool | `false` | - | toml / CLI | Log Metal frame, presentation and shader creation timings. Read when the renderer starts. Needs a restart. Debug only. | `src/gpu/device.cpp` |
+| `mcla_gpu_pass_timing_frames` | int32 | `3600` | 60 to 3600 | toml / CLI | Presented frames in each pass timing window: with mcla_gpu_pass_timing on, one summary line every this many frames. Shorter windows make timing runs on a slow GPU shorter. Debug only. | `src/gpu/renderer.cpp` |
+| `mcla_gpu_online_view_legacy` | bool | `false` | - | toml / CLI | Classify four-sample online driving as a menu world for comparison. Live. Debug only. | `src/gpu/scene.cpp` |
+| `mcla_gpu_metalfx_mode` | string | `"native_aa"` | - | toml / CLI | MetalFX quality mode: native_aa, quality, balanced, performance or ultra_performance. Live. | `src/gpu/temporal_backend.cpp` |
 
 ## Legacy native runtime (`mcla_native_gfx*`)
 
