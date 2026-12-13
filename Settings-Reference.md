@@ -180,6 +180,7 @@ The renderer is not in the menus: the native one is the default, and the hidden 
 - EXTRAS
   - CUTSCENES
     - CUTSCENE (`cutscene_replay`)
+  - DETAILED LOGS (`detailed_logs`)
   - TEXTURE MODS (`texture_mods`) (NATIVE)
   - EXTRA VINYL LAYERS (`extra_vinyl_layers`)
   - NO 8 PLAYER LIMITS (`net_lift_big_session_limits`)
@@ -939,10 +940,11 @@ Types, defaults, ranges and help text come from the settings declarations.
 | `fxc_probe` | bool | `false` | - | toml / CLI | Write the bytes of the two static rage streams' buffer (the effect loader's, at 0x82860C18 and 0x82860C40) to fxc_probe_&lt;n&gt;_&lt;stream&gt;_&lt;count&gt;.bin in the working directory, once per distinct content, for the first two hundred. Compares what the effect (.fxc) parser is handed on two platforms: the same file should give the same bytes. Observer only; off by default. Debug only. | `src/mc_engine/hooks/diagnostics.cpp` |
 | `input_probe` | bool | `false` | - | toml / CLI | Log what the SDK's input system hands the game for users 0 to 3 whenever it changes: the status, the packet number, the buttons and the sticks. Off by default. Polling it pumps the same input path the game uses, so it can only make a pad look better, never worse; if a pad shows nothing here, the game gets nothing either. Needs a restart. Debug only. | `src/mc_engine/hooks/diagnostics.cpp` |
 
-### `MCLA/Diagnostics` (10)
+### `MCLA/Diagnostics` (11)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
+| `detailed_logs` | bool | `false` | - | menu: EXTRAS > DETAILED LOGS; launcher: Troubleshooting > LOGGING; toml / CLI | Writes more detail to the log file for bug reports. Leave off unless someone asks for it. | `src/larecomp_app.cpp` |
 | `tune_field_probe` | bool | `false` | - | toml / CLI | Log every tune field name as it registers. Debug only. | `src/mc_engine/hooks/diagnostics.cpp` |
 | `mcla_guest_timing` | bool | `false` | - | debug menu: LOGGING > GUEST TIMING; toml / CLI | Log mean and p95 elapsed time per frame for game updates, graphics submission and recomp hooks. Live. Debug only. | `src/settings/generated/settings_diagnostics.h` |
 | `photo_ui_trace` | bool | `false` | - | debug menu: LOGGING > PHOTO UI TRACE; toml / CLI | Log the UI statechart while the photo album scene is up (photo mode, the album, the Rate My Ride snapshots): events posted and dispatched, delayed events, the UI.* and photoAlbum.* commands with the states they touch, and the paced movies' frame counts every 10 seconds. Silent everywhere else. Debug only. | `src/mc_engine/hooks/photo_album.cpp` |
