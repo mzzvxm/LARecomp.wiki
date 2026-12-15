@@ -7,7 +7,7 @@ Terms as this project uses them. Each entry names where the meaning is stated.
 | MCLA | Midnight Club: Los Angeles (Complete Edition), the game. Also the prefix of many cvars, environment variables and log tags. | README |
 | LARecomp | This project: a static recompilation of MCLA for Windows x86-64. | README |
 | Static recompilation | Translating the Xbox 360 PowerPC code in `default.xex` into native C++ at build time. No emulator or interpreter runs the game code. | README |
-| ReXGlue SDK | The toolkit and runtime LARecomp is built on (file I/O, GPU commands, audio, threading). Version 0.14.0 per the README (LAR-RXSDK, branch LARecomp); the runtime is a set of DLLs (modules) that the program loads at start. | README |
+| ReXGlue SDK | The toolkit and runtime LARecomp is built on (file I/O, GPU commands, audio, threading). Version 0.15.0 per the README (LAR-RXSDK, branch LARecomp); the runtime is a set of DLLs (modules) that the program loads at start. | README |
 | Guest, host | Guest is the recompiled game and its memory; host is the PC process around it. | `src/larecomp_guest.h` and hook comments |
 | `default.xex` | The game's executable. Must be in the game data folder. | `src/larecomp_app.cpp` |
 | Game data folder (`game_data_root`) | Folder holding `default.xex` and the `xarchive_*.rpf` archives. | [Getting Started](Getting-Started) |

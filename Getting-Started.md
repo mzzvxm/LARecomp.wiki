@@ -8,7 +8,7 @@ From the README:
 
 | Item | Requirement |
 |---|---|
-| SDK | ReXGlue SDK 0.14.0 (LAR-RXSDK, branch LARecomp). A prebuilt SDK needs nothing more; building the SDK from source needs a Vulkan SDK 1.4.313 or newer. |
+| SDK | ReXGlue SDK 0.15.0 (LAR-RXSDK, branch LARecomp). A prebuilt SDK needs nothing more; building the SDK from source needs a Vulkan SDK 1.4.313 or newer. |
 | Build tools | CMake 3.25 or newer, Clang 23.1.7 (LLVM or Visual Studio), Ninja. MSVC does not build the project. |
 | Game data | Your own copy of the game. The repository ships none. |
 | Platform | Windows x86-64 is the target; Linux x86-64 and the Steam Deck run through Vulkan. `LARECOMP_GPU` (the Plume renderer) defaults to ON (`CMakeLists.txt`). |
