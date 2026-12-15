@@ -210,7 +210,7 @@ A saved preset takes precedence. A Preview 2 configuration with saved graphics e
 
 A tester's menu, hidden from players. Unlock it with `--debug_menu` on the command line, `REX_DEBUG_MENU=1` in the environment, or `debug_menu = true` in `larecomp.toml` (written by hand; the game never writes it). The command line wins over the environment and the environment over the file, so `--debug_menu=false` locks it again for one run. The answer is fixed at start-up: a running game cannot unlock itself. Pages include FIXES (the fixes of the game's code), PICTURE FIXES (the fixes of the Plume renderer's picture; listed only while the Plume renderer runs), RENDERER FIXES (Plume), LIGHTING FIXES (Plume), PERFORMANCE, RENDERING, CAMERA, TOOLS, LOGGING, INFO (`src/mc_engine/menus/debug_menu_pages.cpp`). A page holds at most 24 rows.
 
-LIGHTING FIXES holds comparison switches for sun shadows, bounce light and atmosphere. RENDERER FIXES holds SHARP UI, SHARP MINIMAP and RT DENOISE V2.
+LIGHTING FIXES holds comparison switches for sun shadows, ambient occlusion, bounce light and atmosphere. RENDERER FIXES holds SHARP UI, SHARP MINIMAP and RT DENOISE V2.
 
 A setting tagged debug-only (the Effect column ends in "Debug only.") changed while the game runs, from the DEBUG menu, the F4 panel or the console, lasts for that session and is never written to `larecomp.toml`; a line you wrote in the file by hand keeps its value. The settings that differ from their default are listed in the log at every start, with where each value came from. REAL FRAME DELTA, for one, is a DEBUG row (FIXES), not a normal menu row.
 
