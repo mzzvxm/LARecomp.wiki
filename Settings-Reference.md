@@ -16,8 +16,8 @@ The counts include settings and console commands across the two reference pages.
 | Startup, saves and text | 9 |
 | Debug and diagnostics | 74 |
 | This page, total | 511 |
-| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 628 |
-| All | 1139 |
+| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 630 |
+| All | 1141 |
 
 ## Basics
 
