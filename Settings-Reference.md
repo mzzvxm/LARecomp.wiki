@@ -12,12 +12,12 @@ The counts include settings and console commands across the two reference pages.
 | Camera and HUD | 90 |
 | Gameplay and world | 61 |
 | Online | 23 |
-| Mods | 47 |
+| Mods | 48 |
 | Startup, saves and text | 9 |
-| Debug and diagnostics | 73 |
-| This page, total | 509 |
+| Debug and diagnostics | 74 |
+| This page, total | 511 |
 | [Settings Renderer Advanced](Settings-Renderer-Advanced) | 628 |
-| All | 1137 |
+| All | 1139 |
 
 ## Basics
 
@@ -808,7 +808,7 @@ Types, defaults, ranges and help text come from the settings declarations.
 | `rmr_server` | string | `""` | - | toml / CLI | Rate My Ride server as host[:port], used only while online is on. Empty = the online relay host (mcla_online_server) when online is enabled, otherwise a local store shared by the profiles on this PC. "local" forces the local store. | `src/mc_engine/online/rate_my_ride/rmr_client.cpp` |
 | `rmr_server_port` | int32 | `31002` | - | toml / CLI | TCP port of the Rate My Ride server when it runs on the relay host (default 31002). A port typed into rmr_server overrides it. | `src/mc_engine/online/rate_my_ride/rmr_client.cpp` |
 | `rmr_diag` | bool | `false` | - | debug menu: LOGGING > RMR DIAG; toml / CLI | Log every Rate My Ride request and record in detail. Debug only. | `src/mc_engine/online/rate_my_ride/rmr_client.cpp` |
-| `online_master_server` | string | `26.24.254.19:31003` | - | toml / CLI | Server list for the server browser (F6): host or host:port of a larecomp_master_server (port 31003 if omitted). Blank (empty or only spaces) = no list: only server_browser_servers and the current server. Deleting the setting brings the default back. | `src/mc_engine/online/server_browser/browser_query.cpp` |
+| `online_master_server` | string | `62.83.162.74:31003` | - | toml / CLI | Server list for the server browser (F6): host or host:port of a larecomp_master_server (port 31003 if omitted). Blank (empty or only spaces) = no list: only server_browser_servers and the current server. Deleting the setting brings the default back. | `src/mc_engine/online/server_browser/browser_query.cpp` |
 | `server_browser_servers` | string | `""` | - | toml / CLI | Your own servers for the server browser, comma-separated host:port. | `src/mc_engine/online/server_browser/browser_ui.cpp` |
 | `server_browser_show_icons` | bool | `true` | - | toml / CLI | Server browser: show each server's icon. | `src/mc_engine/online/server_browser/browser_ui.cpp` |
 | `server_browser_pending` | string | `""` | - | toml / CLI | Set by the server browser when a room needs another server: the room to offer right after the restart (address\|vip\|label). Cleared once used. Debug only. | `src/mc_engine/online/server_browser/browser_ui.cpp` |
@@ -836,7 +836,7 @@ Types, defaults, ranges and help text come from the settings declarations.
 
 ## Mods
 
-### `MCLA/Mods` (47)
+### `MCLA/Mods` (48)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -885,7 +885,8 @@ Types, defaults, ranges and help text come from the settings declarations.
 | `model_mods_car_space_only` | bool | `true` | - | toml / CLI | Write a donor car's replacement mesh only into the models the donor authors in the CAR's frame, and silence the pass's submeshes in the others. A vehicle body is several models and the game draws each with its own part matrix -- a bumper, a lamp, a door window. Geometry that arrives in car space and lands in one of those goes wherever that bone is, which is the nose in the ground and the lamps above the roof. Silencing here zeroes the index and vertex counts and leaves the buffer pointers, which is the technique that twice failed in game when it emptied a whole part; applied to some submeshes of a shader rather than all, it has always been fine. It was suspected once of causing blades and cleared: those were buffers crossing a resource block boundary, and the fix for that is elsewhere (MeshOffset::block_align). Kept switchable because it is the one thing between a car in its right place and a car whose nose is in the ground. Read at archive build time, so it needs a restart and no rebuild. Needs a restart. Debug only. | `src/mc_engine/modloader/modloader.cpp` |
 | `model_mods_grow_probe` | int32 | `0` | - | toml / CLI | With `model_mods_grow` on: 1 grows the resource and stops there, the segment gets bigger and nothing else changes -- no buffer moves, no pointer is rewritten, no count is touched, and the mesh is decimated into the buffers the template already owned. Growing and repointing have only ever been tried together, so the first attempt could be written off without saying which of the two was at fault. If this renders, a resource can be made larger safely and the fault is in the repointing; if it does not, growth alone is the fault and the rest never mattered. 2 goes one rung further: the buffers are put in the new space and repointed, but the counts are left alone, so the mesh is still decimated to what the template shipped. That is what says whether the bytes written into the grown space actually arrive and can be fetched from -- 1 never reads them. Only when both pass is a changed count worth trying. Needs a restart. Debug only. | `src/mc_engine/modloader/modloader.cpp` |
 | `model_mods_cache` | bool | `true` | - | toml / CLI | Keep the wheels, cars and characters the mod loader builds, and take them from models/.cache/built at the next start while their inputs have not changed. Off builds every one of them at every start, as the loader did before the cache: slower, and what a mod author wants, since every message of a build is in the log again each time. Nothing already cached is read or written while it is off. Needs a restart. Debug only. | `src/mc_engine/modloader/modloader.cpp` |
-| `model_mods_load_refused` | bool | `false` | - | toml / CLI | For mod authors. Load a file the mod loader would leave out because the game cannot take it: a broken picture dictionary, a picture with the wrong texture name inside, or a compressed resource with an XCompress marker that cannot be repaired. Expect a crash, a hang or a black picture; the point is to reproduce one. The log and a pop-up still name the file. Needs a restart. Debug only. | `src/mc_engine/modloader/modloader.cpp` |
+| `model_mods_load_refused` | bool | `false` | - | toml / CLI | For mod authors. Load a file the mod loader would leave out because the game cannot take it: a broken picture dictionary, a picture with the wrong texture name inside, a compressed resource with an XCompress marker that cannot be repaired, or a resource whose segment sizes the game cannot place (a part left unmapped, or more pieces than its table holds) and that cannot be fixed. Expect a crash, a hang or a black picture; the point is to reproduce one. The log and a pop-up still name the file. Needs a restart. Debug only. | `src/mc_engine/modloader/modloader.cpp` |
+| `model_mods_repair_placement` | bool | `true` | - | toml / CLI | For mod authors. The mod loader fixes a resource whose segment sizes the game cannot place: sizes that leave part of a segment unmapped (a pointer into that part stops the game) and sizes that need more pieces than its table of 128 holds (the game writes past the table). It pads the segment with zeros or writes it in a coarser page size, and leaves out a file it cannot fix. Off passes such a file through unchanged, to reproduce the problem: expect a crash or a hang as soon as the game loads it. The log names each file that was fixed or left out. Needs a restart. Debug only. | `src/mc_engine/modloader/modloader.cpp` |
 | `model_mods_diag` | bool | `false` | - | toml / CLI | Write a `.diag` folder beside the mods: one .txt per rebuilt asset holding the template's submesh table, both rigs with the joint-to-bone mapping, and how the mesh was dealt across the submeshes -- plus the mesh itself as .obj before and after the retarget. A character that comes out mangled is one of three things (a joint on the wrong bone, a bad deal, or a submesh the writer could not describe and therefore left drawing what it shipped) and they all look alike on screen; this tells them apart. Needs a restart. Debug only. | `src/mc_engine/modloader/modloader.cpp` |
 
 ## Startup, saves and text
@@ -942,7 +943,7 @@ Types, defaults, ranges and help text come from the settings declarations.
 | `fxc_probe` | bool | `false` | - | toml / CLI | Write the bytes of the two static rage streams' buffer (the effect loader's, at 0x82860C18 and 0x82860C40) to fxc_probe_&lt;n&gt;_&lt;stream&gt;_&lt;count&gt;.bin in the working directory, once per distinct content, for the first two hundred. Compares what the effect (.fxc) parser is handed on two platforms: the same file should give the same bytes. Observer only; off by default. Debug only. | `src/mc_engine/hooks/diagnostics.cpp` |
 | `input_probe` | bool | `false` | - | toml / CLI | Log what the SDK's input system hands the game for users 0 to 3 whenever it changes: the status, the packet number, the buttons and the sticks. Off by default. Polling it pumps the same input path the game uses, so it can only make a pad look better, never worse; if a pad shows nothing here, the game gets nothing either. Needs a restart. Debug only. | `src/mc_engine/hooks/diagnostics.cpp` |
 
-### `MCLA/Diagnostics` (11)
+### `MCLA/Diagnostics` (12)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -957,6 +958,7 @@ Types, defaults, ranges and help text come from the settings declarations.
 | `lowcpu_probe` | bool | `false` | - | debug menu: LOGGING > LOW CPU PROBE; toml / CLI | Every 10 s, two lines in the log about a PC with few cores: how late the game's audio callback and its 1 ms clock tick were (counts of gaps over 8, 12 and 20 ms, clock staleness) and the CPU time of the audio worker and the timer-queue thread. Only reads. For crackling sound and stutter when the processor is busy: start the game with it, reproduce the problem, send the log. Debug only. | `src/mc_engine/hooks/lowcpu_probe.cpp` |
 | `lzx_native_check_all` | bool | `false` | - | toml / CLI | Run the recompiled LZX decoder next to the native one for every stream, not only the first few, and compare every call. Slower than either alone: for validating a whole session. Read at start. Needs a restart. Debug only. | `src/mc_engine/hooks/lzx_native.cpp` |
 | `mouse_drag_diag` | bool | `false` | - | F4 / toml / CLI | Log, once a second, which of the game's raw right-stick readers ran and what the game's pad records hold (for the mouse drag in the garage and the menus). Debug only. | `src/mc_engine/input/menu_drag_diag.cpp` |
+| `mcla_hang_close_at` | string | `""` | - | toml / CLI | Debug, read when a close starts (the window's close or the pause menu's Quit): the close stops on purpose at the named step and the close watchdog ends the game with status 124, so the thread report it writes can be checked. The names are the steps of a close in order: renderer_stop, run_ended, stop, title_unload, stop_returned, shutdown_listener, shutdown_builds, shutdown_discord, shutdown_timer, shutdown_settings, shutdown_log, shutdown_done, release, released, finish_flush, finish_exit. Empty (the default) or any other text = the close runs as usual. Debug only. | `src/larecomp_app.cpp` |
 
 ### `MCLA/Cinematic` (52)
 

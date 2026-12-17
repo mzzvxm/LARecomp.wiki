@@ -291,6 +291,17 @@ One kind is refused: a flag word with bit 31 set and bit 30 clear marks an uncom
 
 Source: `src/mc_engine/modloader/modloader.cpp` (`kLarcMagic`).
 
+### Sizes the game cannot place
+
+A resource's flag word gives the sizes of its segments. The game maps each segment in pieces of one page size and keeps the pieces in a table of 128 entries, so some sizes do not fit: a segment whose last part the game leaves unmapped (a pointer into that part stops the game as soon as it loads the file), or one that needs more than 128 pieces (the game writes past its table). The loader checks every resource it writes into the mod archive, a shipped file or one it builds:
+
+- When it can, it pads the segment with zeros or writes it in a coarser page size, and the game takes the file. Log: `<file>: padded with zeros so the game maps all of it (...): flag <old> is now <new>`.
+- When it cannot, the file is left out. Log: `<file>: REFUSED, flag <old> describes sizes the game cannot place (...) and it could not be padded (...)`. A pop-up says `Wrong sizes inside the file: it would crash the game`.
+
+Builds made before 17 December 2026 passed such a file through, and the game crashed when it loaded it, for example on entering the garage. For mod authors, two hidden settings reproduce that: `model_mods_repair_placement = false` turns the repair off, and `model_mods_load_refused = true` loads a file that was left out.
+
+Source: `src/mc_engine/modloader/rsc5_placement.h` (the sizes the game maps), `src/mc_engine/modloader/placement_repair.cpp` (the repair).
+
 ## Garage pictures
 
 The garage shows each car as a picture: in the showroom, in the vehicle list and on reward screens. The pictures are raw files a mod ships under `files/`. A new car has none until the mod ships them, and a mod can ship its own for a shipped car.
@@ -754,7 +765,7 @@ Lenses are `BumpedGlass`. Where the light itself starts (the halo and the beam o
 
 ## Related options
 
-All restart-only unless stated; full rows in [Settings Reference](Settings-Reference#mclamods-45).
+All restart-only unless stated; full rows in [Settings Reference](Settings-Reference#mclamods-48).
 
 | Option | Default | Effect |
 |---|---|---|
