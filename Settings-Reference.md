@@ -922,7 +922,7 @@ Types, defaults, ranges and help text come from the settings declarations.
 
 ## Debug and diagnostics
 
-### `MCLA/Debug` (5)
+### `MCLA/Debug` (6)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -931,6 +931,7 @@ Types, defaults, ranges and help text come from the settings declarations.
 | `mcla_gfx_probe_frames` | int32 | `900` | 0 to 100000 | toml / CLI | Milestone 0: number of guest frames to capture before the probe dumps its report and goes idle (0 = never stop). Debug only. | `src/native_probe/mcla_gfx_probe.cpp` |
 | `debug_menu` | bool | `false` | - | toml / CLI | Unlock the hidden DEBUG menu and the developer settings, for testing and for bug reports. Turn it on with --debug_menu on the command line, REX_DEBUG_MENU=1 (or REX_LARECOMP_DEBUG_MENU=1) in the environment, or debug_menu = true in larecomp.toml. It cannot be changed while the game runs, and the game never writes it to the file. Settings changed in the DEBUG menu are not saved either. Debug only. | `src/mc_engine/menus/debug_menu.cpp` |
 | `mcla_test_crash` | string | `""` | - | toml / CLI | Crash test for the crash logger: MODE or MODE:SECONDS (5 seconds by default), a few seconds after the game has started. segv writes to address 0x10 on a worker thread; guest reads the guest's null page (the runtime logs 'Unhandled guest access violation' first, as for a real guest crash); stack runs a worker thread out of stack (it has a signal stack); abort calls abort(); terminate throws an exception nobody catches; illegal runs an illegal instruction; fpe divides by zero. The log must end with '!!! CRASH DETECTED !!!' (or '!!! ABORT DETECTED !!!') and a stack trace, and the game dies with the signal's status. Only works with the debug menu unlocked. Linux supports every mode, macOS segv only, Windows segv and unloaded: unloaded loads and frees a system DLL and starts a thread at an address inside it, as a driver's helper can when it leaves too early; the report's [loader] lines name the module that was there. Needs a restart. Debug only. | `src/crash_handler.cpp` |
+| `mcla_pin_driver_helper` | bool | `true` | - | toml / CLI | Keeps the graphics driver's helper DLL (AMD's `amdihk64.dll`) loaded once the game has loaded it, so a thread it starts late cannot begin in code that was unloaded. On by default; off lets the driver unload it as before, to compare or rule the pin out. Read at start: put it on the command line (`--mcla_pin_driver_helper=false`) to cover the game's first graphics probes; a value only `larecomp.toml` or the environment gives is read after them, and a helper they loaded stays loaded. The start-up log's `[gpu] driver helper` line says what happened. Needs a restart. Debug only. | `src/driver_module_pin.h` |
 
 ### `MCLA/Diag` (6)
 
