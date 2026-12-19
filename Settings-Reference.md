@@ -518,8 +518,8 @@ Types, defaults, ranges and help text come from the settings declarations.
 | `kb_drive_popup_back` | string | `""` | - | toml / CLI | Driving: answer a pop-up with B (empty = pad only) | `src/mc_engine/keyboard_native.cpp` |
 | `kb_steer_log` | bool | `false` | - | toml / CLI | Log the steering ramp: one line per input poll while a steering key is held or the wheel is coming back (at most 3000 lines). Debug only. | `src/mc_engine/keyboard_native.cpp` |
 | `kb_steer_ramp` | bool | `true` | - | debug menu: FIXES > KEYBOARD STEER RAMP; toml / CLI | Debug: the steering ramp above. Off = the old key pair, full lock at once and centre at once (it rebuilds the driving mapper). Debug only. | `src/mc_engine/keyboard_native.cpp` |
-| `kb_steer_return` | double | `0.25` | 0.05 to 2.0 | toml / CLI | Keyboard steering: seconds from full lock back to centre when the steering key is let go, and the time the wheel takes to come through the centre when you steer the other way. Shorter = the car straightens up quicker. | `src/mc_engine/keyboard_native.cpp` |
-| `kb_steer_rise` | double | `0.40` | 0.05 to 2.0 | toml / CLI | Keyboard steering: seconds from centre to full lock while a steering key is held (a tap is a small correction). Shorter = twitchier, 0.05 is nearly the old on / off steering. | `src/mc_engine/keyboard_native.cpp` |
+| `kb_steer_return` | double | `0.25` | 0.05 to 2.0 | toml / CLI | Keyboard steering: seconds from full lock back to centre when the steering key is let go. Shorter = the car straightens up quicker. | `src/mc_engine/keyboard_native.cpp` |
+| `kb_steer_rise` | double | `0.20` | 0.0 to 2.0 | toml / CLI | Keyboard steering: seconds from centre to full lock while a steering key is held (a tap is a small correction). Shorter = twitchier; 0 gives full lock immediately. | `src/mc_engine/keyboard_native.cpp` |
 
 ### `MCLA/Input/Keyboard - menus` (14)
 
