@@ -515,6 +515,42 @@ Values are compared without regard to case:
 
 A `Manufacturer` block has `Name` and then, optionally, `CanBeOnFire` with an integer. The shipped `vehicle.lst` declares these 33: `Mercedes`, `Nissan`, `Dodge`, `Chevy`, `Hotmatch`, `Chrysler`, `Lamborghini`, `Datsun`, `Mitsubishi`, `Volkswagen`, `Pontiac`, `Buick`, `Audi`, `Ducati`, `Kawasaki`, `Saleen`, `Ford`, `Mazda`, `Cadillac`, `AstonMartin`, `LandRover`, `MC3`, `Other`, `Downloadable1`, `Downloadable2`, `Downloadable3`, `Downloadable4`, `Downloadable5`, `Downloadable6`, `Downloadable7`, `Downloadable8`, `Downloadable9`, `Downloadable10`.
 
+## Performance samples and the class letter
+
+The class letter in the showroom and the garage (D, C, B, A) is not in the roster. The game rates each car by its **performance samples**: it looks up the car's name, the one stored in its car config (`<car>.xcc`, which must be the same as `Name` in the roster), in the sample lists, and compares the rating with three limits: below 0.144 is class D, below 0.38 C, below 0.645 B, otherwise A. A car whose name is in no list is rated 0, so it shows as class D whatever its roster figures are, and the game's log has `Unable to find a car sample for <name>`.
+
+The game reads `tune/vehicle/car_performance_sample_0.lst` to `car_performance_sample_4.lst`. The shipped archive has `_0` to `_2`; its unnumbered `car_performance_sample.lst` is not read. Ship a list of your own as `<mod>/files/tune/vehicle/car_performance_sample_3.lst` (or `_4`). Do not ship `_0` to `_2`: your copy replaces the game's, and the shipped cars lose their ratings. As with the roster lists, two mods cannot ship the same number (the second is skipped), so say in your mod's notes which one it uses.
+
+Each car has three samples, for tuning levels 0, 50 and 100; the rating at other levels lies between them. The class comes from `performance`.
+
+```text
+sample
+{
+	name vp_my_car
+	mod 0
+	performance 0.42
+	speed 0.52
+}
+sample
+{
+	name vp_my_car
+	mod 50
+	performance 0.60
+	speed 0.63
+}
+sample
+{
+	name vp_my_car
+	mod 100
+	performance 0.72
+	speed 0.74
+}
+```
+
+To rate a car like its donor, copy the donor's three blocks from the shipped lists and change the name.
+
+Source: the game's sample reader (`sub_8239C6F0`), its rating lookup (`sub_8238EFE8`) and class limits (`sub_8238F6B0`), and the three shipped lists.
+
 ## Shipped vehicles
 
 These are the 69 vehicles named by the three shipped lists, in file order. A `Name` is what goes in a `vehicles/<car>/` folder name (to replace or extend that car) and in a `donor =` line.
