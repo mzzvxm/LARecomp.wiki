@@ -80,7 +80,7 @@ Two mods that ship the same `wheel_models000N.list` do not lose a wheel: only on
 
 ## Orientation, size and texture
 
-Applied automatically, with restart-only cvars to adjust. Full rows in [Settings Reference](Settings-Reference#mclamods-45).
+Applied automatically, with restart-only cvars to adjust. Full rows in [Settings Reference](Settings-Reference#mclamods-49).
 
 | Option | Default | Effect |
 |---|---|---|

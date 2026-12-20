@@ -12,12 +12,12 @@ The counts include settings and console commands across the two reference pages.
 | Camera and HUD | 90 |
 | Gameplay and world | 61 |
 | Online | 23 |
-| Mods | 48 |
+| Mods | 49 |
 | Startup, saves and text | 9 |
 | Debug and diagnostics | 74 |
-| This page, total | 511 |
-| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 630 |
-| All | 1141 |
+| This page, total | 512 |
+| [Settings Renderer Advanced](Settings-Renderer-Advanced) | 628 |
+| All | 1140 |
 
 ## Basics
 
@@ -68,17 +68,17 @@ The renderer is not in the menus: the native one is the default, and the hidden 
   - DISPLAY, in this order
     - DISPLAY MODE (`fullscreen`, `fullscreen_exclusive`)
     - VSYNC (`mcla_gpu_vsync`) (NATIVE)
-    - RESOLUTION (`resolution`)
+    - RESOLUTION (`resolution`). On the Mac, when the row is grey (BORDERLESS, or a window whose size cannot be set), the brackets show the size the game renders to. A display above 4K is drawn at its own size when the Mac has the graphics memory for it; if the game ran out of memory at that size, the next start goes back to 4K.
     - ASPECT RATIO (`aspect_ratio`) (NATIVE). FIT WINDOW, 16X9, 16X10, 21X9 or 32X9.
     - HDR (NATIVE), a page with HDR (`mcla_gpu_hdr`), PAPER WHITE (`mcla_gpu_hdr_paper_white_nits`), PEAK BRIGHTNESS (`mcla_gpu_hdr_peak_nits`), HIGHLIGHTS (`mcla_gpu_hdr_highlights`) and TEST PATTERN (`mcla_gpu_hdr_test_pattern`).
     - TONE MAPPING (`mcla_gpu_tone_mapper`) (NATIVE). GAME (the original curve, the default), GT7, ACES or AGX.
     - DISPLAY GAMMA (`display_gamma`)
-    - FPS LIMIT (`fps_limit`)
+    - FPS LIMIT (`fps_limit`). On the Mac with MetalFX MODE on AUTO the row shows AUTO MAX 60 or AUTO MAX 30, the cap that AUTO sets, never above the one you chose. With frame generation on, the grey row reads GEN; AUTO 60 or GEN; AUTO 30.
     - MSAA (`mcla_gpu_msaa` on NATIVE, `disable_msaa` on XENIA)
     - POST AA (`mcla_gpu_aa`) (NATIVE)
     - NVIDIA REFLEX or AMD ANTI-LAG 2 (`mcla_gpu_low_latency`), by graphics card (NATIVE)
     - UPSCALING (`mcla_gpu_upscaler`, with `mcla_gpu_fsr` for FSR 1) (NATIVE). The row can show APPLYING, RESTART or NO ROOM.
-    - RENDER SCALE or the chosen upscaler's mode (`mcla_gpu_resolution_scale`, `mcla_gpu_dlss_mode`, `mcla_gpu_fsr31_mode`, `mcla_gpu_fsr4_mode`, `mcla_gpu_fsr_preset`). XENIA uses `resolution_scale`.
+    - RENDER SCALE or the chosen upscaler's mode (`mcla_gpu_resolution_scale`, `mcla_gpu_dlss_mode`, `mcla_gpu_fsr31_mode`, `mcla_gpu_fsr4_mode`, `mcla_gpu_metalfx_mode`, `mcla_gpu_fsr_preset`). XENIA uses `resolution_scale`. On the Mac, MetalFX MODE starts on AUTO: it picks the least aggressive mode that holds 60 fps on that Mac at that screen size, or else one that holds a steady 30, caps the frame rate to match, and says which mode it uses (AUTO USES QUALITY).
     - SHARPNESS (`mcla_gpu_upscaler_sharpness`, `mcla_gpu_fsr_sharpness`) (NATIVE)
     - DLSS RAY RECONSTRUCTION or AMD FSR RAY REGENERATION (`mcla_gpu_vendor_denoiser`) on supported systems (NATIVE). See [Denoiser](Settings-Renderer-Advanced#denoiser-dlss-ray-reconstruction-and-amd-fsr-ray-regeneration).
     - FRAME GENERATION (`mcla_gpu_frame_generation`), FRAME GEN MULTIPLIER (`mcla_gpu_frame_generation_multiplier`), FRAME GEN FPS LIMIT (`mcla_gpu_frame_generation_fps_limit`) (NATIVE)
@@ -92,8 +92,8 @@ The renderer is not in the menus: the native one is the default, and the hidden 
     - SUN SHADOWS (`perf_no_shadows`)
     - SUN SHADOW DETAIL (`mcla_gpu_shadow_resolution`), SUN SHADOW FILTER (`mcla_gpu_shadow_filter`) (NATIVE)
     - FOLIAGE SHADOWS (`disable_imposter_shadows`)
-    - TRAFFIC SHADOWS (`mcla_gpu_traffic_shadows`), PLAYER CAR SHADOWS (`mcla_gpu_car_shadow_map`), CONTACT SHADOWS (`mcla_gpu_contact_shadows`) (NATIVE). OFF, HIGH or ULTRA. TRAFFIC SHADOWS uses HIGH for nearby traffic and ULTRA for a wider area. With PLAYER CAR SHADOWS or TRAFFIC SHADOWS on and SUN SHADOWS RT in use, the shadow under those cars follows the car's height, its turn and the sun; without SUN SHADOWS RT, and with the rows OFF, the game's own shadow under them is kept.
-    - SUN SHADOWS RT (`mcla_gpu_rt_shadows`) (NATIVE). OFF, HIGH or ULTRA. Needs CONTACT SHADOWS and ray tracing support.
+    - TRAFFIC SHADOWS (`mcla_gpu_traffic_shadows`), PLAYER CAR SHADOWS (`mcla_gpu_car_shadow_map`) (NATIVE). OFF, HIGH or ULTRA. TRAFFIC SHADOWS uses HIGH for nearby traffic and ULTRA for a wider area. With PLAYER CAR SHADOWS or TRAFFIC SHADOWS on and SUN SHADOWS RT in use, the shadow under those cars follows the car's height, its turn and the sun; without SUN SHADOWS RT, and with the rows OFF, the game's own shadow under them is kept.
+    - SUN SHADOWS RT (`mcla_gpu_rt_shadows`) (NATIVE). OFF, HIGH or ULTRA. Needs ray tracing support.
     - AMBIENT OCCLUSION / RT (`mcla_gpu_ao`) (NATIVE). OFF, ON or RT. ON uses screen-space occlusion.
     - CAR OCCLUSION RT (`mcla_gpu_ao_rt`) (NATIVE). OFF, OCCLUSION, SUN or BOTH.
     - OCCLUSION STRENGTH (`mcla_gpu_ao_intensity`) (NATIVE). Levels 1 to 4.
@@ -261,6 +261,8 @@ Read from the process environment. Sources: `src/larecomp_app.cpp`, `src/mc_engi
 Any cvar: `--name=value`. Values from the command line are used for that run only and are never written to `larecomp.toml` (`src/mc_engine/core/config_save.cpp`). `--game_data_root` picks the game data folder. A few cvars do a job and close the program: see the next heading.
 
 The launch argument `--join_server=host[:port][,race|room:<gamertag>]` joins a server by itself: see [Online Play](Online-Play#joining-a-server-from-the-command-line).
+
+The launch argument `--play_without_mods` starts one session without any mod: nothing is read from the mod folder, so no model, wheel or car mods, replacement textures, custom music, string, font or key cap replacements and no extra files load, and the Mod Browser stays closed. Only the command line sets it. A value in `larecomp.toml` or the environment is ignored, nothing is saved, and the next start without it loads the mods again. An in-game restart keeps it. The log says `[mods] active: 0` when no mod loaded, and warns `[mods] loaded in a clean session` with the source's name if one did.
 
 ### Launch actions that do a job and close
 
@@ -837,10 +839,11 @@ Types, defaults, ranges and help text come from the settings declarations.
 
 ## Mods
 
-### `MCLA/Mods` (48)
+### `MCLA/Mods` (49)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
+| `play_without_mods` | bool | `false` | - | CLI | Do not load mods for this launch. Only the command line sets it: a value in `larecomp.toml` or the environment is ignored and nothing is saved. It cannot change while the game runs. Debug only. | `src/mc_engine/modloader/mod_session_setting.h` |
 | `model_mods` | bool | `true` | - | toml / CLI | Load model replacements from `<exe>/modloader/<mod>/<asset>.obj` (or mods/, models/). Each .obj is baked into a native drawable and packed into xarchive_mods.rpf, which is appended to the archive list -- the engine's own last-mounted-wins rule makes it override per file. Game archives are never modified. Needs a restart. | `src/mc_engine/modloader/modloader.cpp` |
 | `model_mods_bone` | int32 | `-1` | - | toml / CLI | -1 keeps a skinned mesh's own weights (glTF with JOINTS_0/WEIGHTS_0), matching its joints to the driver's bones by bind-pose position, so the model follows the seated pose. Any value >= 0 ignores the weights and rides the whole mesh rigidly on that one bone, which is all a .obj can do. Needs a restart. Debug only. | `src/mc_engine/modloader/modloader.cpp` |
 | `model_mods_offset_y` | double | `0.0` | - | toml / CLI | Extra height for the replacement model, in metres, on top of the automatic lift onto its bone. Positive raises it. Use this if the model still sits below or above the seat -- it takes a restart but no rebuild. Needs a restart. Debug only. | `src/mc_engine/modloader/modloader.cpp` |

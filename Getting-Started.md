@@ -124,7 +124,7 @@ Non-Release builds log at `trace` by default, which is enough synchronous disk w
 | F2 (`bind_gpu_texture_dump`) | Dump the textures of the next frame (Plume renderer). See [Texture Modding](Texture-Modding). | `src/gpu/renderer.cpp` |
 | F10 (`bind_gpu_trace_next`) | Write a raw trace of the next guest frame (Plume renderer). | `src/gpu/renderer.cpp` |
 | F11 (`bind_gpu_renderdoc_capture`) | Capture the next frame with RenderDoc (Plume renderer). | `src/gpu/renderer.cpp` |
-| F12 (`bind_mcla_compare_next`) | Developer builds only (`LARECOMP_DEV_TOOLS=ON`): selects the next effect for the compare key (bounce light, contact shadows, sun shafts, ambient occlusion, shadow filter, self-reflections, then the first again), with a label at the top of the screen. | `src/mc_engine/display/effect_compare.cpp` |
+| F12 (`bind_mcla_compare_next`) | Developer builds only (`LARECOMP_DEV_TOOLS=ON`): selects the next effect for the compare key (bounce light, sun shafts, ambient occlusion, shadow filter, self-reflections, then the first again), with a label at the top of the screen. | `src/mc_engine/display/effect_compare.cpp` |
 | Ctrl+F12 (`ui.bind.mcla_director`) | Open or close the Director panel, the trailer toolkit's window (the setting `mcla_director_panel`, also a row on the DEBUG menu's TOOLS page). See [Settings Reference](Settings-Reference#debug-and-diagnostics). | `src/mc_engine/ui/director_panel.cpp` |
 
 The README and `documentation/RUNNING.md` describe the pause menu as Start or Escape, then Options. The tab list in those files predates the current menu; use [Settings Reference](Settings-Reference#pause-menu-layout) for the layout in the source.

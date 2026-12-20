@@ -801,7 +801,7 @@ Lenses are `BumpedGlass`. Where the light itself starts (the halo and the beam o
 
 ## Related options
 
-All restart-only unless stated; full rows in [Settings Reference](Settings-Reference#mclamods-48).
+All restart-only unless stated; full rows in [Settings Reference](Settings-Reference#mclamods-49).
 
 | Option | Default | Effect |
 |---|---|---|

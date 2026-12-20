@@ -59,7 +59,7 @@ Notes from the code:
 
 ## Compare keys in developer builds
 
-Builds made with the CMake option `LARECOMP_DEV_TOOLS=ON` (off by default, so not in a release) have two keys for judging a graphics effect at the same spot. F1 (`bind_mcla_compare`) flips the selected effect the other way than your setting has it; F12 (`bind_mcla_compare_next`) selects the next effect: bounce light, contact shadows, sun shafts, ambient occlusion, shadow filter, self-reflections, then the first again. A label at the top of the screen says what the picture shows. Nothing is saved: the flip is dropped when the setting it flips is changed or another effect is selected.
+Builds made with the CMake option `LARECOMP_DEV_TOOLS=ON` (off by default, so not in a release) have two keys for judging a graphics effect at the same spot. F1 (`bind_mcla_compare`) flips the selected effect the other way than your setting has it; F12 (`bind_mcla_compare_next`) selects the next effect: bounce light, sun shafts, ambient occlusion, shadow filter, self-reflections, then the first again. A label at the top of the screen says what the picture shows. Nothing is saved: the flip is dropped when the setting it flips is changed or another effect is selected.
 
 The selection is the cvar `mcla_compare_effect` (debug only; F4 and the command line set it too, and only they can select `bloom`, the glow size fix). `mcla_compare_label_seconds` is how long the label stays up. Without the option there is no key, no setting and no code, and the pause menu has no row for any of it. Source: `src/mc_engine/display/effect_compare.cpp`, `CMakeLists.txt`; the cvars are in [Settings Renderer Advanced](Settings-Renderer-Advanced).
 

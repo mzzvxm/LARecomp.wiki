@@ -1,6 +1,6 @@
 # Mod Browser
 
-An in-game window (F5, `bind_mod_browser`) for the mods installed in the mod folder and for mods the known servers offer. Source: `src/mc_engine/modloader/modsbrowser/`. Rows open and close with the key; while the window is open the game receives no input, and it can be driven with a controller read through XInput.
+An in-game window (F5, `bind_mod_browser`) for the mods installed in the mod folder and for mods the known servers offer. Source: `src/mc_engine/modloader/modsbrowser/`. Rows open and close with the key; while the window is open the game receives no input, and it can be driven with a controller read through XInput. It does not open in a session started with `--play_without_mods`.
 
 ## What it does
 

@@ -1,6 +1,6 @@
 # Mod Loader
 
-How mods are found, what they may contain, and when they take effect. Everything here comes from `src/mc_engine/modloader/` and `src/mc_engine/hooks/mods.cpp`. Cvar details are in [Settings Reference](Settings-Reference#mclamods-45).
+How mods are found, what they may contain, and when they take effect. Everything here comes from `src/mc_engine/modloader/` and `src/mc_engine/hooks/mods.cpp`. Cvar details are in [Settings Reference](Settings-Reference#mclamods-49).
 
 ## Overview
 
@@ -9,6 +9,8 @@ At startup the loader scans the mod folder, converts meshes to the game's drawab
 The loader reads the shipped `xarchive_cache.rpf` as the template for meshes. A mod that only ships loose files does not need it; if it is missing, mesh mods are disabled and the log says so.
 
 Building runs once per launch, before guest code runs (`Init`). Changes to the mod folder take effect on the next launch. The pack is rewritten only when its contents changed. Wheels, cars and characters that were built before are taken from the [build cache](#build-cache). **If you are making a mod, read [Working on a mod](#working-on-a-mod) first.**
+
+To start one session without mods, run the game with `--play_without_mods`: the loader reads nothing from the mod folder and builds no mod archive, and texture, string, font, key cap and custom music replacements stay off. Nothing is saved to `larecomp.toml`, so the next start loads the mods again. See [Command line](Settings-Reference#command-line).
 
 ## Mod folder
 
