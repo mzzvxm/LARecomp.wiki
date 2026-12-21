@@ -35,6 +35,8 @@ Joining from the pause menu: with the pause menu open on the SYSTEM LINK or XBOX
 
 If a room belongs to a relay other than the one you are on, the browser stores the room in `server_browser_pending` and restarts to switch servers.
 
+Each relay accepts a range of the game's online version (an operator setting, see [Relay Server](Relay-Server)). The number goes up only when something that matters for playing together changes. A relay whose range does not include your game is marked "Different version" in the list, and joining it, switching ONLINE on, F4 or `--join_server` against it stops before connecting with one of two sentences: "Your version of LARecomp is too old for this server. Update the game, then try again." or "This server hasn't been updated for your version of LARecomp yet. Try another server, or switch to Stable in the launcher." A relay too old to report a range is treated as accepting every version. An older game cannot show these sentences: a relay that refuses it looks to it like a server that did not answer.
+
 | Cvar | Default | Effect |
 |---|---|---|
 | `online_master_server` | see [Settings Reference](Settings-Reference#online) | Server list: `host` or `host:port` of a master (port 31003 if omitted). An empty or whitespace-only value uses your own servers and the current one. Delete the setting to restore the default list. |
@@ -81,6 +83,8 @@ updated=<unix seconds>
 | `online_failed` | Online play could not be switched on: the server did not answer. |
 | `server_unreachable` | The server did not answer (also when the relay check took more than 3 minutes). |
 | `server_too_old` | The server is too old to list its rooms, so the room cannot be found. |
+| `version_too_old` | Your version of LARecomp is too old for this server. Update the game, then try again. |
+| `version_too_new` | This server hasn't been updated for your version of LARecomp yet. Try another server, or switch to Stable in the launcher. |
 | `mods_missing` | The server needs mods this game does not have (the message lists them). |
 | `room_not_found` | No room hosted by that gamertag was found on the server. |
 | `room_ambiguous` | More than one room has that name: join it by its host's gamertag. |

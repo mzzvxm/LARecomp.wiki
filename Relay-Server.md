@@ -74,6 +74,8 @@ Copy `server.toml.example` next to the relay executable as `server.toml`. The pa
 | `limit_peer_pps` | `5000` | 0 = no limit | Relayed packets one player may send per second, to anyone. Over it they are dropped. |
 | `limit_discovery_pps` | `50` | 0 = no limit | Of those, LAN searches (broadcasts on port 1001, which reach every player). |
 | `limit_unanswered_pps` | `200` | 0 = no limit | Of those, packets to a player who has not answered the sender. |
+| `online_version_min` | `0` | 0 to 4294967295 | The oldest online version the relay accepts. A game that does not send a version counts as version 1. |
+| `online_version_max` | `4294967295` | 0 to 4294967295 | The newest online version the relay accepts. With both keys left out, every version is accepted. A game outside the range is refused when it connects, sees why, and the relay counts it in `/status` (`version_refused`). An invalid value stops the relay at start, and a reload with one keeps the last good range. |
 
 The example file ships with sample text in Portuguese ("Meu Servidor"); replace it.
 
