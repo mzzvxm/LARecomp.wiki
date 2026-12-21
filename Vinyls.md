@@ -1,10 +1,17 @@
 # Vinyls
 
-Vinyl layers on a car can be exported to a file, shared and imported. Source: `src/mc_engine/hooks/vinyl.cpp`. Both actions work only in the garage with a car loaded.
+A car's vinyl layers can be exported to a `.vgp` file, shared and applied to another car. Both happen in the garage's own vinyl package screens, with no setting to type. Source: `src/mc_engine/hooks/vinyl.cpp`.
+
+The files live in `vinyls/` in the working directory. The folder is made by the first export.
 
 ## Export
 
-Set `export_vinyl` to `true` while in the garage. It fires once and resets to `false`. The file is written to `vinyls/` in the working directory, named `vinyl_<car>_<timestamp>.vgp`.
+In **Save Preset**, below the save's three package slots, pick **EXPORT TO FILE**. The game's rename window opens with the car's name, for example `lam gallardo 06`; change it if you want and confirm. A message box then shows the file's name (`EXPORT SAVED!`).
+
+- The file is `vinyls/<name>.vgp`. An existing file is never overwritten: the export becomes `<name> 2.vgp`, `<name> 3.vgp` and so on.
+- `\ / : * ? " < > |` in the name become `-`.
+- A car with no vinyls writes nothing and the box says `THIS CAR HAS NO VINYLS.`
+- The save's three slots are not touched.
 
 ## Import
 
@@ -12,7 +19,6 @@ Set `import_vinyl` to the file name, found in `vinyls/`, with or without `.vgp`,
 
 | Cvar | Type | Default | Menu |
 |---|---|---|---|
-| `export_vinyl` | bool | `false` | no |
 | `import_vinyl` | string | `""` | no |
 | `extra_vinyl_layers` | bool | `false` | EXTRAS > EXTRA VINYL LAYERS (restart) |
 | `vinyl_auto_readback` | bool | `true` | no |
