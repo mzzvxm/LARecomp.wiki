@@ -49,8 +49,21 @@ Error texts shown by the wizard (`src/isoinstaller/larecomp_iso_installer.cpp`):
 | Rows of the other renderer are missing | The menu lists only the rows of the renderer running at launch. |
 | The game says "You are not signed in" and YES does nothing; nothing is saved | Update the game: every connected controller now plays as player one (`hid.shared_pads`, on by default). It happened when the controller in your hands was not the first one the system listed: a second controller, or one that a remapping tool lists twice. On an older build, add `[hid]` and `shared_pads = true` to `larecomp.toml` and restart, or press Enter on the keyboard at the title screen. |
 | Crash when clicking a pause-menu row | Update to a build with the menu mouse fix. Older builds could crash when a visible row had no usable menu entry. |
+| The game says a save is damaged, at every start | Update the game. It now keeps the previous copy of each save and puts it back when a save was cut off while being written. For a save that is already damaged, see [Getting a save back](#getting-a-save-back) below. |
+| A save you deleted by hand comes back | The game keeps the previous copy of each save in a `Backups` folder beside the saves and puts it back when the save is missing. Delete the save's copy in `Backups` as well. |
 
 On Windows, if the log says `[devwatch] ... Windows could not list HID interfaces`, the game keeps known controllers and retries the list automatically.
+
+### Getting a save back
+
+The game keeps each save as it was before your most recent save. To go back to that copy:
+
+1. Close the game completely.
+2. Open your user data folder (by default a `larecomp` folder in your Documents; see [Getting Started](Getting-Started)), then your profile's folder, then `545407F8`, then `00000001`.
+3. Move the `mc4.sav` folder out of there, for example to your desktop. Keep it until the game works again.
+4. Start the game. It puts the previous copy back from `545407F8` > `Backups` > `00000001` > `mc4.sav`, and the log has a line ending in `was missing; its kept copy is back`.
+
+The copy is from before your last save, so the progress since then is lost. Do this before you save again: a new save replaces the copy. If OneDrive or another sync tool holds the folder, pause it while you move the folder.
 
 ## Performance
 
