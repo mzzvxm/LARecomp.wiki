@@ -54,6 +54,23 @@ per surface:
 
 The file's cap is not used on import: layers are placed by the caps of the running game.
 
+## Log messages
+
+| Log message | Cause |
+|---|---|
+| `[Vinyl] Package list: N of M .vgp file(s) shown.` | Written each time **Select Vinyl Package** opens. M minus N files were damaged or left out. |
+| `[Vinyl] Package list full: N .vgp file(s) not shown.` | More than 100 files in `vinyls/`. |
+| `[Vinyl] <file> is not a RexGlue .vgp (bad magic).` | Not a vinyl package. No row. |
+| `[Vinyl] <file>: file format vN (reader is vM); reading anyway.` | Version differs; the file is still listed. |
+| `[Vinyl] <file> is truncated.` / `truncated surface N.` / `truncated layer data (surface N).` | Damaged file. No row. |
+| `[Vinyl] <file>: unexpected surface count (N).` | Header does not match. No row. |
+| `[Vinyl] <file> is damaged (surface N, layer L); not used.` | A layer names a shape the game does not have. No row. |
+| `[Vinyl] Applied N layers (D over-cap dropped), made for '<car>'.` | A file was applied. |
+| `[Vinyl] Export: N layers on the car (top/side/side/front/rear), U left out as unknown.` | Export taken; unknown layers are not written. |
+| `[Vinyl] Exported to <file>` | Export written. |
+| `[Vinyl] Export: could not write <file>.` | `vinyls/` is not writable. The box says `COULD NOT SAVE THE FILE.` |
+| `[Vinyl] Export: no car.` | No car loaded. |
+
 ## Other vinyl cvars
 
 MANAGE VEHICLES and the Vinyl Editor rebuild vinyls up to 32 layers a frame, so designs with many layers appear sooner. `vinyl_layers_per_frame` sets the pace and `vinyl_shape_prefetch` sets how many upcoming shapes are kept ready (16 by default).
