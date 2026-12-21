@@ -78,7 +78,6 @@ updated=<unix seconds>
 | `reason` | Meaning |
 |---|---|
 | `bad_argument` | The argument is not valid (the message says what is wrong with it). |
-| `online_unavailable` | Online play is not available on Linux yet. |
 | `online_failed` | Online play could not be switched on: the server did not answer. |
 | `server_unreachable` | The server did not answer (also when the relay check took more than 3 minutes). |
 | `server_too_old` | The server is too old to list its rooms, so the room cannot be found. |
@@ -207,7 +206,7 @@ Full rows with sources: [Settings Reference](Settings-Reference#online).
 ## Known limits
 
 - A relay older than 16 October 2026 does not answer the info queries the browser uses (`src/mc_engine/online/relay_info.h`).
-- `--join_server` needs the game's online client, which is not available on Linux yet (the reason is `online_unavailable`). A room cannot be joined on a relay older than 16 October 2026, which does not list its rooms.
+- A room cannot be joined on a relay older than 16 October 2026, which does not list its rooms.
 
 ## Troubleshooting
 
