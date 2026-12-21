@@ -1,12 +1,32 @@
 # Troubleshooting
 
-Built from log and error strings in the source. If a symptom is not here, the repository does not describe it. When a setting seems to do nothing, check where its value comes from: a command-line option beats an environment variable, which beats `larecomp.toml` (see [Getting Started](Getting-Started#when-the-game-rewrites-larecomptoml)).
+## Installing the launcher and game
+
+Start with [Getting Started](Getting-Started). The launcher is unsigned. Only continue past a warning if you trust the file and downloaded it from the [LARecomp releases](https://github.com/mzzvxm/LARecomp/releases).
+
+| Symptom or message | Cause and fix |
+|---|---|
+| Windows SmartScreen warns about an unrecognized app | Select **More info**. If Windows offers **Run anyway**, select it to open this copy. |
+| Smart App Control blocks the launcher, setup or the game | There is no **Run anyway** for one app. Check **Windows Security > App & browser control > Smart App Control settings**. Turning it off affects every app and some versions of Windows require a reset or reinstall to turn it back on. On a managed PC, ask the administrator. |
+| macOS cannot verify the developer | Try opening **LARecomp Launcher** first. Then open **System Settings > Privacy & Security**, scroll down, select **Open Anyway** and confirm. This applies to the verification warning only. Stop if macOS reports malware. |
+| The Mac is waiting for Apple's tools | Finish Apple's installer. If it didn't open, choose **Install again**. If the tools need an update, install it in **System Settings > General > Software Update**, then choose **Check again**. |
+| The launcher rejects my copy | Use the Xbox 360 Complete Edition disc sold in the USA and Europe. The original edition and an updated or modified `default.xex` won't match. Choose the folder containing the original `default.xex` and all the disc files, or select the `.iso` directly. An image with only the video part of the disc can't work. See [Dumping Your Game](Dumping-Your-Game). |
+| **Not enough room** | Check **Folder** for the total. The opening estimate covers setup alone. An ISO needs extra space for the extracted game while the original stays on disk. Free space on the install drive or choose another local drive with **Browse**. |
+| **The setup stopped** | Follow the fix on screen, then choose **Retry** to continue from the failed step, or **Try again** if offered. If you closed setup, reopen the launcher and choose the same install folder to reuse completed work. If it fails again, copy a report below. |
+| **THE GAME STOPPED** | If **Play without mods** appears, try it once. The next normal **Play** loads your mods again. If the crash repeats, choose **Report this crash**. |
+
+### Report a problem
+
+1. On a failed install, select **Copy report and open GitHub**. If you're on the main launcher screen, open **Help**, select **Copy diagnostics**, then **Open problem report form**. If the browser doesn't open, use the [GitHub problem report](https://github.com/mzzvxm/LARecomp/issues/new?template=problem-report.yml).
+2. Sign in to GitHub. Give the issue a title, describe **What happened** and choose your **Platform**. Paste the copied text into **Launcher report**. The launcher doesn't submit it for you.
+3. If available, attach `game-log-for-report.txt` from the install folder's `logs` folder under **Game log**. **Install & updates** shows the install folder. Keep the original game log private.
+4. Review the text and attachments for personal details before submitting. GitHub issues and attachments are public.
 
 ## Startup and game data
 
 | Symptom or message | Cause and fix |
 |---|---|
-| Install wizard appears although you installed | No valid game data folder was found. A folder counts only with `default.xex` and at least one of `xarchive_cache.rpf`, `xarchive_audio.rpf`, `xarchive_audlo.rpf`. See [Getting Started](Getting-Started#game-data-folder). |
+| Install wizard appears although you installed | No valid game data folder was found. Check that the folder contains `default.xex`, `xarchive_cache.rpf`, `xarchive_audio.rpf` and `xarchive_audlo.rpf`. See [Getting Started](Getting-Started#game-data-folder). |
 | `game_data_root is set to '...' but that directory has no default.xex plus xarchive_*.rpf; ignoring it and auto-detecting instead` | The folder passed with `--game_data_root` is not valid. Logged at startup under `Game data:`. |
 | `MCLA_GAME_DATA is set to '...' but that directory has no default.xex plus xarchive_*.rpf - ignoring it and auto-detecting instead.` | Same for the environment variable. Printed to stderr, because logging is not up yet. |
 | `no game data found from the executable directory (...); falling back to '...'` | Auto-detect found nothing; the wizard runs against that fallback. |
@@ -36,6 +56,8 @@ Error texts shown by the wizard (`src/isoinstaller/larecomp_iso_installer.cpp`):
 | `Installation completed, but game files are missing from the install directory (see the log for which).` | Check the log. |
 
 ## Settings and saving
+
+When a setting seems to do nothing, check where its value comes from: a command-line option beats an environment variable, which beats `larecomp.toml` (see [Getting Started](Getting-Started#when-the-game-rewrites-larecomptoml)).
 
 | Symptom or message | Cause and fix |
 |---|---|

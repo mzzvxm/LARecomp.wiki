@@ -1,25 +1,50 @@
 # Getting Started
 
-Setup, build and credits live in the project [README](https://github.com/mzzvxm/LARecomp#readme). This page only adds what the source says about first launch and where settings live. Run notes are in `documentation/RUNNING.md`.
+## Install with the launcher
+
+You need your own Xbox 360 copy of **Midnight Club: Los Angeles Complete Edition** (the USA and Europe disc). If you already have a disc image (`.iso`) or a folder with all the extracted files, you're ready. If you have the disc, see [Dumping Your Game](Dumping-Your-Game).
+
+### Download and open the launcher
+
+Open the [LARecomp releases](https://github.com/mzzvxm/LARecomp/releases) and find **Assets** under the latest stable release. Download just the launcher for your system. It is unsigned. Only continue past a warning if you trust the download.
+
+| System | Download | How to open it |
+|---|---|---|
+| Windows (x86-64, Direct3D 12 or Vulkan) | `LARecompLauncher.exe` | Double-click it. If SmartScreen warns you, choose **More info** then **Run anyway** if available. For Smart App Control, see [Troubleshooting](Troubleshooting#installing-the-launcher-and-game). |
+| Linux (x86-64, Vulkan) and Steam Deck | The file starting with `LARecomp-Launcher-` and ending in `-x86_64.AppImage` | Right-click it, open **Properties > Permissions** and allow it to run as a program. In Dolphin, tick **Is executable**. Open the file. Steam Deck hardware is unverified. |
+| Mac (Apple silicon, macOS 26 or later) | `LARecomp-Launcher-macOS-arm64.zip` | Double-click the ZIP, then open **LARecomp Launcher**. If macOS cannot verify the developer, open **System Settings > Privacy & Security**, scroll down to **Open Anyway** and confirm. |
+
+### Set up the game
+
+1. Select **Start**.
+2. On **Game**, select **Choose the disc image** and open your `.iso`. You can leave it as one file. For an extracted copy, select **Choose a folder** and pick the folder that contains `default.xex`. Wait for the check to finish, then select **Next**.
+3. On **Folder**, choose where to install LARecomp. Use the suggested folder or **Browse** for an empty folder on a local drive. Check the space shown here. Allow about 5 GB on Windows or 6 GB on Linux or Mac, plus room for the game files if copied. Setup extracts the game from an ISO and leaves the ISO in place. Select **Next**.
+4. On **Channel**, choose **Stable** for the released version. Select **Next**.
+5. Check the summary and select **Install**. Stay connected to the internet. The launcher downloads what it needs, builds the game on your computer and prepares the graphics. This can take a while.
+6. On Mac, if **APPLE'S COMMAND LINE TOOLS** appears, select **Install** and follow Apple's prompts. Allow a few extra GB. Leave the launcher open while it waits. If the installer never opens, select **Install again**.
+7. When setup finishes, select **Play**. If any graphics preparation was left unfinished, you may see a progress window or notice brief stutters. On **SELECT PROFILE**, choose **+ NEW PROFILE**, enter a name and select **PLAY**. Leave **Always use this save** ticked to skip this screen next time. If the game finds a Xenia or RPCS3 save, you can import it or choose **Skip - start without a save**.
+8. Next time, open the launcher and select **Play** on **Home**.
+
+If setup stops, see [Troubleshooting](Troubleshooting#installing-the-launcher-and-game).
 
 ## Requirements
 
-From the README:
+For contributors building from source, see the [README](https://github.com/mzzvxm/LARecomp#building-from-source-for-contributors). The launcher handles the build for you.
 
 | Item | Requirement |
 |---|---|
 | SDK | ReXGlue SDK 0.15.0 (LAR-RXSDK, branch LARecomp). A prebuilt SDK needs nothing more; building the SDK from source needs a Vulkan SDK 1.4.313 or newer. |
-| Build tools | CMake 3.25 or newer, Clang 23.1.7 (LLVM or Visual Studio), Ninja. MSVC does not build the project. |
+| Build tools | CMake 3.25 or newer, Clang 23.1.7 (Windows and Linux) or Apple Clang 17 or newer with the macOS 26 SDK or newer (Mac), Ninja. MSVC does not build the project. |
 | Release builds | Release and RelWithDebInfo builds use ThinLTO (`LARECOMP_LTO`, on by default with Clang; off with `LARECOMP_ASAN`). The final link takes longer and needs more memory than a build without it. The number of link jobs is sized from the free memory when CMake configures; set `LARECOMP_LTO_JOBS` to choose it, and close other programs before a build if the configure step warns that it will use one job. On Linux it needs `ld.lld` of the same version as Clang; with clang-cl it needs `lld-link`. `-DLARECOMP_LTO=OFF` builds without it. Source: `cmake/ThinLto.cmake`. |
 | Game data | Your own copy of the game. The repository ships none. |
-| Platform | Windows x86-64 is the target; Linux x86-64 and the Steam Deck run through Vulkan. `LARECOMP_GPU` (the Plume renderer) defaults to ON (`CMakeLists.txt`). |
+| Platform | Windows and Linux on x86-64, macOS 26 or later on Apple silicon. `LARECOMP_GPU` (the Plume renderer) defaults to ON (`CMakeLists.txt`). |
 | Linux and the Steam Deck | A Vulkan driver. A driver without `VK_KHR_sampler_mirror_clamp_to_edge` (Vulkan 1.2's `samplerMirrorClampToEdge`) still runs: the game's mirror-clamp texture modes are made as mirrored repeat and the log says so (`[gpu] sampler: this device cannot make mirror-once addressing ...`). A game installed with the LARecomp launcher is built with the launcher's build kit, which brings its own C++ library (libc++), so it needs no particular libstdc++. A build made with the system's compiler (by hand, or by the launcher where its kit cannot start) links the system's libstdc++, which must be version 13 or newer (SteamOS 3.5+, Ubuntu 24.04+, Fedora 39+, Arch kept up to date; the README's "Linux and the Steam Deck" lists them): an older system refuses to start and the terminal shows a `GLIBCXX_3.4.31 not found` line. The game needs no GTK: where it asks for a file (the ISO of the first-run setup, a save to import) it opens the system's file chooser (the desktop portal, or zenity) and, on a system that has neither, shows a box to type the path in. Online play works on Linux as on Windows and the Mac, and players on all three play together. |
 
 ## Game data folder
 
 To get the files from your disc, see [Dumping Your Game](Dumping-Your-Game).
 
-LARecomp needs a folder holding `default.xex` and at least one of `xarchive_cache.rpf`, `xarchive_audio.rpf`, `xarchive_audlo.rpf` (`src/larecomp_app.cpp`). A half-finished install is rejected.
+The game itself looks for a folder holding `default.xex` and at least one of `xarchive_cache.rpf`, `xarchive_audio.rpf`, `xarchive_audlo.rpf` (`src/larecomp_app.cpp`). The startup check then requires all three archives (`src/isoinstaller/larecomp_iso_installer.cpp`).
 
 Lookup order at startup:
 
@@ -37,8 +62,8 @@ Several dialogs can appear before the game starts. Each is skipped when it has n
 | Dialog | When it appears | How to skip or script it | Source |
 |---|---|---|---|
 | ISO install wizard | No valid game data folder was found. Validates that the ISO is an Xbox 360 image whose `default.xex` carries the expected title, then installs into the game data folder. | `LARECOMP_INSTALL_ISO` environment variable runs an unattended install. | `src/isoinstaller/larecomp_iso_installer.cpp` |
-| Save import wizard | No usable `mc4.sav` exists in the content store yet. Imports a save from Xenia (`mc4.sav`, copied as is) or RPCS3 (`RAGE.SAV`, build tag patched). | `skip_save_import` cvar. Skipping is not an error; the game creates a new save. | `src/saveporter/larecomp_save_porter.cpp` |
-| Save picker | Opens at each start by default, even when there is one save. Choose an existing save, start a new one or tick Always use this save. The footer shows the licence, LARecomp credits and build identity. | Always use this save sets `profile_auto_select` with `user_name`. Hold Shift at startup to open the picker for one run. | `src/profile/larecomp_profile_picker.cpp` |
+| Save import wizard | There is no usable `mc4.sav` in the content store and the game finds a save to import. Imports a save from Xenia (`mc4.sav`, copied as is) or RPCS3 (`RAGE.SAV`, build tag patched). | `skip_save_import` cvar. Skipping is not an error; the game creates a new save. | `src/saveporter/larecomp_save_porter.cpp` |
+| Save picker | Asks for a name on first start. **Always use this save** is ticked on that first prompt. Choose an existing save, start a new one or tick Always use this save. The footer shows the licence, LARecomp credits and build identity. | Always use this save sets `profile_auto_select` with `user_name`. Hold Shift at startup to open the picker for one run. | `src/profile/larecomp_profile_picker.cpp` |
 
 The ISO install wizard and the other dialogs are ImGui windows drawn before the runtime exists.
 

@@ -1,6 +1,6 @@
 # Working on the Code
 
-How engine hooks, codegen and the source tree are organised. Source: `larecomp_config.toml`, `larecomp_manifest.toml`, `src/mc_engine/hooks/`. Building is covered in the [README](https://github.com/mzzvxm/LARecomp#getting-it-running).
+How engine hooks, codegen and the source tree are organised. Source: `larecomp_config.toml`, `larecomp_manifest.toml`, `src/mc_engine/hooks/`. Building is covered in the [README](https://github.com/mzzvxm/LARecomp#building-from-source-for-contributors).
 
 ## How the game code becomes C++
 

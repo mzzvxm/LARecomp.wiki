@@ -1,6 +1,6 @@
 # Dumping Your Game
 
-LARecomp ships no game data. This page covers getting it from your own disc of Midnight Club: Los Angeles Complete Edition (title ID `545407F8`) and handing it to the game.
+LARecomp ships no game data. This page covers getting it from your own disc of Midnight Club: Los Angeles Complete Edition (USA and Europe, title ID `545407F8`) and handing it to the game.
 
 Only dump a disc you own. Do not share the dump. This project gives no download links and no help with copies you did not make.
 
@@ -12,8 +12,8 @@ Either of these works:
 
 | What you have | What to do with it |
 |---|---|
-| An Xbox 360 ISO that holds the game partition: a full Redump-style dump or an XISO (game partition only) | Select it in the install wizard on first launch |
-| A folder with the files already extracted from the disc | Point LARecomp at the folder |
+| An Xbox 360 ISO that holds the game partition: a full Redump-style dump or an XISO (game partition only) | Select **Choose the disc image** in the launcher |
+| A folder with the files already extracted from the disc | Select **Choose a folder** in the launcher |
 
 The folder needs `default.xex`, `xarchive_cache.rpf`, `xarchive_audio.rpf` and `xarchive_audlo.rpf`, along with everything else on the disc. Copy the whole disc, not only these files.
 
@@ -23,7 +23,7 @@ The folder needs `default.xex`, `xarchive_cache.rpf`, `xarchive_audio.rpf` and `
 |---|---|---|
 | Redump ISO | The video partition and the game partition in one file | What a full PC dump aims for. The wizard finds the game partition inside it. |
 | XISO | Only the game partition | Smaller. Uses the Xbox filesystem (XDVDFS), which Windows cannot open by itself. |
-| Extracted folder | The files of the game partition | Point LARecomp at it directly, with no install step. |
+| Extracted folder | The files of the game partition | Select the folder directly in setup. |
 
 The wizard looks for the game filesystem at the start of the file (XISO) and at the fixed offsets used by full dumps (`kPossibleGameOffsets`), so the image does not have to be converted first.
 
@@ -57,7 +57,7 @@ Check the exact model and revision against the firmware project before buying a 
 ```
 
 3. Wait for it to finish and check its output for read errors. `--retries=100` retries bad sectors; without it errors are only recorded. Existing output files are not replaced unless you add `--overwrite`.
-4. Select the resulting `.iso` in the LARecomp install wizard.
+4. Select the resulting `.iso` in the launcher with **Choose the disc image**.
 
 If you get SCSI errors with an OmniDrive drive, redumper suggests a smaller transfer length (`--dump-read-size`).
 
@@ -81,7 +81,7 @@ The wizard needs none of this. These tools are for keeping a smaller copy or loo
 If you already own a console that runs homebrew (RGH or JTAG), its dashboard can copy the files of an inserted disc to a USB drive. Aurora and Freestyle Dash are two dashboards used for this; follow their documentation for the exact menus. 
 1. Insert your disc in the console.
 2. In the dashboard, copy the disc's contents to a USB drive. Copy everything, including subfolders.
-3. Move that folder to your PC and rename it `MCLA_Game_Files`.
+3. Move that folder to your PC.
 4. Check that the four files listed under [What LARecomp accepts](#what-larecomp-accepts) are directly inside it, not one folder deeper.
 
 An Xbox One or Xbox Series console cannot be used to rip the disc.
@@ -91,6 +91,10 @@ This page does not cover how to modify a console.
 A "Games on Demand" container or a game installed to the console's hard drive from the stock dashboard is a different format. The install wizard does not read it.
 
 ## Installing
+
+Follow [Getting Started](Getting-Started) to install with the launcher. It checks that `default.xex` matches the supported disc and that the required files are present.
+
+### If you built the game yourself
 
 **From an ISO:** start LARecomp. When it finds no game data it opens the install wizard. Select the ISO and an install folder. If extraction fails, the wizard shows the error and lets you select an ISO again; an existing destination file is kept if its replacement fails. For an unattended install, set the `LARECOMP_INSTALL_ISO` environment variable to the ISO's path.
 
@@ -110,9 +114,11 @@ To check yours:
 Get-FileHash .\MCLA_Game_Files\default.xex -Algorithm SHA256
 ```
 
-The install wizard itself checks only the title ID.
+The game's own ISO wizard checks the title ID. The launcher also checks the exact version of `default.xex`.
 
 ## Failure modes
+
+These messages come from the game’s own wizard. For the launcher, see [Troubleshooting](Troubleshooting#installing-the-launcher-and-game).
 
 | Message or symptom | Meaning |
 |---|---|
