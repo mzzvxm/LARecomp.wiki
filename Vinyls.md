@@ -1,12 +1,12 @@
 # Vinyls
 
-A car's vinyl layers can be exported to a `.vgp` file, shared and applied to another car. Both happen in the garage's own vinyl package screens, with no setting to type. Source: `src/mc_engine/hooks/vinyl.cpp`.
+A car's vinyl layers can be exported to a `.vgp` file, shared and applied to another car. Both happen in the garage's Vinyl Editor (CUSTOMIZE VEHICLE > VINYL EDITOR), with no setting to type. Source: `src/mc_engine/hooks/vinyl.cpp`.
 
 The files live in `vinyls/` in the working directory. The folder is made by the first export.
 
 ## Export
 
-In **Save Preset**, below the save's three package slots, pick **EXPORT TO FILE**. The game's rename window opens with the car's name, for example `lam gallardo 06`; change it if you want and confirm. A message box then shows the file's name (`EXPORT SAVED!`).
+In **STORE VINYL PACKAGES**, below the save's three package slots, pick **EXPORT TO FILE**. A name window opens with the car's name, for example `lam gallardo 06`; type another name if you want and press Enter. A message box then shows the file's name (`EXPORT SAVED!`).
 
 - The file is `vinyls/<name>.vgp`. An existing file is never overwritten: the export becomes `<name> 2.vgp`, `<name> 3.vgp` and so on.
 - `\ / : * ? " < > |` in the name become `-`.
@@ -15,7 +15,7 @@ In **Save Preset**, below the save's three package slots, pick **EXPORT TO FILE*
 
 ## Import
 
-Put the `.vgp` in `vinyls/` and open **Select Vinyl Package**. Every file in the folder is a row after the game's own packages and the save's three slots, so scroll up from the top of the list to reach the newest. Picking a row applies it to the car like any package: the car's current layers are replaced and the vinyl is built again.
+Put the `.vgp` in `vinyls/` and open **VINYL PACKAGES**. Every file in the folder is a row after the game's own packages and the save's three slots, so press up once from the top of the list to reach the newest. Picking a row applies it to the car like any package: the game asks to overwrite the car's vinyl, and on YES the current layers are replaced and the vinyl is built again.
 
 - The folder is read each time the list opens, so a file dropped in while the game runs shows up the next time.
 - Oldest first: the file exported or copied last is the last row.
@@ -58,7 +58,7 @@ The file's cap is not used on import: layers are placed by the caps of the runni
 
 | Log message | Cause |
 |---|---|
-| `[Vinyl] Package list: N of M .vgp file(s) shown.` | Written each time **Select Vinyl Package** opens. M minus N files were damaged or left out. |
+| `[Vinyl] Package list: N of M .vgp file(s) shown.` | Written each time **VINYL PACKAGES** opens. M minus N files were damaged or left out. |
 | `[Vinyl] Package list full: N .vgp file(s) not shown.` | More than 100 files in `vinyls/`. |
 | `[Vinyl] <file> is not a RexGlue .vgp (bad magic).` | Not a vinyl package. No row. |
 | `[Vinyl] <file>: file format vN (reader is vM); reading anyway.` | Version differs; the file is still listed. |
