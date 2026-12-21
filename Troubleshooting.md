@@ -133,7 +133,7 @@ See the troubleshooting table in [Online Play](Online-Play#troubleshooting) and 
 
 - Vinyl decals missing outside the editor: leave `vinyl_auto_readback` on.
 - Photo preview stale or garbage: leave `photo_auto_readback` on.
-- `Import: '<name>' not found in <dir>`: put the `.vgp` in `vinyls/` in the working directory.
+- A `.vgp` missing from **Select Vinyl Package**: put it in `vinyls/` in the working directory and open the list again. A file with no row is damaged or past the 100-file limit; the `[Vinyl]` lines in the log say which ([Vinyls](Vinyls#log-messages)).
 
 ## Linux and the Steam Deck
 
