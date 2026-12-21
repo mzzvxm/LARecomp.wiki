@@ -31,7 +31,7 @@ Files written by the old `export_vinyl` setting have the same format and import 
 
 | Cvar | Type | Default | Menu |
 |---|---|---|---|
-| `extra_vinyl_layers` | bool | `false` | EXTRAS > EXTRA VINYL LAYERS (restart) |
+| `extra_vinyl_layers` | bool | `false` | EXTRAS > EXTRA VINYL LAYERS (restart), shown only while the option is already on |
 | `vinyl_auto_readback` | bool | `true` | no |
 
 `extra_vinyl_layers` raises the front and rear bumper caps from 16 to 31 layers each (caps then 64/64/64/31/31). Top and side stay at 64 because the game's composite pipeline hard-caps one surface at 64 layers; more overflows and crashes. Existing garage and online cars stay compatible because bumpers keep their 5-bit save field.

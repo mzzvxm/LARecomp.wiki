@@ -183,7 +183,7 @@ The renderer is not in the menus: the native one is the default, and the hidden 
     - CUTSCENE (`cutscene_replay`)
   - DETAILED LOGS (`detailed_logs`)
   - TEXTURE MODS (`texture_mods`) (NATIVE)
-  - EXTRA VINYL LAYERS (`extra_vinyl_layers`)
+  - EXTRA VINYL LAYERS (`extra_vinyl_layers`), only while it is already on
   - NO 8 PLAYER LIMITS (`net_lift_big_session_limits`)
   - START GARAGE (`start_garage`)
 - DEBUG, only with the debug menu unlocked (below)
@@ -762,7 +762,7 @@ Types, defaults, ranges and help text come from the settings declarations.
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
-| `extra_vinyl_layers` | bool | `false` | - | menu: EXTRAS > EXTRA VINYL LAYERS (label shows RESTART); toml / CLI | Raise the front/rear BUMPER vinyl caps from 16 to 31 layers each (64/64/64/31/31). Top and side caps stay at 64 because MCLA's vinyl composite pipeline hard-caps a single surface at 64 layers (fixed-64 work-area buffers; >64 overflows and crashes). Bumpers stay <=64 and keep their 5-bit save field, so existing garage/online cars are 100% compatible. Needs a restart. | `src/mc_engine/hooks/vinyl.cpp` |
+| `extra_vinyl_layers` | bool | `false` | - | menu: EXTRAS > EXTRA VINYL LAYERS (label shows RESTART), shown only while the option is already on, so it can be turned off; toml / CLI | Raise the front/rear BUMPER vinyl caps from 16 to 31 layers each (64/64/64/31/31). Top and side caps stay at 64 because MCLA's vinyl composite pipeline hard-caps a single surface at 64 layers (fixed-64 work-area buffers; >64 overflows and crashes). Bumpers stay <=64 and keep their 5-bit save field, so existing garage/online cars are 100% compatible. Needs a restart. | `src/mc_engine/hooks/vinyl.cpp` |
 | `vinyl_auto_readback` | bool | `true` | - | toml / CLI | Fix: car vinyls only load outside the Vinyl Editor when GPU readback is on (the game builds the decal texture on the CPU from a GPU composite). This briefly enables the emulated GPU's resolve readback (d3d12_ or vulkan_readback_resolve) for ~1.5s around each vinyl (re)composite (garage entry / edits) so decals appear everywhere, while keeping readback OFF during racing for full performance. Leave ON. Debug only. | `src/mc_engine/hooks/vinyl.cpp` |
 | `vinyl_layers_per_frame` | int32 | `32` | 1 to 224 | toml / CLI | How many car vinyl layers the garage may draw in one frame while it builds a car's vinyl (MANAGE VEHICLES, Vinyl Editor). The game draws one a frame, so a car with 200+ layers takes several seconds to show its vinyl; with 32 it takes a handful of frames. 1 = the game's own pace. | `src/mc_engine/hooks/vinyl_batch.cpp` |
 | `vinyl_shape_prefetch` | int32 | `16` | 0 to 64 | toml / CLI | While a car's vinyl is being built, keep this many of the vinyl shapes the remaining layers use loaded ahead of time, so each shape is loaded once instead of every time the layers come back to it. Each shape is ~0.4 MB of streaming memory. 0 = the game's own loading (one shape at a time). | `src/mc_engine/hooks/vinyl_batch.cpp` |
