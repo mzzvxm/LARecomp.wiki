@@ -15,11 +15,22 @@ In **Save Preset**, below the save's three package slots, pick **EXPORT TO FILE*
 
 ## Import
 
-Set `import_vinyl` to the file name, found in `vinyls/`, with or without `.vgp`, and press Enter. The car's current vinyl layers are overwritten and re-composited, then the field is cleared. Layers beyond the active cap of a surface are dropped.
+Put the `.vgp` in `vinyls/` and open **Select Vinyl Package**. Every file in the folder is a row after the game's own packages and the save's three slots, so scroll up from the top of the list to reach the newest. Picking a row applies it to the car like any package: the car's current layers are replaced and the vinyl is built again.
+
+- The folder is read each time the list opens, so a file dropped in while the game runs shows up the next time.
+- Oldest first: the file exported or copied last is the last row.
+- An exported file name ending in a date and time (`vinyl_<car>_<YYYYMMDD>_<HHMMSS>`, from older versions) is shown as `<car>  <day> <month> <time>`. Any other name is shown as it is, `_` read as a space. A long name is cut with `..`.
+- Up to 100 files are shown. The rest are left out and the log says how many.
+- A file is checked when the list is built. A damaged one, or one with a shape the game does not have, gets no row, so a row that is shown can always be applied.
+- A layer past the car's cap for its surface is dropped (see `extra_vinyl_layers` below). The log says how many.
+- A design made on one car can sit differently on another, since the cars' shapes differ. On the same car it comes back as it was exported.
+
+Files written by the old `export_vinyl` setting have the same format and import the same way.
+
+## Settings
 
 | Cvar | Type | Default | Menu |
 |---|---|---|---|
-| `import_vinyl` | string | `""` | no |
 | `extra_vinyl_layers` | bool | `false` | EXTRAS > EXTRA VINYL LAYERS (restart) |
 | `vinyl_auto_readback` | bool | `true` | no |
 
@@ -32,26 +43,16 @@ Set `import_vinyl` to the file name, found in `vinyls/`, with or without `.vgp`,
 Header fields are little-endian 32-bit values. Layer bytes are copied verbatim from game memory (big-endian inside), so a round trip is lossless.
 
 ```text
-u32 magic   u32 version
+u32 magic ("RXVG")   u32 version (1)
 u32 name length, then the car name bytes
-u32 surface count
+u32 surface count (5: top, side, side, front bumper, rear bumper)
 per surface:
-  u32 cap            capacity of that surface
+  u32 cap            capacity of that surface when exported
   u32 used           number of used layers
   per used layer:    u32 local index, then 20 raw layer bytes
 ```
 
-Import checks:
-
-| Log message | Cause |
-|---|---|
-| `Import: '<name>' not found in <dir>` (followed by `available:` lines) | No such file in `vinyls/`. |
-| `Import: <file> is not a RexGlue .vgp (bad magic)` | Not a vinyl package. |
-| `Import: file format vN (importer is vM); reading anyway` | Version differs; the import continues. |
-| `Import: <file> is truncated` / `truncated surface N` | Damaged file. |
-| `Import: unexpected surface count (N)` | Header does not match. |
-| `Export: invalid vinyl block` | No car loaded. |
-| `Export: cannot open <file> for writing` | `vinyls/` is not writable. |
+The file's cap is not used on import: layers are placed by the caps of the running game.
 
 ## Other vinyl cvars
 
