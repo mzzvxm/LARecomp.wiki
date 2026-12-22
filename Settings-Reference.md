@@ -125,12 +125,14 @@ The renderer is not in the menus: the native one is the default, and the hidden 
       - AIM HEIGHT (`cam_chase_aim_height`)
       - CAM SMOOTH FACTOR (`chase_cam_smoothing_factor`)
       - CAMERA SHAKE (`camera_shake_scale`)
+      - RESET. Puts the settings on this page back to their defaults.
     - COCKPIT CAMERA (1P)
       - FOV (`fov_1p_scale`)
       - SEAT HEIGHT (`cam_cockpit_height`)
       - SEAT FORWARD (`cam_cockpit_forward`)
       - SEAT SIDE (`cam_cockpit_side`)
       - TILT (`cam_cockpit_tilt`)
+      - RESET. Puts the settings on this page back to their defaults.
     - REAR VIEW
       - REAR VIEW (`rearview`)
       - REAR VIEW POS (`rearview_position`)
@@ -632,8 +634,8 @@ Driving no longer has a separate **Pause** binding. Set **Start / Pause** under 
 | `cam_probe_run` | bool | `false` | - | toml / CLI | Button: run the whole camera measurement on a timer. Close the overlay when it is armed; the baseline is taken after cam_probe_arm_delay with the camera left alone, and the diff cam_probe_hold_delay after that with the look held. Both samples happen with nothing on screen. Flips back off. Debug only. | `src/mc_engine/camera/camera_look.cpp` |
 | `cam_probe_arm_delay` | double | `4.0` | 1.0 to 30.0 | toml / CLI | Seconds between arming cam_probe_run and the baseline sample. Long enough to close the overlay and let the camera settle. Debug only. | `src/mc_engine/camera/camera_look.cpp` |
 | `cam_probe_hold_delay` | double | `6.0` | 1.0 to 30.0 | toml / CLI | Seconds between the baseline sample and the diff. Hold the look for all of it. Debug only. | `src/mc_engine/camera/camera_look.cpp` |
-| `fov_1p_scale` | double | `1.0` | 0.5 to 5.0 | menu: GAMEPLAY > CAMERA > COCKPIT CAMERA (1P) > FOV; steps: 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0; toml / CLI | FOV scale — 1st person / cockpit (0.5 = narrower, 2.0 = wider) | `src/mc_engine/hooks/camera.cpp` |
-| `fov_3p_scale` | double | `1.0` | 0.5 to 5.0 | menu: GAMEPLAY > CAMERA > CHASE CAMERA (3P) > FOV; steps: 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0; toml / CLI | FOV scale — 3rd person / chase cam (0.5 = narrower, 2.0 = wider) | `src/mc_engine/hooks/camera.cpp` |
+| `fov_1p_scale` | double | `1.0` | 0.5 to 5.0 | menu: GAMEPLAY > CAMERA > COCKPIT CAMERA (1P) > FOV; steps: 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0; toml / CLI | FOV scale of the cockpit view (0.5 = narrower, 2.0 = wider). The bumper view, menus and photo mode keep the game's. | `src/mc_engine/hooks/camera.cpp` |
+| `fov_3p_scale` | double | `1.0` | 0.5 to 5.0 | menu: GAMEPLAY > CAMERA > CHASE CAMERA (3P) > FOV; steps: 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0; toml / CLI | FOV scale of the chase views (0.5 = narrower, 2.0 = wider). The bumper view, menus and photo mode keep the game's. | `src/mc_engine/hooks/camera.cpp` |
 | `smooth_chase_cam` | bool | `true` | - | debug menu: FIXES > SMOOTH CHASE CAM; toml / CLI | Fix: Smooth chase camera boom interpolation at 60 FPS using continuous-time exponential decay. Debug only. | `src/mc_engine/hooks/camera.cpp` |
 | `chase_cam_smoothing_factor` | double | `1.0` | 0.1 to 3.0 | menu: GAMEPLAY > CAMERA > CHASE CAMERA (3P) > CAM SMOOTH FACTOR; steps: 0.2, 0.5, 0.8, 1.0, 1.2, 1.5, 2.0; toml / CLI | Chase camera boom smoothing factor multiplier (0.1 - 3.0). | `src/mc_engine/hooks/camera.cpp` |
 | `smooth_camera_transitions` | bool | `true` | - | debug menu: FIXES > SMOOTH CAMERA TRANSITIONS; toml / CLI | Fix: Eliminate camera transition jitter and 180-degree wrap flipping when transitioning between orbit, menu, and gameplay cameras. Debug only. | `src/mc_engine/hooks/camera.cpp` |

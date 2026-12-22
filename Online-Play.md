@@ -58,6 +58,8 @@ While connected, the game sends the relay your card, privacy choices, player IDs
 
 On a server with the default settings, any player running online version 2 can host a large room. In the host menu, use the player limit to choose a room size up to **31**, including yourself. A race still takes **16 racers** at most. The host’s `net_max_players` setting controls the highest choice and defaults to 31. Change it in `larecomp.toml` and restart. Even if you set it to 16, you can join larger rooms.
 
+When a room's host leaves, the game picks another player as the new host. The room stays on the list under that player, and others can still join.
+
 This game sends online version **2**. By default, the relay refuses version 1 even for small rooms. If the operator allows version 1, every room on that relay is limited to **16 players**, including rooms hosted by players on version 2.
 
 ## Server browser (F6)
