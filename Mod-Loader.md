@@ -12,6 +12,8 @@ Building runs once per launch, before guest code runs (`Init`). Changes to the m
 
 To start one session without mods, run the game with `--play_without_mods`: the loader reads nothing from the mod folder and builds no mod archive, and texture, string, font, key cap and custom music replacements stay off. Nothing is saved to `larecomp.toml`, so the next start loads the mods again. See [Command line](Settings-Reference#command-line).
 
+**Cars that a mod added.** The game only knows a car while its mod is installed. If you start without that mod, the cars you own from it are left out, and the next save no longer has them. Before that happens, the game keeps a copy of your save in a folder named `Saved with mod cars`. To get the cars back, see [Troubleshooting](Troubleshooting#getting-back-cars-that-a-mod-added).
+
 ## Mod folder
 
 The mod folder sits beside the executable. Three names are accepted and the first one that exists wins: `modloader/`, `mods/`, `models/`. If none exists the loader uses `modloader/`. The case of a folder's name does not matter: `Mods/` and the folders inside a mod (`Rims/`, `Files/`, `Vehicles/`, `Textures_Replace/`) are found on Linux, where the file system tells the spellings apart, as they are on Windows (two folders that differ only in case: the first in name order is used). On Linux the mod folder, like the `music/` folder, is looked for beside the executable, not in the folder the game was started from. Mods placed in one of the other two names are ignored and a warning is logged:

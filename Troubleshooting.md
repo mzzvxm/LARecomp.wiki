@@ -87,6 +87,19 @@ The game keeps each save as it was before your most recent save. To go back to t
 
 The copy is from before your last save, so the progress since then is lost. Do this before you save again: a new save replaces the copy. If OneDrive or another sync tool holds the folder, pause it while you move the folder.
 
+### Getting back cars that a mod added
+
+If you played without a car mod, the cars you owned from it are gone from your garage. The game kept a copy of the save from before that. What you did in the game since then is not in the copy.
+
+1. Close the game and put the mod back.
+2. Open your user data folder, then your profile's folder, then `545407F8`.
+3. Open `Saved with mod cars` and pick the folder with the date you want.
+4. Copy its `mc4.sav` over the file `545407F8` > `00000001` > `mc4.sav` > `mc4.sav`.
+5. Copy `mc4_owned_cars.bin` and `mc4_vehicle_records.bin` from the same folder into `545407F8` itself. If one of the two is not in the folder with the date, move the one in `545407F8` somewhere else.
+6. Start the game.
+
+The game keeps up to five of these copies and never deletes them itself. When there are five, it makes no new one until you remove some.
+
 ## Performance
 
 - Stutter in a non-Release build with logging on: set `REX_LOG_LEVEL=warn`. `documentation/RUNNING.md` says `trace` logs about 7,500 lines (1.4 MB) per second during gameplay.
