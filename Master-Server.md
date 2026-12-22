@@ -19,7 +19,7 @@ larecomp_master_server [--port 31003] [--bind <ip>] [--transfer-hold-hours 168] 
 | `--data-dir` | executable folder | Where the registry, keys and hidden list live. |
 | `--registrations-per-ip-per-day` | `50` | New nicks per address per day. |
 | `--registrations-per-day` | `20000` | New nicks per day across all addresses. Zero disables the global cap. |
-| `--expire-days` | `90` | A nick unused this long is free again. Fractions are accepted. |
+| `--expire-days` | `90` | Days the server reserves a nick after the last visit. It can stay reserved for up to six extra hours. Fractions are accepted. |
 
 `--transfer-hold-sec` and `--expire-sec` also exist and are marked in the code as for tests. `--help` prints the usage line.
 
@@ -38,7 +38,7 @@ Startup log lines: `master server: announces on UDP <port>, list on http://<this
 
 1. Start the server with `--admin-port 31005` to enable the panel on this machine only. Keep that port closed to the public. Read `master_admin.key` in the data folder. Keep the key and full URL private.
 2. On the server, open `http://127.0.0.1:31005/?key=KEY` with the key in place of `KEY`. For remote access run `ssh -N -L 127.0.0.1:31005:127.0.0.1:31005 user@server` on your computer. Substitute your SSH login and host. Open the same address locally. Use the configured port at both ends. Close the SSH connection when done.
-3. Under **Relays**, select a relay and choose **Hide from the public list** or **Show in the public list**. Confirm your choice. Hiding a listing leaves the relay running. The server keeps up to 256 hidden addresses in `master_hidden_relays.txt`.
+3. Under **Relays**, select a relay and choose **Hide from the public list** or **Show in the public list**. Confirm your choice. Hiding a listing leaves the relay running. It stays hidden even if you restart the list server without the panel. The server keeps up to 256 hidden addresses in `master_hidden_relays.txt`.
 4. Use **Activity** to check announcements and probes. **Nicks** is read-only.
 
 ## Listing relays

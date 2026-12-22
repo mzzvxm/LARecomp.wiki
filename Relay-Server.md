@@ -80,11 +80,11 @@ Copy `server.toml.example` next to the relay executable as `server.toml`. The pa
 | `limit_peer_pps` | `5000` | 0 to 10000000, 0 disables | Relayed packets one player may send per second, to anyone. Over it they are dropped. |
 | `limit_discovery_pps` | `50` | 0 to 10000000, 0 disables | Of those, LAN searches (broadcasts on port 1001, routed by `search_routing`). |
 | `limit_unanswered_pps` | `1000` | 0 to 10000000, 0 disables | Of those, packets to a player who has not answered the sender. |
-| `limit_ip_pps` | `60000` | 0 to 10000000, 0 disables | Relayed packets per second from everyone sharing one IP address. |
+| `limit_ip_pps` | `80000` | 0 to 10000000, 0 disables | Relayed packets per second from everyone sharing one IP address. |
 | `limit_fanout_pps` | `100000` | 0 to 10000000, 0 disables | Broadcast copies sent per second across the whole relay. |
 | `max_peers_per_ip` | `128` | 1 to 4096 | Simultaneous players sharing one IP address. |
-| `online_version_min` | `0` | 0 to 4294967295 | The oldest online version the relay accepts. A game that does not send a version counts as version 1. |
-| `online_version_max` | `4294967295` | 0 to 4294967295 | The newest online version the relay accepts. With both keys left out, every version is accepted. A game outside the range is refused on new registration and the relay counts it in `/status` (`version_refused`). An invalid value stops the relay at start, and a reload with one keeps the last good range. |
+| `online_version_min` | `2` | 0 to 4294967295 | The oldest online version the relay accepts. A game that does not send a version counts as version 1. |
+| `online_version_max` | `4294967295` | 0 to 4294967295 | The newest online version the relay accepts. With both keys left out, the relay accepts version 2 and later. A game outside the range is refused on new registration and the relay counts it in `/status` (`version_refused`). An invalid value stops the relay at start, and a reload with one keeps the last good range. |
 
 The example file ships with sample text in Portuguese ("Meu Servidor"); replace it.
 
@@ -118,7 +118,11 @@ nick check: off (no identity_master_key in server.toml)
 
 ### Rooms above 16 players
 
-Set `online_version_min = 2` in `server.toml` before allowing large rooms. Leave `online_version_max` unset unless you need an upper limit. The game sends version 2. Version 1 clients can crash in rooms with 17 or more players. This check applies to every new registration, even for small rooms. Reloading leaves existing players connected.
+By default, `online_version_min = 2` allows rooms of up to 31 players. A race still takes at most 16 racers. A relay with these defaults refuses version 1 even in small rooms.
+
+To admit version 1, set `online_version_min = 1` in `server.toml`. This caps **every room at 16 players**. Raising the minimum back to 2 stops new version 1 connections. The cap stays until the last version 1 player leaves. If an old file sets only `online_version_max = 1`, it accepts version 1 alone.
+
+When upgrading a relay, change `limit_unanswered_pps = 200` to `limit_unanswered_pps = 1000` if the old value is still in your file.
 
 Players with version checks see **Different version** and an explanation when they try to join. Earlier clients may just see an unresponsive server. See [Online Play](Online-Play#session-size).
 
@@ -185,17 +189,17 @@ Behavior: a register with a gamertag is only answered when its source IP proved 
 The panel uses the relay's TCP port (UDP port plus one). The dashboard and its API accept local connections only. Mod downloads use the same port and can be public.
 
 1. Read `relay_admin.key` in the relay data folder. The startup log gives the path. Keep the key and full URL private.
-2. On the server, open `http://127.0.0.1:31001/?key=KEY` with your key in place of `KEY`. For remote access, run `ssh -N -L 127.0.0.1:31001:127.0.0.1:31001 user@server` on your computer and open the same address there. Substitute your SSH login and host. Change both ports if needed. Close the SSH connection when done. Never expose the panel through a public proxy.
-3. Open **Sessions** to inspect rooms or **Players** to select a player. **Kick** disconnects them. **Ban address** affects everyone at that address. Manage saved bans under **Bans**.
+2. On the server, open `http://127.0.0.1:31001/?key=KEY` with your key in place of `KEY`. For remote access, run `ssh -N -L 127.0.0.1:31001:127.0.0.1:31001 user@server` on your computer and open the same address there. Substitute your SSH login and host. The local port must match the relay’s TCP port. If you change it, use the same number in both places in the command and in the browser. Close the SSH connection when done. Never expose the panel through a public proxy.
+3. Open **Sessions** to inspect rooms or **Players** to select a player. **Kick** disconnects them. **Ban address** affects everyone at that address. Manage saved bans under **Bans**. Make changes from the dashboard itself. The relay rejects changes from other pages.
 
 | Path | Effect |
 |---|---|
 | `/` | The dashboard page. It reads the key from its URL. |
 | `/api/state` | JSON snapshot, updated every 500 ms while requested. |
-| `/api/kick?ip=<ip>&key=...` | Drop a peer with a short cooldown. |
-| `/api/ban?ip=<ip>&key=...` | Block an IP. |
-| `/api/unban?ip=<ip>&key=...` | Remove a ban. |
-| `/api/name?name=<text>&key=...` | Rewrite `relay_name.txt`; a name in `server.toml` takes precedence. |
+| `POST /api/kick?ip=<ip>&key=...` | Drop a peer with a short cooldown. |
+| `POST /api/ban?ip=<ip>&key=...` | Block an IP. |
+| `POST /api/unban?ip=<ip>&key=...` | Remove a ban. |
+| `POST /api/name?name=<text>&key=...` | Rewrite `relay_name.txt`; a name in `server.toml` takes precedence. |
 
 The key survives restarts. The relay saves bans in `relay_bans.txt`.
 

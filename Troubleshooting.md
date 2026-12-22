@@ -162,6 +162,8 @@ See the troubleshooting table in [Custom Music](Custom-Music#troubleshooting). C
 
 ## Online
 
+If **My profile** says your key is temporary, close other copies of the game, check that you can write to your identity folder and restart the game before claiming or recovering a name.
+
 See the troubleshooting table in [Online Play](Online-Play#troubleshooting) and the log reference in [Relay Server](Relay-Server#reading-the-log). A `--join_server` that fails writes its reason to `logs/join_server.txt`; the table under [Joining a server from the command line](Online-Play#joining-a-server-from-the-command-line) says what each reason means.
 
 ## Vinyls and photo mode

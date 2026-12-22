@@ -44,7 +44,8 @@ Go online on the same server as your friend. The relay must support friends and 
 |---|---|
 | Description | On **My profile**, enter text under **ABOUT YOU** and select **Save**. Links aren't allowed. |
 | Favorite car | On **My profile**, select **Use** followed by the current car's name, or **Clear car**. |
-| Picture (Windows only) | On **My profile**, select **Choose picture...** and pick a PNG, JPEG or BMP up to 16 MiB. The game crops the center square and sends a 96 × 96 image to the relay. The original file stays on your computer. Select **Remove picture** while connected to clear it. A friend may still see a previously loaded copy. |
+| Picture (Windows, Linux and Mac) | On **My profile**, select **Choose picture...** and choose a PNG, JPEG or BMP. The limits are 16 MiB, 16 megapixels and 8192 pixels per side. Check the 96 × 96 preview. The game crops the center square and turns transparent areas black. Select **Share picture** to send that image to the relay or **Cancel** to discard it. The original file stays on your computer. |
+| Remove your picture | On **My profile**, select **Remove picture**. Friends may still see a previously loaded copy. |
 | Pictures you see | Under **Friends > Privacy**, switch **Friends' pictures** to **Hidden**. This hides other players' pictures on your screen. Your own picture stays on your card. |
 | Visibility | Under **Friends > Privacy**, set **Appear** to **Online**, **Only in a session** or **Offline**. You can also change **Who can join me**, **Friend requests**, **Add me by code**, **Show when I was last seen** and **Show what I'm doing**. |
 
@@ -54,9 +55,9 @@ While connected, the game sends the relay your card, privacy choices, player IDs
 
 ## Session size
 
-Any player on online version 2 can host a large room. In the host menu, use the player limit to choose a room size up to **31**, including yourself. A race still takes **16 racers** at most. The host’s `net_max_players` setting controls the highest choice and defaults to 31. Change it in `larecomp.toml` and restart. Even if you set it to 16, you can join larger rooms.
+On a server with the default settings, any player running online version 2 can host a large room. In the host menu, use the player limit to choose a room size up to **31**, including yourself. A race still takes **16 racers** at most. The host’s `net_max_players` setting controls the highest choice and defaults to 31. Change it in `larecomp.toml` and restart. Even if you set it to 16, you can join larger rooms.
 
-This game sends online version **2**. Version 1 games can crash in rooms above 16. Update before joining. A relay requiring version 2 rejects older games even for small rooms.
+This game sends online version **2**. By default, the relay refuses version 1 even for small rooms. If the operator allows version 1, every room on that relay is limited to **16 players**, including rooms hosted by players on version 2.
 
 ## Server browser (F6)
 
@@ -163,7 +164,7 @@ Facts from the code:
 - The identity is kept outside the save folder, so sharing a save shares no identity. The same save on another PC starts a new identity (new XUID); the nick needs a backup or its recovery code to follow.
 - A recovery code is shown once. The window keeps it until you confirm you wrote it down.
 - If someone uses your recovery code, the nick moves to them after a hold unless you cancel from the window. The hold is set by the master (default 168 hours).
-- A nick unused for the master's expiry (default 90 days) is free again.
+- By default, the server keeps your nick for 90 days after your last visit. It can take up to six more hours before someone else can claim it.
 - The key is a file in the identity folder (`<id>.key`, sealed for your Windows user). It is never overwritten without a copy: importing a backup of another key keeps the key it replaces as `<id>.key.replaced-<time>` beside it, and a key file the game cannot read is moved aside as `<id>.key.unreadable` (a second one as `.unreadable-2`, and so on). If a file cannot be moved aside the game leaves it alone, runs on a new identity that is not saved, and says so in the log.
 - A key file is written to a temporary file, flushed, and then moved into place, so a crash or a power cut leaves the old key.
 

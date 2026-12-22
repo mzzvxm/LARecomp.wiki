@@ -225,7 +225,7 @@ Rows without a cvar:
 
 | Menu | Row | Effect | Source |
 |---|---|---|---|
-| GAMEPLAY > CARBON FIBER | HOOD, TRUNK, DOORS, ROOF, BUMPERS, FENDERS & SKIRTS, SPOILER, GRILL & INTERCOOLER | Choose PAINT or CARBON for each group. The paint shop also has a CARBON FIBER page. The choice is saved with the car. ROOF can hide a convertible’s soft top. | `src/mc_engine/menus/pause_menu.cpp` |
+| GAMEPLAY > CARBON FIBER | HOOD, TRUNK, DOORS, ROOF, BUMPERS, FENDERS & SKIRTS, SPOILER, GRILL & INTERCOOLER | Choose PAINT or CARBON for each group. The paint shop also has a CARBON FIBER page. The choice is saved with the car. Choosing CARBON for ROOF removes a convertible’s soft top. | `src/mc_engine/menus/pause_menu.cpp` |
 | EXTRAS > CUTSCENES | Play | Action; plays the chosen `cutscene_replay` cutscene. | `src/mc_engine/menus/pause_menu.cpp` |
 | DEBUG > FIXES | Reset | Puts the debug settings back to their defaults. | `src/mc_engine/menus/debug_menu_pages.cpp` |
 | DEBUG > RENDERING | RENDERER | NATIVE, XENIA D3D12 or XENIA VULKAN: the renderer the next start runs (`gpu.driver`). The row holds the choice; leaving the menu writes `gpu.driver` to `larecomp.toml` and offers RESTART NOW. Grey (`RENDERER (LAUNCH OPTION)`) while `--gpu.driver` or `REX_GPU_DRIVER` is set. The XENIA renderer is the hidden compatibility renderer. | `src/mc_engine/menus/debug_menu_pages.cpp` |
@@ -234,7 +234,7 @@ Rows without a cvar:
 | DEBUG > INFO | Show changed, Copy launch args, Reset | List the debug settings not at their default in the log, put their launch arguments on the clipboard, put them back to default. | `src/mc_engine/menus/debug_menu_pages.cpp` |
 | QUIT | Yes, No, Restart | Close the game (the cursor starts on No), or restart it. | `src/mc_engine/menus/pause_menu.cpp` |
 
-In the paint shop, open **CARBON FIBER** and switch each group between **PAINT** and **CARBON**. **TRUNK** includes the stock lid. Each car keeps its own choices. The same groups are available under **GAMEPLAY > CARBON FIBER**.
+In the paint shop, open **CARBON FIBER** and switch each group between **PAINT** and **CARBON**. **TRUNK** includes the stock lid. **ROOF (DROPS SOFT TOP)** removes the soft top when you choose **CARBON**. On a motorcycle, **TAIL, TANK & COWL** changes all three together. The other rows say **UNAVAILABLE**. Each vehicle keeps its own choices.
 
 ## Environment variables
 
@@ -315,7 +315,7 @@ Types, defaults, ranges and help text come from the settings declarations.
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
-| `carbon_all_parts` | bool | `true` | - | toml / CLI | Enables carbon fiber for the eight groups on the paint shop’s CARBON FIBER page. Debug only. | `src/mc_engine/gameplay/carbon_parts.cpp` |
+| `carbon_all_parts` | bool | `true` | - | toml / CLI | Enables the carbon finish for eight groups on cars and one on motorcycles. Debug only. | `src/mc_engine/gameplay/carbon_parts.cpp` |
 | `dbg_print` | bool | `false` | - | toml / CLI | Enable DbgPrint console outputs. Needs a restart. Debug only. | `src/mc_engine/hooks/diagnostics.cpp` |
 | `real_frame_delta` | bool | `true` | - | debug menu: FIXES > REAL FRAME DELTA; toml / CLI | Feeds the simulation the measured frame time instead of the engine's fixed 30 Hz timestep, and unlocks presentation from every-other-vblank. Required for correct physics, camera and traffic above 30 FPS. This is NOT a frame rate cap - see fps_limit for that. Debug only. | `src/mc_engine/hooks/frame_timing.cpp` |
 | `intro_original_speed` | bool | `true` | - | menu: RECOMP SETTINGS > ORIGINAL INTRO SPEED; toml / CLI | Present the start-up legal screens and logos 30 times a second, as the console does. They are drawn by a loop that never runs the engine timer, so fps_limit never reached them and they played as fast as the host could present. The screens play before the pause menu can be opened, so a change made there is seen at the next start. | `src/mc_engine/hooks/frame_timing.cpp` |
@@ -825,7 +825,7 @@ Driving no longer has a separate **Pause** binding. Set **Start / Pause** under 
 | `rmr_server` | string | `""` | - | toml / CLI | Rate My Ride server as host[:port], used only while online is on. Empty = the online relay host (mcla_online_server) when online is enabled, otherwise a local store shared by the profiles on this PC. "local" forces the local store. | `src/mc_engine/online/rate_my_ride/rmr_client.cpp` |
 | `rmr_server_port` | int32 | `31002` | - | toml / CLI | TCP port of the Rate My Ride server when it runs on the relay host (default 31002). A port typed into rmr_server overrides it. | `src/mc_engine/online/rate_my_ride/rmr_client.cpp` |
 | `rmr_diag` | bool | `false` | - | debug menu: LOGGING > RMR DIAG; toml / CLI | Log every Rate My Ride request and record in detail. Debug only. | `src/mc_engine/online/rate_my_ride/rmr_client.cpp` |
-| `online_master_server` | string | `62.83.162.74:31003` | - | toml / CLI | Server list for the server browser (F6): host or host:port of a larecomp_master_server (port 31003 if omitted). Blank (empty or only spaces) = no list: only server_browser_servers and the current server. Deleting the setting brings the default back. | `src/mc_engine/online/server_browser/browser_query.cpp` |
+| `online_master_server` | string | `62.83.162.74:31003` | - | toml / CLI | Server list for the **Servers** tab: host or host:port of a larecomp_master_server (port 31003 if omitted). Blank (empty or only spaces) = no list: only server_browser_servers and the current server. Deleting the setting brings the default back. | `src/mc_engine/online/server_browser/browser_query.cpp` |
 | `server_browser_servers` | string | `""` | - | toml / CLI | Your own servers for the server browser, comma-separated host:port. | `src/mc_engine/online/server_browser/browser_ui.cpp` |
 | `server_browser_show_icons` | bool | `true` | - | toml / CLI | Server browser: show each server's icon. | `src/mc_engine/online/server_browser/browser_ui.cpp` |
 | `server_browser_pending` | string | `""` | - | toml / CLI | Set by the server browser when a room needs another server: the room to offer right after the restart (address\|vip\|label). Cleared once used. Debug only. | `src/mc_engine/online/server_browser/browser_ui.cpp` |
@@ -846,7 +846,7 @@ Driving no longer has a separate **Pause** binding. Set **Start / Pause** under 
 | `net_sync_blend_from_vis` | bool | `false` | - | toml / CLI | Start each adjustment from the position on screen. Off keeps the game’s behavior. | `src/mc_engine/online/net_sync_rate.cpp` |
 | `net_sync_priority` | bool | `false` | - | toml / CLI | Send an early update when the car changes course abruptly, for example after a collision. | `src/mc_engine/online/net_sync_rate.cpp` |
 | `net_sync_trace` | bool | `false` | - | toml / CLI | Log distance to the first other player on each update. Debug only. | `src/mc_engine/online/net_sync_rate.cpp` |
-| `net_max_players` | int32 | `31` | - | toml / CLI | Highest room size you can host (2 to 31). This does not limit the rooms you can join. A race takes at most 16 racers. 16 is the game's own limit; above 16 the menu lists 2, 4, ... and the odd value itself as the last entry. Needs a restart. | `src/mc_engine/online/max_players.cpp` |
+| `net_max_players` | int32 | `31` | - | toml / CLI | Highest room size the host menu offers (2 to 31). This setting does not limit the rooms you can join. Relays that accept online version 1 cap all rooms at 16. A race takes at most 16 racers. 16 is the game's own limit; above 16 the menu lists 2, 4, ... and the odd value itself as the last entry. Needs a restart. | `src/mc_engine/online/max_players.cpp` |
 
 ### `Discord` (5)
 
