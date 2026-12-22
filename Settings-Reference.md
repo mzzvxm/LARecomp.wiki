@@ -225,7 +225,7 @@ Rows without a cvar:
 
 | Menu | Row | Effect | Source |
 |---|---|---|---|
-| GAMEPLAY > CARBON FIBER | HOOD, TRUNK, DOORS, ROOF, BUMPERS, FENDERS & SKIRTS, SPOILER, GRILL & INTERCOOLER | Choose PAINT or CARBON for each group. The paint shop also has a CARBON FIBER page. The choice is saved with the car. Choosing CARBON for ROOF removes a convertible’s soft top. | `src/mc_engine/menus/pause_menu.cpp` |
+| GAMEPLAY > CARBON FIBER | HOOD, TRUNK, DOORS, ROOF, BUMPERS, FENDERS & SKIRTS, SPOILER, GRILL & INTERCOOLER | Choose PAINT or CARBON for each group. The paint shop also has a CARBON FIBER page. The choice is saved with the car. ROOF is there only on a car with a soft top, and CARBON takes the top off. | `src/mc_engine/menus/pause_menu.cpp` |
 | EXTRAS > CUTSCENES | Play | Action; plays the chosen `cutscene_replay` cutscene. | `src/mc_engine/menus/pause_menu.cpp` |
 | DEBUG > FIXES | Reset | Puts the debug settings back to their defaults. | `src/mc_engine/menus/debug_menu_pages.cpp` |
 | DEBUG > RENDERING | RENDERER | NATIVE, XENIA D3D12 or XENIA VULKAN: the renderer the next start runs (`gpu.driver`). The row holds the choice; leaving the menu writes `gpu.driver` to `larecomp.toml` and offers RESTART NOW. Grey (`RENDERER (LAUNCH OPTION)`) while `--gpu.driver` or `REX_GPU_DRIVER` is set. The XENIA renderer is the hidden compatibility renderer. | `src/mc_engine/menus/debug_menu_pages.cpp` |
@@ -234,7 +234,7 @@ Rows without a cvar:
 | DEBUG > INFO | Show changed, Copy launch args, Reset | List the debug settings not at their default in the log, put their launch arguments on the clipboard, put them back to default. | `src/mc_engine/menus/debug_menu_pages.cpp` |
 | QUIT | Yes, No, Restart | Close the game (the cursor starts on No), or restart it. | `src/mc_engine/menus/pause_menu.cpp` |
 
-In the paint shop, open **CARBON FIBER** and switch each group between **PAINT** and **CARBON**. **TRUNK** includes the stock lid. **ROOF (DROPS SOFT TOP)** removes the soft top when you choose **CARBON**. On a motorcycle, **TAIL, TANK & COWL** changes all three together. The other rows say **UNAVAILABLE**. Each vehicle keeps its own choices.
+In the paint shop, open **CARBON FIBER** and switch each group between **PAINT** and **CARBON**. **TRUNK** includes the stock lid. **ROOF (DROPS SOFT TOP)** can be chosen only on a car with a soft top, and **CARBON** takes the top off. On a motorcycle, only **TAIL, TANK & COWL** can be chosen, and it changes all three together. Each vehicle keeps its own choices.
 
 ## Environment variables
 
