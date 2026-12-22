@@ -95,7 +95,7 @@ If you played without a car mod, the cars you owned from it are gone from your g
 2. Open your user data folder, then your profile's folder, then `545407F8`.
 3. Open `Saved with mod cars` and pick the folder with the date you want.
 4. Copy its `mc4.sav` over the file `545407F8` > `00000001` > `mc4.sav` > `mc4.sav`.
-5. Copy `mc4_owned_cars.bin` and `mc4_vehicle_records.bin` from the same folder into `545407F8` itself. If one of the two is not in the folder with the date, move the one in `545407F8` somewhere else.
+5. Copy all the other files from the same folder into `545407F8` itself, over the ones that are there.
 6. Start the game.
 
 The game keeps up to five of these copies and never deletes them itself. When there are five, it makes no new one until you remove some.
