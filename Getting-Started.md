@@ -11,7 +11,7 @@ Open the [LARecomp releases](https://github.com/mzzvxm/LARecomp/releases) and fi
 | System | Download | How to open it |
 |---|---|---|
 | Windows (x86-64, Direct3D 12 or Vulkan) | `LARecompLauncher.exe` | Double-click it. If SmartScreen warns you, choose **More info** then **Run anyway** if available. For Smart App Control, see [Troubleshooting](Troubleshooting#installing-the-launcher-and-game). |
-| Linux (x86-64, Vulkan) and Steam Deck | The file starting with `LARecomp-Launcher-` and ending in `-x86_64.AppImage` | Right-click it, open **Properties > Permissions** and allow it to run as a program. In Dolphin, tick **Is executable**. Open the file. |
+| Linux (x86-64, Vulkan) and Steam Deck | The file starting with `LARecomp-Launcher-` and ending in `-x86_64.AppImage` | Right-click it, open **Properties > Permissions** and allow it to run as a program. In Dolphin, tick **Is executable**. Open the file. Steam Deck hardware is unverified. |
 | Mac (Apple silicon, macOS 26 or later) | `LARecomp-Launcher-macOS-arm64.zip` | Double-click the ZIP, then open **LARecomp Launcher**. If macOS cannot verify the developer, open **System Settings > Privacy & Security**, scroll down to **Open Anyway** and confirm. |
 
 ### Set up the game
