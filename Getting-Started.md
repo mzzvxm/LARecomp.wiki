@@ -18,7 +18,7 @@ Open the [LARecomp releases](https://github.com/mzzvxm/LARecomp/releases) and fi
 
 1. Select **Start**.
 2. On **Game**, select **Choose the disc image** and open your `.iso`. You can leave it as one file. For an extracted copy, select **Choose a folder** and pick the folder that contains `default.xex`. Wait for the check to finish, then select **Next**.
-3. On **Folder**, choose where to install LARecomp. Use the suggested folder or **Browse** for an empty folder on a local drive. Check the space shown here. Allow about 5 GB on Windows or 6 GB on Linux or Mac, plus room for the game files if copied. Setup extracts the game from an ISO and leaves the ISO in place. Select **Next**.
+3. On **Folder**, choose where to install LARecomp. Use the suggested folder or **Browse** for an empty folder on a local drive. Check the space shown here. Allow about 6 GB, plus room for the game files if copied. Setup extracts the game from an ISO and leaves the ISO in place. Select **Next**.
 4. On **Channel**, choose **Stable** for the released version. Select **Next**.
 5. Check the summary and select **Install**. Stay connected to the internet. The launcher downloads what it needs, builds the game on your computer and prepares the graphics. This can take a while.
 6. On Mac, if **APPLE'S COMMAND LINE TOOLS** appears, select **Install** and follow Apple's prompts. Allow a few extra GB. Leave the launcher open while it waits. If the installer never opens, select **Install again**.
