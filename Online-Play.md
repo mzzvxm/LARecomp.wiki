@@ -21,21 +21,58 @@ The game's own System Link session layer is used. LAN broadcast cannot cross pro
 - `--join_server` (a launch argument, see [Joining a server from the command line](#joining-a-server-from-the-command-line)) switches online on for one run, on the server it names.
 - While online is off, the game contacts no server on its own. The server browser asks nothing, clears its list and says "Online is off. Turn it on in SYSTEM LINK."; the online pop-up asks no relay for its name or icon; Rate My Ride and leaderboards stay on this PC. What you start yourself still goes out: `--join_server`, the mod browser, REAL weather (see [Settings Reference](Settings-Reference)) and Discord presence through your Discord app.
 
+## Open the online window
+
+Press **F6** to open **LARECOMP ONLINE**. It starts on **Servers** and remembers the last tab you used while the game is running. Press **F6** again to close it. On a Mac where F6 controls a system feature, hold **Fn** or **Globe** while pressing **F6**.
+
+With a controller, open **SYSTEM LINK** or **XBOX LIVE** and select **SERVER BROWSER** or **FRIENDS**. Use **LB** and **RB** to move between **Servers**, **Friends**, **My profile** and [Mods](Mod-Browser). While the window is open, your controls go to the window.
+
+F5, F8 and Ctrl+F6 have no separate shortcuts by default. Use **Mods** for the old F5 window and **My profile** for the old F8 window.
+
+## Friends and player cards
+
+Go online on the same server as your friend. The relay must support friends and verify your names. Check **Online identity** on the right of **My profile** if the server won’t accept your name.
+
+1. Open **Friends > Add**. One of you selects **Copy** under **YOUR FRIEND CODE** and shares the code with the other. Keep your name recovery code private.
+2. The other player selects **Paste** under **ADD SOMEONE**, then **Send request**. If you've already played together, you can use **Recent > Add friend** instead. Guests cannot be added.
+3. The recipient opens **Friends > Requests** and selects **Accept**. If the owner is offline, the game keeps the code and sends the request when they come online.
+4. In **Friends**, use **Invite** or **Join** when available. Select **... > View profile** to see a friend's card. The game's **GAMER CARD** also opens a player card. To remove a friend, select **... > Remove friend** and press it again to confirm.
+
+### Your card and privacy
+
+| To change | What to do |
+|---|---|
+| Description | On **My profile**, enter text under **ABOUT YOU** and select **Save**. Links aren't allowed. |
+| Favorite car | On **My profile**, select **Use** followed by the current car's name, or **Clear car**. |
+| Picture (Windows only) | On **My profile**, select **Choose picture...** and pick a PNG, JPEG or BMP up to 16 MiB. The game crops the center square and sends a 96 × 96 image to the relay. The original file stays on your computer. Select **Remove picture** while connected to clear it. A friend may still see a previously loaded copy. |
+| Pictures you see | Under **Friends > Privacy**, switch **Friends' pictures** to **Hidden**. This hides other players' pictures on your screen. Your own picture stays on your card. |
+| Visibility | Under **Friends > Privacy**, set **Appear** to **Online**, **Only in a session** or **Offline**. You can also change **Who can join me**, **Friend requests**, **Add me by code**, **Show when I was last seen** and **Show what I'm doing**. |
+
+Friends can see pictures in the list and on cards. The relay shares your picture, description and favorite car with mutual friends while you're visible to them. Neither player can have blocked the other. Other players can still see your name in a room.
+
+While connected, the game sends the relay your card, privacy choices, player IDs for friends, outgoing requests and blocks, and codes you're looking up. With **Show what I'm doing** on (the default), it also sends your activity and current car. Appearing offline controls what friends see. To disconnect, turn off **ONLINE** in **SYSTEM LINK**.
+
 ## Session size
 
-The host menu can offer up to 31 players. A race still takes up to 16 racers. To change the host menu's upper limit, set `net_max_players` in `larecomp.toml` and restart. Use 16 for the game's original session limit.
+Any player on online version 2 can host a large room. In the host menu, use the player limit to choose a room size up to **31**, including yourself. A race still takes **16 racers** at most. The host’s `net_max_players` setting controls the highest choice and defaults to 31. Change it in `larecomp.toml` and restart. Even if you set it to 16, you can join larger rooms.
+
+This game sends online version **2**. Version 1 games can crash in rooms above 16. Update before joining. A relay requiring version 2 rejects older games even for small rooms.
 
 ## Server browser (F6)
 
-Opens with F6 (`bind_server_browser`) or the SERVER BROWSER row in the SYSTEM LINK and XBOX LIVE menus. It lists every relay the master lists plus your own, with icon, name, description, players and ping, and each relay's rooms with what they are playing. You can join one. While it is open the game gets no input; keyboard, mouse and a pad drive the window.
+Choose **Servers**. Search for a server, room or host, sort by **Best ping**, **Most players** or **Name**, or tick **With players**. Ping bars show how quickly each server answers. The list groups **MY SERVERS** and **SERVERS**, with an **Offline** section for servers that didn't answer. Enter a server address and select **Add server**.
 
-Joining uses the game's Quick Match: the browser names the host by its vip, the game's search keeps only that host, and the join script does the rest. "Play on this server" joins any session of that mode on the relay or hosts one for the next player. If the host is gone, the join is turned into the game's own "networking problem" error instead of making you host.
+Select a server on the left to see its details and **OPEN ROOMS** on the right. **Save to my servers** keeps it in your list. A **friend** label marks a room hosted by a friend. Select **Join** beside a room with space, or choose **Cruise here** or **Race here** to join or start a session.
+
+The browser normally checks again every 20 to 25 seconds while open. It can reuse the server list for a minute. Failed checks lengthen the wait to about two minutes. **Refresh** asks for a fresh list and checks the servers right away.
+
+Joining uses the game's Quick Match: the browser names the host by its vip, the game's search keeps only that host, and the join script does the rest. If the host is gone, the join is turned into the game's own "networking problem" error instead of making you host.
 
 Joining from the pause menu: with the pause menu open on the SYSTEM LINK or XBOX LIVE page, the browser starts the search from that page and closes nothing, as the game's own QUICK CRUISE does. From any other state the join closes the pause menu first (only when one is open), waits until the game runs again, goes to the page and waits for it to finish loading, then checks that the search started (it asks again, twice, when it did not). A join is not started from a race, from the garage or while you are already in an online session: the browser says why (see the reasons below, and the table of [Joining a server from the command line](#joining-a-server-from-the-command-line)). "Done" in `logs/join_server.txt` means the game is in a session. A join you click while the city is still loading also waits for the game's start-up message box to close, if one is on screen; one that stays open for 2 minutes cancels the join (`message_box`).
 
 If a room belongs to a relay other than the one you are on, the browser stores the room in `server_browser_pending` and restarts to switch servers.
 
-Each relay accepts a range of the game's online version (an operator setting, see [Relay Server](Relay-Server)). The number goes up only when something that matters for playing together changes. A relay whose range does not include your game is marked "Different version" in the list, and joining it, switching ONLINE on, F4 or `--join_server` against it stops before connecting with one of two sentences: "Your version of LARecomp is too old for this server. Update the game, then try again." or "This server hasn't been updated for your version of LARecomp yet. Try another server, or switch to Stable in the launcher." A relay too old to report a range is treated as accepting every version. An older game cannot show these sentences: a relay that refuses it looks to it like a server that did not answer.
+Each relay accepts a range of the game's online version (an operator setting, see [Relay Server](Relay-Server)). The number goes up only when something that matters for playing together changes. A relay whose range does not include your game is marked "Different version" in the list, and joining it, switching ONLINE on, F4 or `--join_server` against it stops before connecting with one of two sentences: "Your version of LARecomp is too old for this server. Update the game, then try again." or "This server hasn't been updated for your version of LARecomp yet. Try another server, or switch to Stable in the launcher." A relay too old to report a range is treated as accepting every version. Games that predate version checks may just see a server that does not answer.
 
 | Cvar | Default | Effect |
 |---|---|---|
@@ -100,11 +137,11 @@ updated=<unix seconds>
 | `in_session` | You are already in an online session: leave it from the pause menu first, then join. |
 | `no_session` | The game's search did not start or join a session. |
 
-## Nick check and identity (F8)
+## Nick check and identity
 
 A relay may check gamertags. When it does, a nick only plays from a PC that proves it owns the nick on the master the relay names. Until the proof lands the relay does not answer the register, so the game finds no server and keeps retrying. A new game session gets a grace period (default 20 seconds, set by the relay) before its nick must be proved.
 
-F8 (`bind_identity`) opens the identity window. It opens by itself when something needs you. It shows who you are online, whether the server admits the nick, the recovery code to write down, a transfer to cancel, a nick to recover, and a password-protected backup.
+Open **My profile** and look under **Online identity**. This page shows who you are online, whether the server admits the nick, the recovery code to write down, a transfer to cancel, a nick to recover, and a password-protected backup.
 
 Status texts of the window and what they mean:
 
@@ -132,13 +169,13 @@ Facts from the code:
 
 ## The identity commands of the tool
 
-`larecomp_online_tool identity ...` does from the command line what the F8 window does: it shows who a profile is, asks a relay what it says about the nick, backs the key up, restores it, handles the recovery code, moves a nick with its code, stops someone else moving it, and renames the gamertag. It uses the game's own identity code, so a key written by one is read by the other, byte for byte. A launcher runs it; the commands and their JSON are in `src/mc_engine/online/online_tool/README-identity.md`.
+`larecomp_online_tool identity ...` does from the command line what **My profile** does: it shows who a profile is, asks a relay what it says about the nick, backs the key up, restores it, handles the recovery code, moves a nick with its code, stops someone else moving it, and renames the gamertag. It uses the game's own identity code, so a key written by one is read by the other, byte for byte. A launcher runs it; the commands and their JSON are in `src/mc_engine/online/online_tool/README-identity.md`.
 
 | Command | Does |
 |---|---|
 | `identity show` | The gamertag and the key's fingerprint. Local, instant, safe while the game runs. |
-| `identity check --server host[:port]` | What F8 shows: does the relay check nicks, and is this nick verified, taken or coming to you. It asks the nick server only with `--claim` (registers the nick if it is free) or `--refresh`. |
-| `identity backup`, `identity restore` | The password-protected backup file, as F8's Export and Import. |
+| `identity check --server host[:port]` | What **My profile** shows: does the relay check nicks, and is this nick verified, taken or coming to you. It asks the nick server only with `--claim` (registers the nick if it is free) or `--refresh`. |
+| `identity backup`, `identity restore` | The password-protected backup file, as in **My profile > Backup file**. |
 | `identity recovery show`, `check`, `confirm`, `remind` | The recovery code: show it, check a typed one, confirm that you wrote it down, set the reminder. |
 | `identity recover`, `identity cancel` | Move a nick to this PC with its recovery code; stop someone else moving it. |
 | `identity rename` | A new gamertag (optionally claimed on a server). |
@@ -182,7 +219,7 @@ Full rows with sources: [Settings Reference](Settings-Reference#online).
 
 ## The command-line tool
 
-`larecomp_online_tool` is a small program built with the game (the CMake target `larecomp_online_tool`, next to `larecomp_relay_server` and `larecomp_master_server`; no SDK, no game running, no settings file). It asks the servers what the game's own screens ask: the server list and each relay's name, players, rooms, mods and icon (what F6 shows), and the Rate My Ride, leaderboards and tournament screens' data. It prints one JSON document on stdout per call and nothing else there. A launcher runs it; an operator can too. It is read-only except where said below, and it is built from the game's own code (the same messages, the same text cleaning, the same Rate My Ride and leaderboard codecs), so the game and the tool read an answer the same way.
+`larecomp_online_tool` is a small program built with the game (the CMake target `larecomp_online_tool`, next to `larecomp_relay_server` and `larecomp_master_server`; no SDK, no game running, no settings file). It asks the servers what the game's own screens ask: the server list and each relay's name, players, rooms, mods and icon (what **Servers** shows), and the Rate My Ride, leaderboards and tournament screens' data. It prints one JSON document on stdout per call and nothing else there. A launcher runs it; an operator can too. It is read-only except where said below, and it is built from the game's own code (the same messages, the same text cleaning, the same Rate My Ride and leaderboard codecs), so the game and the tool read an answer the same way.
 
 | Command | Asks |
 |---|---|
@@ -216,7 +253,7 @@ Full rows with sources: [Settings Reference](Settings-Reference#online).
 
 | Symptom | Check |
 |---|---|
-| Game finds no server | The relay may be refusing your nick (log: `REFUSED gt=... nick not verified on this relay`). Open F8 and read the status. |
+| Game finds no server | The relay may be refusing your nick (log: `REFUSED gt=... nick not verified on this relay`). Open **My profile** and read the status. |
 | Browser shows no relays | `online_master_server` empty or unreachable; add your relay to `server_browser_servers`. |
 | Join fails with "networking problem" | The host left before the join finished. |
 | Rate My Ride says "server not available" | `rmr_enabled` is off, or `rmr_server` points at a server that is down. |

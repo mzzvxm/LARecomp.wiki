@@ -19,16 +19,30 @@ larecomp_rmr_server [--port 31002] [--bind <ip>] [--data <dir>]
 
 Run it on the same machine as the [Relay Server](Relay-Server). Players with online enabled reach it at the relay's address on TCP 31002 (`rmr_server_port`), or at another host named in `rmr_server`. Open **TCP 31002** inbound on the host's firewall, like UDP 31000 for the relay.
 
+## Limits
+
+Both daily limits apply. Players sharing a public IP share the address allowance. Each owner also has a separate allowance. The day changes at midnight UTC.
+
+| Action | Per address | Per owner |
+|---|---|---|
+| New rides | 1,000 (`--new-rides-per-address-per-day`) | 20 (`--new-rides-per-owner-per-day`) |
+| Writes, including uploads, overwrites and owner data | 2,500 (`--writes-per-address-per-day`) | 50 (`--writes-per-owner-per-day`) |
+| Ratings and purchases together | 25,000 (`--ratings-per-address-per-day`) | 500 (`--ratings-per-owner-per-day`) |
+| New leaderboard rows | 25,000 (`--new-lb-rows-per-address-per-day`) | 500 (`--new-lb-rows-per-owner-per-day`) |
+
+Updating an existing leaderboard row does not use a new row. Storage defaults to 10,000 rides (`--max-rides`) and 2 GiB of ride files (`--max-ride-bytes`). Leaderboards allow 1,024 views (`--max-lb-views`), 200,000 rows (`--max-lb-rows`) and 64 MiB (`--max-lb-bytes`).
+
+The HTTP listener accepts up to 768 open connections and requests a listen backlog of 128. Status requests on the two game endpoints share the per-address control limit. A request over that limit returns HTTP 429.
+
 ## Data
 
 | Path | Contents |
 |---|---|
-| `<dir>/rmr.db` | Rate My Ride records. |
+| `<dir>/rmr.sqlite3` | Rate My Ride records. |
 | `<dir>/` | The uploaded files. |
-| `<dir>/leaderboards/leaderboards.db` | Leaderboards. |
+| `<dir>/leaderboards/leaderboards.sqlite3` | Leaderboards. |
 | `<dir>/tournament.txt` | Optional overrides for the running tournament, written by the operator. See [Online Tournament](Online-Tournament#tournamenttxt-optional-written-by-you). |
-| `<dir>/tournament_weeks.txt` | Tournaments served and whether each week has been settled. |
-| `<dir>/tournament_awards.txt` | Tournament prizes won, per player. |
+| `<dir>/tournament.sqlite3` | Tournament weeks and prizes. |
 
 Back up the whole folder.
 
@@ -45,7 +59,6 @@ Back up the whole folder.
 
 Each request is logged with a timestamp, the peer address and a one-line summary (`[<time>] <peer>  <line>`, leaderboard requests prefixed `lb`). Startup logs `Rate My Ride server on TCP <port>, data in <dir>` and summaries of the store and the boards. On stop it logs `stopped (<summaries>)`; the server stops on a termination signal.
 
-## Not documented in the source
+## Player identity
 
-- Any limit on record counts or upload size beyond what the protocol headers enforce.
-- Authentication. Players are identified by a token kept with their identity ([Online Play](Online-Play#nick-check-and-identity-f8)); the server-side rules are in the store sources, not described here.
+The server checks writes against the owner's token. See [Online Play](Online-Play#nick-check-and-identity).

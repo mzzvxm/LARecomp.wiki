@@ -48,6 +48,8 @@ If the bind fails the relay logs `bind <ip>:<port> failed (err N) -- port in use
 | `server.toml` | Server description and options. Re-read every few seconds; edits show up without a restart. |
 | `relay_icon.png` | Default icon (see `icon`). |
 | `relay_name.txt` | Older way to set the name; `server.toml` wins when it has a name. The dashboard can rewrite it. |
+| `relay_admin.key` | Private dashboard key. Keep it on the server. |
+| `relay_bans.txt` | Banned addresses, kept across restarts. |
 | `relay_state.txt` | The vip counter. Created by the relay. Keep it, so vips are never reused. |
 | `mods/` | Mods offered for download (see `mods_dir`). |
 
@@ -71,11 +73,18 @@ Copy `server.toml.example` next to the relay executable as `server.toml`. The pa
 | `identity_master` | `""` | | `host[:port]` where players get their proof. Empty means the `master` above. |
 | `identity_names` | `""` | 1023 characters | Comma-separated `host:port` names players use to reach the relay, besides `public_address` and the machine's own IPs. A proof is only accepted for a name the relay knows as its own. |
 | `identity_grace_sec` | `20` | 0 to 120 | Seconds a new game session plays before its gamertag must be proved. |
-| `limit_peer_pps` | `5000` | 0 = no limit | Relayed packets one player may send per second, to anyone. Over it they are dropped. |
-| `limit_discovery_pps` | `50` | 0 = no limit | Of those, LAN searches (broadcasts on port 1001, which reach every player). |
-| `limit_unanswered_pps` | `200` | 0 = no limit | Of those, packets to a player who has not answered the sender. |
+| `drain_max_sec` | `14400` | 1 to 31536000 | Maximum wait in seconds for players to leave during a drain. |
+| `http_per_ip` | `16` | 1 to 32 | Concurrent HTTP connections per address, including downloads. Restart to apply. |
+| `log_full_addresses` | `false` | true or false | Log full client addresses and ports. Leave off to mask addresses. |
+| `search_routing` | `"all"` | all, shadow, hosts | Send LAN searches to everyone, to everyone while counting replies from non-hosts, or only to advertised hosts. |
+| `limit_peer_pps` | `5000` | 0 to 10000000, 0 disables | Relayed packets one player may send per second, to anyone. Over it they are dropped. |
+| `limit_discovery_pps` | `50` | 0 to 10000000, 0 disables | Of those, LAN searches (broadcasts on port 1001, routed by `search_routing`). |
+| `limit_unanswered_pps` | `1000` | 0 to 10000000, 0 disables | Of those, packets to a player who has not answered the sender. |
+| `limit_ip_pps` | `60000` | 0 to 10000000, 0 disables | Relayed packets per second from everyone sharing one IP address. |
+| `limit_fanout_pps` | `100000` | 0 to 10000000, 0 disables | Broadcast copies sent per second across the whole relay. |
+| `max_peers_per_ip` | `128` | 1 to 4096 | Simultaneous players sharing one IP address. |
 | `online_version_min` | `0` | 0 to 4294967295 | The oldest online version the relay accepts. A game that does not send a version counts as version 1. |
-| `online_version_max` | `4294967295` | 0 to 4294967295 | The newest online version the relay accepts. With both keys left out, every version is accepted. A game outside the range is refused when it connects, sees why, and the relay counts it in `/status` (`version_refused`). An invalid value stops the relay at start, and a reload with one keeps the last good range. |
+| `online_version_max` | `4294967295` | 0 to 4294967295 | The newest online version the relay accepts. With both keys left out, every version is accepted. A game outside the range is refused on new registration and the relay counts it in `/status` (`version_refused`). An invalid value stops the relay at start, and a reload with one keeps the last good range. |
 
 The example file ships with sample text in Portuguese ("Meu Servidor"); replace it.
 
@@ -107,6 +116,12 @@ nick check: ON (master key <...>, proofs from <host>:<port>) | names: ...
 nick check: off (no identity_master_key in server.toml)
 ```
 
+### Rooms above 16 players
+
+Set `online_version_min = 2` in `server.toml` before allowing large rooms. Leave `online_version_max` unset unless you need an upper limit. The game sends version 2. Version 1 clients can crash in rooms with 17 or more players. This check applies to every new registration, even for small rooms. Reloading leaves existing players connected.
+
+Players with version checks see **Different version** and an explanation when they try to join. Earlier clients may just see an unresponsive server. See [Online Play](Online-Play#session-size).
+
 ## Being listed
 
 With `master` set, the relay announces itself to the master every 30 seconds over UDP, using the details in `server.toml`. The master does not list an address on the relay's word: it queries the announced address and lists it only when the answer carries a valid proof. A relay that stops answering drops off after about 100 seconds. Log lines: `master announce: sending to <host>:<port> as <host>:<port>`, or `master announce: <error>`, or `master announce: socket failed (err N); this relay will not be listed`.
@@ -137,8 +152,22 @@ The relay is exposed on a public UDP port, so it checks who it forwards for (`sr
 - A register from an address the relay has not seen only becomes a peer once that address echoes a ping the relay sends back. A forged source address can therefore neither take a vip nor pose as someone else. Unproven addresses wait in a pending table: at most 4096 in all and 256 per IP, each for 5 seconds, with at most one ping per pending address every 250 ms.
 - The peer table holds 4096 peers.
 - A session id moves to a new address only after the old address has stayed silent.
-- Relayed traffic has token buckets in three classes, set by `limit_peer_pps`, `limit_discovery_pps` and `limit_unanswered_pps` (above). Over the limit, packets are dropped and counted in `dropped=`.
-- The dashboard's `/api/state` carries each player's busiest second, `peak_pps`, `peak_disc_pps` and `peak_cold_pps`, to tune the three limits from. The limits and the rest of `server.toml` are re-read every few seconds, so a change needs no restart.
+- Relayed traffic has token buckets for each player, discovery, unanswered traffic, shared addresses and broadcast copies. Over the limit, packets are dropped and counted in `dropped=`.
+- The dashboard's `/api/state` carries each player's busiest second, `peak_pps`, `peak_disc_pps` and `peak_cold_pps`, to tune the per-player limits. The limits and the rest of `server.toml` are re-read every few seconds, so a change needs no restart.
+
+Stateless queries share a ceiling of 20,000 answers per second across all addresses, in addition to 120 queries per second per address.
+
+### Friends limits
+
+Each player can have 100 friends, 20 outgoing requests, 20 pending codes, 50 incoming requests and 150 blocked players. The relay budgets 20 friends messages per second per peer. These limits apply per player.
+
+| Action | Limit |
+|---|---|
+| New requests | 10 per hour and 30 per 24 hours |
+| Different codes tried | 10 per hour |
+| Invitations | 20 per hour and 3 per minute to the same player |
+| Joins through friends | 30 per hour |
+| List updates, profile lookups and picture lookups | 30 per minute for each action |
 
 ## Nick check
 
@@ -153,25 +182,22 @@ Behavior: a register with a gamertag is only answered when its source IP proved 
 
 ## Admin dashboard
 
-The HTTP service on TCP port + 1 also serves a web dashboard. At startup the relay prints:
+The panel uses the relay's TCP port (UDP port plus one). The dashboard and its API accept local connections only. Mod downloads use the same port and can be public.
 
-```text
-admin dashboard: http://127.0.0.1:<port+1>/?key=<token>
-mods (public): http://127.0.0.1:<port+1>/mods/manifest
-```
-
-The token is eight hex digits chosen at random on every start. Everything except the dashboard page itself and the mod downloads needs `?key=<token>`:
+1. Read `relay_admin.key` in the relay data folder. The startup log gives the path. Keep the key and full URL private.
+2. On the server, open `http://127.0.0.1:31001/?key=KEY` with your key in place of `KEY`. For remote access, run `ssh -N -L 127.0.0.1:31001:127.0.0.1:31001 user@server` on your computer and open the same address there. Substitute your SSH login and host. Change both ports if needed. Close the SSH connection when done. Never expose the panel through a public proxy.
+3. Open **Sessions** to inspect rooms or **Players** to select a player. **Kick** disconnects them. **Ban address** affects everyone at that address. Manage saved bans under **Bans**.
 
 | Path | Effect |
 |---|---|
 | `/` | The dashboard page. It reads the key from its URL. |
-| `/api/state` | JSON snapshot, republished every 500 ms. |
+| `/api/state` | JSON snapshot, updated every 500 ms while requested. |
 | `/api/kick?ip=<ip>&key=...` | Drop a peer with a short cooldown. |
 | `/api/ban?ip=<ip>&key=...` | Block an IP. |
 | `/api/unban?ip=<ip>&key=...` | Remove a ban. |
 | `/api/name?name=<text>&key=...` | Rewrite `relay_name.txt`; a name in `server.toml` takes precedence. |
 
-The token changes on every restart. The HTTP service listens on all interfaces unless the relay is bound to loopback, so anyone who learns the token can kick and ban; do not publish the dashboard URL. Bans are held in memory and are not saved.
+The key survives restarts. The relay saves bans in `relay_bans.txt`.
 
 ## Reading the log
 
@@ -191,7 +217,7 @@ The token changes on every restart. The HTTP service listens on all interfaces u
 
 ## Checklist
 
-1. Open UDP 31000 and TCP 31001 (relay port and port + 1) on the host.
+1. Open UDP 31000 for players. Open TCP 31001 for public mod downloads if you offer them.
 2. If behind a tunnel, set `public_address` (and `public_http_port` if the HTTP port is mapped elsewhere).
 3. Copy `server.toml.example` to `server.toml` and edit.
 4. Set `master` to be listed. Players can always add the relay by address in `server_browser_servers`.

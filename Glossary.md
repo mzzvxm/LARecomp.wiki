@@ -70,7 +70,7 @@ Terms as this project uses them. Each entry names where the meaning is stated.
 | Debug option | One of the game's developer command-line options, reactivated through `debug_options.txt`. | [Debug Options](Debug-Options) |
 | Relay | Server that forwards System Link packets between players over UDP and assigns each a virtual IP. See [Relay Server](Relay-Server). | `src/mc_engine/online/relay_server/relay_server.cpp` |
 | Master server | Server that lists relays for the browser and keeps the nick registry. See [Master Server](Master-Server). | `src/mc_engine/online/master_server/` |
-| Server browser | In-game window (F6) listing relays and their rooms. See [Online Play](Online-Play). | `src/mc_engine/online/server_browser/` |
+| Server browser | The **Servers** tab in **LARECOMP ONLINE** (F6), listing relays and their rooms. See [Online Play](Online-Play). | `src/mc_engine/online/server_browser/` |
 | vip | Virtual IP a relay assigns to a peer as its identity. | `src/mc_engine/online/relay_server/relay_server.cpp` |
 | Room | The peers of one relay that exchanged game data in the last 20 seconds. | `src/mc_engine/online/relay_server/relay_server.cpp` |
 | Nick, nick check | A gamertag, and the relay option that admits it only from a PC that proved ownership on the master. | [Online Play](Online-Play) |

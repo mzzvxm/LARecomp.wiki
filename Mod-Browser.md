@@ -1,6 +1,8 @@
 # Mod Browser
 
-An in-game window (F5, `bind_mod_browser`) for the mods installed in the mod folder and for mods the known servers offer. Source: `src/mc_engine/modloader/modsbrowser/`. Rows open and close with the key; while the window is open the game receives no input, and it can be driven with a controller read through XInput. It does not open in a session started with `--play_without_mods`.
+Press **F6** and choose **Mods** in **LARECOMP ONLINE**. F5 has no default shortcut now. With a controller, choose **FRIENDS** under **SYSTEM LINK** and use the shoulder buttons to reach **Mods**. See [Online Play](Online-Play#open-the-online-window).
+
+This tab lists installed mods and mods offered by known servers. While the window is open the game receives no input. The mod browser is unavailable with `--play_without_mods`. Source: `src/mc_engine/modloader/modsbrowser/`.
 
 ## What it does
 

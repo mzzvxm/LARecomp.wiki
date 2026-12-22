@@ -74,7 +74,7 @@ The [README](https://github.com/mzzvxm/LARecomp#readme) has the project overview
 
 | Page | Contents |
 |---|---|
-| [Online Play](Online-Play) | Relays, server browser, nick check, Rate My Ride, leaderboards, online settings. |
+| [Online Play](Online-Play) | F6 window, friends, player cards, rooms, server browser, nick check, Rate My Ride and leaderboards. |
 | [Online Tournament](Online-Tournament) | The weekly tournament: how it runs, prizes, and the server's `tournament.txt`. |
 
 ### Server hosting
@@ -82,8 +82,8 @@ The [README](https://github.com/mzzvxm/LARecomp#readme) has the project overview
 | Page | Contents |
 |---|---|
 | [Relay Server](Relay-Server) | Host an online relay: build, run, `server.toml`, mod hosting, nick check, limits, dashboard. |
-| [Master Server](Master-Server) | Host the server list and the nick registry. |
-| [Rate My Ride Server](Rate-My-Ride-Server) | Host the shared Rate My Ride and leaderboards server. |
+| [Master Server](Master-Server) | Host the server list and nick registry, manage listings in the admin panel. |
+| [Rate My Ride Server](Rate-My-Ride-Server) | Host the shared Rate My Ride and leaderboards server and set daily limits. |
 
 ## Status
 

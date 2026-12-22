@@ -11,7 +11,7 @@ Open the [LARecomp releases](https://github.com/mzzvxm/LARecomp/releases) and fi
 | System | Download | How to open it |
 |---|---|---|
 | Windows (x86-64, Direct3D 12 or Vulkan) | `LARecompLauncher.exe` | Double-click it. If SmartScreen warns you, choose **More info** then **Run anyway** if available. For Smart App Control, see [Troubleshooting](Troubleshooting#installing-the-launcher-and-game). |
-| Linux (x86-64, Vulkan) and Steam Deck | The file starting with `LARecomp-Launcher-` and ending in `-x86_64.AppImage` | Right-click it, open **Properties > Permissions** and allow it to run as a program. In Dolphin, tick **Is executable**. Open the file. Steam Deck hardware is unverified. |
+| Linux (x86-64, Vulkan) and Steam Deck | The file starting with `LARecomp-Launcher-` and ending in `-x86_64.AppImage` | Right-click it, open **Properties > Permissions** and allow it to run as a program. In Dolphin, tick **Is executable**. Open the file. |
 | Mac (Apple silicon, macOS 26 or later) | `LARecomp-Launcher-macOS-arm64.zip` | Double-click the ZIP, then open **LARecomp Launcher**. If macOS cannot verify the developer, open **System Settings > Privacy & Security**, scroll down to **Open Anyway** and confirm. |
 
 ### Set up the game
@@ -141,9 +141,7 @@ Non-Release builds log at `trace` by default, which is enough synchronous disk w
 |---|---|---|
 | F4 (`bind_mcla_settings`) | Toggle the settings panel. The key is the setting `ui.bind.mcla_settings` (the flat name `bind_mcla_settings` works too), F4 by default. The SDK's own settings overlay is unbound so that it does not take F4. | `src/larecomp_app.cpp`, `src/mc_engine/ui/settings.cpp` |
 | F3 (`bind_mcla_telemetry`) | Toggle the telemetry overlay. Its PERFORMANCE card shows the rendered frame rate and frame time over the last second, the 1% low and 99th percentile frame time over the last five, and a graph of the time between presents. With frame generation it shows the rendered and the shown rate side by side. Below them are the GPU's time for a frame, the game's busy processor threads, its memory, video memory against its budget, and the frame pacing's latency and step when pacing is on. Nothing is measured while the card is closed. The key is the setting `ui.bind.mcla_telemetry` (the flat name `bind_mcla_telemetry` works too), F3 by default. The SDK's own debug overlay is unbound so that it does not take F3. | `src/larecomp_app.cpp`, `src/mc_engine/ui/debug_overlay.cpp` |
-| F5 (`bind_mod_browser`) | Mod browser. See [Mod Browser](Mod-Browser). | `src/mc_engine/modloader/modsbrowser/mod_browser_ui.cpp` |
-| F6 (`bind_server_browser`) | Server browser. See [Online Play](Online-Play). | `src/mc_engine/online/server_browser/browser_ui.cpp` |
-| F8 (`bind_identity`) | Online identity window. See [Online Play](Online-Play). | `src/mc_engine/online/identity/identity_ui.cpp` |
+| F6 (`ui.bind.friends`) | **LARECOMP ONLINE** opens on the last tab used. Choose **Servers**, **Friends**, **My profile** or [Mods](Mod-Browser). On Mac, try **Fn** or **Globe** with **F6**. With a controller, see [Online Play](Online-Play#open-the-online-window). | `src/larecomp_app.cpp`, `src/mc_engine/ui/hub.h` |
 | F9 (`bind_map_warp`) | Warp to a mod's warp point and back. See [Map Mods](Map-Mods). | `src/mc_engine/gameplay/map_warp.cpp` |
 | F1 (`bind_mcla_compare`) | Compare key (Plume renderer), a developer tool: only in builds made with the CMake option `LARECOMP_DEV_TOOLS=ON` (off by default, so not in a release). Flips the effect selected with F12 the other way than your setting has it, with a label at the top of the screen; press again to go back. Nothing is saved. See [Debug Options](Debug-Options#compare-keys-in-developer-builds). | `src/mc_engine/display/effect_compare.cpp` |
 | F2 (`bind_gpu_texture_dump`) | Dump the textures of the next frame (Plume renderer). See [Texture Modding](Texture-Modding). | `src/gpu/renderer.cpp` |
