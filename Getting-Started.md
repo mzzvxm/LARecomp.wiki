@@ -81,7 +81,7 @@ The ISO install wizard and the other dialogs are ImGui windows drawn before the 
 | `<mod folder>/` | `modloader/`, `mods/` or `models/` beside the executable. See [Mod Loader](Mod-Loader). | `src/mc_engine/modloader/modloader.h` |
 | `debug_options.txt`, `menu_cameras.txt` | Read from the working directory. See [Debug Options](Debug-Options) and [Menu Cameras](Menu-Cameras). | `src/mc_engine/hooks/dev_options.cpp`, `src/mc_engine/camera/menu_camera.cpp` |
 
-The garage holds 30 cars by default. Set `owned_cars_limit` in `larecomp.toml` and restart to keep up to 255. If you saved with the stock limit after using the expanded garage, restore your higher limit and set `owned_cars_recover_unmatched=true` for one start to recover the extra cars.
+The garage holds up to 255 cars. The original game stops at 30; set `owned_cars_limit=30` in `larecomp.toml` and restart to go back to that. If you saved with the limit at 30 after owning more cars, restore the higher limit and set `owned_cars_recover_unmatched=true` for one start to recover the extra cars.
 
 ## Ray tracing data
 
