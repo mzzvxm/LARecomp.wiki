@@ -46,6 +46,7 @@ Go online on the same server as your friend. The relay must support friends and 
 | Description | On **My profile**, enter text under **ABOUT YOU** and select **Save**. Links aren't allowed. |
 | Favorite car | On **My profile**, select **Use** followed by the current car's name, or **Clear car**. |
 | Picture (Windows, Linux and Mac) | On **My profile**, select **Choose picture...** and choose a PNG, JPEG or BMP. The limits are 16 MiB, 16 megapixels and 8192 pixels per side. Check the 96 × 96 preview. The game crops the center square and turns transparent areas black. Select **Share picture** to send that image to the relay or **Cancel** to discard it. The original file stays on your computer. |
+| Name on larecomp.com | On **My profile**, select **Link to larecomp.com**, then **Get a code** (from LARecomp 1.0.1 on). Your name must be verified on an official server first. Sign in at larecomp.com, open **Game names** in your account and type the code there. Never send the code to anyone. |
 | Remove your picture | On **My profile**, select **Remove picture**. Friends may still see a previously loaded copy. |
 | Pictures you see | Under **Friends > Privacy**, switch **Friends' pictures** to **Hidden**. This hides other players' pictures on your screen. Your own picture stays on your card. |
 | Visibility | Under **Friends > Privacy**, set **Appear** to **Online**, **Only in a session** or **Offline**. You can also change **Who can join me**, **Friend requests**, **Add me by code**, **Show when I was last seen** and **Show what I'm doing**. |

@@ -27,6 +27,16 @@ Open the [LARecomp releases](https://github.com/mzzvxm/LARecomp/releases) and fi
 
 If setup stops, see [Troubleshooting](Troubleshooting#installing-the-launcher-and-game).
 
+### Start from Steam
+
+From LARecomp 1.0.1 on, Steam can start the game through the launcher without showing the launcher's window.
+
+1. Set up the game in the launcher first and check that **Play** works.
+2. In Steam, choose **Games > Add a Non-Steam Game to My Library** and pick the launcher file.
+3. Open the new entry's **Properties** and set **Launch Options** to `--play`.
+
+If the game cannot start, a message says why. To update the game or change launcher settings, open the launcher itself. Steam Deck hardware is unverified.
+
 ## Requirements
 
 For contributors building from source, see the [README](https://github.com/mzzvxm/LARecomp#building-from-source-for-contributors). The launcher handles the build for you.
