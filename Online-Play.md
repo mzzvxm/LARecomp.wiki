@@ -201,6 +201,17 @@ The mode runs in the game; the storage that died with the original servers is re
 
 Without a server, Rate My Ride falls back to a local store on your PC.
 
+### Playing on somebody's own server
+
+You do not lose the official server by joining another one. You are on one server at a time, and you go back by picking the official server in the list again.
+
+- **Server list:** stays the same; the official server is still in it.
+- **Gamertag:** stays registered to you on the official server.
+- **Garage and money:** stay on your PC.
+- **Rate My Ride, leaderboards and the tournament:** come from the server you are on. If its host does not run them, they are unavailable until you go back. What you have on the official server is kept there.
+
+To keep using the official Rate My Ride, leaderboards and tournament while you play on another server, set `rmr_server = "play.larecomp.com"` in `larecomp.toml`. Remove the line to use the ones of the server you are on.
+
 The ONLINE TOURNAMENT mode uses the same settings and server; see [Online Tournament](Online-Tournament).
 
 ## Car config repairs
