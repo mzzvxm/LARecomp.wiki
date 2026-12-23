@@ -4,6 +4,8 @@ The master server does two jobs: it lists relays for the in-game server browser,
 
 ## Build and run
 
+Ready-made: this program is in the `LARecomp-Servers` download of the [latest release](https://github.com/mzzvxm/LARecomp/releases/latest), for Windows and Linux (x86-64). To build it yourself:
+
 CMake target `larecomp_master_server` (standalone, no SDK).
 
 ```text

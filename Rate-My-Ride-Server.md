@@ -4,6 +4,8 @@ The shared server for Rate My Ride, leaderboards and the [Online Tournament](Onl
 
 ## Build and run
 
+Ready-made: this program is in the `LARecomp-Servers` download of the [latest release](https://github.com/mzzvxm/LARecomp/releases/latest), for Windows and Linux (x86-64). To build it yourself:
+
 CMake target `larecomp_rmr_server` (standalone, no SDK; sources are the Rate My Ride and leaderboard protocol and store files).
 
 ```text

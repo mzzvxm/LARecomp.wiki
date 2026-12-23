@@ -13,6 +13,10 @@ Host an online relay for LARecomp players. The relay is the matchmaker and packe
 
 Identity details from the code: a peer is keyed by the session id its client sends, not by its IP and port, so a NAT or VPN port change keeps the same vip. Fresh vips come from a counter saved in `relay_state.txt` next to the executable, so a vip handed out before a restart is never given to anyone else after it. Relay packets from an address that has not identified itself are dropped until its next heartbeat (at most about 5 seconds away).
 
+## Download
+
+Ready-made server programs come with every stable release. Open the [latest release](https://github.com/mzzvxm/LARecomp/releases/latest) and download `LARecomp-Servers` for Windows or Linux (x86-64). It holds the relay, the optional Rate My Ride and server list programs, `server.toml.example` and a short guide, `README.txt`. You only need the next section to build it yourself.
+
 ## Build
 
 CMake target `larecomp_relay_server` (defined in `CMakeLists.txt`; standalone, no SDK). The source comments also give a standalone build:
