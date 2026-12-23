@@ -527,6 +527,9 @@ Driving no longer has a separate **Pause** binding. Set **Start / Pause** under 
 | `kb_drive_talk` | string | `T` | - | toml / CLI | Driving: talk | `src/mc_engine/keyboard_native.cpp` |
 | `kb_drive_shift_up` | string | `E` | - | toml / CLI | Driving: gear up (manual transmission) | `src/mc_engine/keyboard_native.cpp` |
 | `kb_drive_shift_down` | string | `Q` | - | toml / CLI | Driving: gear down (manual transmission) | `src/mc_engine/keyboard_native.cpp` |
+| `kb_drive_special` | string | `F` | - | toml / CLI | Driving: special ability | `src/mc_engine/keyboard_native.cpp` |
+| `kb_drive_music_next` | string | `Period` | - | toml / CLI | Driving: next song on the radio (the pad's D-pad right). Starts empty when another driving action already uses its key | `src/mc_engine/keyboard_native.cpp` |
+| `kb_drive_music_pause` | string | `P` | - | toml / CLI | Driving: turn the music off, or back on. Starts empty when another driving action already uses its key | `src/mc_engine/keyboard_native.cpp` |
 | `kb_drive_popup_select` | string | `""` | - | toml / CLI | Driving: answer a pop-up with A (empty = pad only; Enter would also be Pause) | `src/mc_engine/keyboard_native.cpp` |
 | `kb_drive_popup_back` | string | `""` | - | toml / CLI | Driving: answer a pop-up with B (empty = pad only) | `src/mc_engine/keyboard_native.cpp` |
 | `kb_steer_log` | bool | `false` | - | toml / CLI | Log the steering ramp: one line per input poll while a steering key is held or the wheel is coming back (at most 3000 lines). Debug only. | `src/mc_engine/keyboard_native.cpp` |
