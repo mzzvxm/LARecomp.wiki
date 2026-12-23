@@ -208,7 +208,7 @@ You do not lose the official server by joining another one. You are on one serve
 - **Server list:** stays the same; the official server is still in it.
 - **Gamertag:** stays registered to you on the official server.
 - **Garage and money:** stay on your PC.
-- **Rate My Ride, leaderboards and the tournament:** come from the server you are on if its host runs them, and from the official server if it does not. The game finds out once and keeps to it until you change server. What you have on the official server is kept there.
+- **Rate My Ride, leaderboards and the tournament:** come from the server you are on if its host runs them, and from the official server if it does not. The game finds out when you join and keeps to it until you change server. What you have on the official server is kept there.
 
 To use the official Rate My Ride, leaderboards and tournament on a server that has its own, set `rmr_server = "play.larecomp.com"` in `larecomp.toml`. Remove the line to go back.
 
@@ -245,7 +245,7 @@ Full rows with sources: [Settings Reference](Settings-Reference#online).
 | `lb views`, `size`, `top`, `around`, `owners` | The leaderboards: which boards exist, their size, the top rows, the rows around a player. With `--tables` (the game's `online_tables.json`, or the folder it is in) a board says whether it is a race-time board and each row of one has its time. |
 | `tournament current`, `standings`, `next`, `rewards` | The week's race, car rule and prizes, the standings, the next weeks, and a player's prizes. |
 
-- With `--relay`, a host without Rate My Ride means the official server, as in the game; `server.address` names the one used. The tool remembers what it found for a host in `online_tool_rmr.txt` in the `larecomp` folder of your local application data. A rating goes to the server the rides were last listed from.
+- With `--relay`, a host without Rate My Ride means the official server, as in the game; `server.address` names the one used. The tool remembers what it found for a host (a day when it has Rate My Ride, ten minutes when it does not) in `online_tool_rmr.txt` in the `larecomp` folder of your local application data. A rating goes to the server the rides were last listed from.
 - The tool has no server list address of its own: it asks the list it is given with `--master` (a launcher passes the player's `online_master_server`); without it no list is asked.
 - It asks no more often than the game does (a launcher keeps to one call every 8 seconds at most), writes only the icon and photo files it is told to keep, and never reads the game's identity key or `larecomp.toml`.
 - The player's Rate My Ride token never goes on a command line: `--token-stdin` reads it from standard input, and only `rmr rate` and `tournament rewards` send it. The other commands use it only to know the player's public owner key (or take `--owner`). It is never printed.
