@@ -128,6 +128,8 @@ Players with version checks see **Different version** and an explanation when th
 
 ## Being listed
 
+LARecomp's official server list shows only the official servers for now. Your friends add your relay by its address; to list relays of your own, run a [Master Server](Master-Server) and set `master` to it.
+
 With `master` set, the relay announces itself to the master every 30 seconds over UDP, using the details in `server.toml`. The master does not list an address on the relay's word: it queries the announced address and lists it only when the answer carries a valid proof. A relay that stops answering drops off after about 100 seconds. Log lines: `master announce: sending to <host>:<port> as <host>:<port>`, or `master announce: <error>`, or `master announce: socket failed (err N); this relay will not be listed`.
 
 If the machine's public address is not reachable at the relay port, set `public_address`; otherwise the master may probe an address players cannot use.
@@ -224,7 +226,7 @@ The key survives restarts. The relay saves bans in `relay_bans.txt`.
 1. Open UDP 31000 for players. Open TCP 31001 for public mod downloads if you offer them.
 2. If behind a tunnel, set `public_address` (and `public_http_port` if the HTTP port is mapped elsewhere).
 3. Copy `server.toml.example` to `server.toml` and edit.
-4. Set `master` to be listed. Players can always add the relay by address in `server_browser_servers`.
+4. Give your players the relay's address: they add it in the server browser. Set `master` only to be listed on a master server you run.
 5. Optional: run a master, copy its key into `identity_master_key`.
 6. Optional: run the [Rate My Ride Server](Rate-My-Ride-Server) on the same machine, TCP 31002.
 
