@@ -20,7 +20,7 @@ Messages the menu can show:
 | WRONG CAR | Your current car does not meet the restriction. |
 | WRONG RACE | The tournament's race is not in your city data. |
 
-The settings are the Rate My Ride ones ([Online Play](Online-Play#rate-my-ride-and-leaderboards)): the tournament goes where `rmr_server` points, needs `rmr_enabled`, and its board needs `leaderboards_enabled`.
+The settings are the Rate My Ride ones ([Online Play](Online-Play#rate-my-ride-and-leaderboards)): the tournament comes from the same server as Rate My Ride (the official one when your server's host has none), needs `rmr_enabled`, and its board needs `leaderboards_enabled`.
 
 ## Schedule
 

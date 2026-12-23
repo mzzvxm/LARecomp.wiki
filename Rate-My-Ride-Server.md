@@ -17,7 +17,7 @@ larecomp_rmr_server [--port 31002] [--bind <ip>] [--data <dir>]
 | `--data`, `-d` | `rmr_data` next to the executable | Data folder. It survives restarts. |
 | `--help`, `-h` | | Print usage. An unknown argument prints `unknown argument '<x>' (try --help)`. |
 
-Run it on the same machine as the [Relay Server](Relay-Server). Players with online enabled reach it at the relay's address on TCP 31002 (`rmr_server_port`), or at another host named in `rmr_server`. Open **TCP 31002** inbound on the host's firewall, like UDP 31000 for the relay.
+Run it on the same machine as the [Relay Server](Relay-Server). Players with online enabled reach it at the relay's address on TCP 31002 (`rmr_server_port`), or at another host named in `rmr_server`. Open **TCP 31002** inbound on the host's firewall, like UDP 31000 for the relay. If nothing answers on that port, players use the official server.
 
 ## Limits
 

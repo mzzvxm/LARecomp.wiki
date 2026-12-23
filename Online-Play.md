@@ -18,7 +18,7 @@ The game's own System Link session layer is used. LAN broadcast cannot cross pro
 - The first time you go online, your system's firewall may ask whether LARecomp can use the network. Allow it.
 - The ONLINE checkbox in the SYSTEM LINK menu switches online on and off in a running game. The SDK gives up if the server does not answer within `mcla_online_connect_timeout_ms`, and online then stays off.
 - The SDK settings `mcla_online.enable`, `mcla_online.server` (`host` or `host:port`), `mcla_online.port` and `mcla_online.connect_timeout_ms` are read by the online client (the flat names `mcla_online_enable`, `mcla_online_server`, `mcla_online_port` and `mcla_online_connect_timeout_ms` still work). They are registered by the SDK, so type and default are not documented in this repository.
-- Rate My Ride and leaderboards reach the same host as the relay on TCP 31002, unless `rmr_server` names another one.
+- Rate My Ride, leaderboards and the tournament reach the same host as the relay on TCP 31002. If nothing answers there, they use the official server. `rmr_server` names one server, and only that one is used.
 - `--join_server` (a launch argument, see [Joining a server from the command line](#joining-a-server-from-the-command-line)) switches online on for one run, on the server it names.
 - While online is off, the game contacts no server on its own. The server browser asks nothing, clears its list and says "Online is off. Turn it on in SYSTEM LINK."; the online pop-up asks no relay for its name or icon; Rate My Ride and leaderboards stay on this PC. What you start yourself still goes out: `--join_server`, the mod browser, REAL weather (see [Settings Reference](Settings-Reference)) and Discord presence through your Discord app.
 
@@ -193,7 +193,7 @@ The mode runs in the game; the storage that died with the original servers is re
 | Cvar | Default | Effect |
 |---|---|---|
 | `rmr_enabled` | `true` | Serve Rate My Ride from our backend. Off gives the stock "server not available". |
-| `rmr_server` | `""` | `host[:port]`. Empty uses the relay host when online is on, otherwise a local store shared by the profiles on this PC. `local` forces the local store. |
+| `rmr_server` | `""` | `host[:port]`. Empty uses the relay host when online is on (the official server when that host has no Rate My Ride), otherwise a local store shared by the profiles on this PC. `local` forces the local store. |
 | `rmr_server_port` | 31002 | TCP port when the server runs on the relay host. A port typed into `rmr_server` overrides it. |
 | `rmr_diag` | `false` | Log every request and record. |
 | `leaderboards_enabled` | `true` | Serve the Xbox LIVE stats boards (race wins, battle modes, race times) from the same server. Off gives empty boards. |
@@ -208,9 +208,9 @@ You do not lose the official server by joining another one. You are on one serve
 - **Server list:** stays the same; the official server is still in it.
 - **Gamertag:** stays registered to you on the official server.
 - **Garage and money:** stay on your PC.
-- **Rate My Ride, leaderboards and the tournament:** come from the server you are on. If its host does not run them, they are unavailable until you go back. What you have on the official server is kept there.
+- **Rate My Ride, leaderboards and the tournament:** come from the server you are on if its host runs them, and from the official server if it does not. The game finds out once and keeps to it until you change server. What you have on the official server is kept there.
 
-To keep using the official Rate My Ride, leaderboards and tournament while you play on another server, set `rmr_server = "play.larecomp.com"` in `larecomp.toml`. Remove the line to use the ones of the server you are on.
+To use the official Rate My Ride, leaderboards and tournament on a server that has its own, set `rmr_server = "play.larecomp.com"` in `larecomp.toml`. Remove the line to go back.
 
 The ONLINE TOURNAMENT mode uses the same settings and server; see [Online Tournament](Online-Tournament).
 
@@ -245,6 +245,7 @@ Full rows with sources: [Settings Reference](Settings-Reference#online).
 | `lb views`, `size`, `top`, `around`, `owners` | The leaderboards: which boards exist, their size, the top rows, the rows around a player. With `--tables` (the game's `online_tables.json`, or the folder it is in) a board says whether it is a race-time board and each row of one has its time. |
 | `tournament current`, `standings`, `next`, `rewards` | The week's race, car rule and prizes, the standings, the next weeks, and a player's prizes. |
 
+- With `--relay`, a host without Rate My Ride means the official server, as in the game; `server.address` names the one used. The tool remembers what it found for a host in `online_tool_rmr.txt` in the `larecomp` folder of your local application data. A rating goes to the server the rides were last listed from.
 - The tool has no server list address of its own: it asks the list it is given with `--master` (a launcher passes the player's `online_master_server`); without it no list is asked.
 - It asks no more often than the game does (a launcher keeps to one call every 8 seconds at most), writes only the icon and photo files it is told to keep, and never reads the game's identity key or `larecomp.toml`.
 - The player's Rate My Ride token never goes on a command line: `--token-stdin` reads it from standard input, and only `rmr rate` and `tournament rewards` send it. The other commands use it only to know the player's public owner key (or take `--owner`). It is never printed.
@@ -271,8 +272,8 @@ Full rows with sources: [Settings Reference](Settings-Reference#online).
 | Game finds no server | The relay may be refusing your nick (log: `REFUSED gt=... nick not verified on this relay`). Open **My profile** and read the status. |
 | Browser shows no relays | `online_master_server` empty or unreachable; add your relay to `server_browser_servers`. |
 | Join fails with "networking problem" | The host left before the join finished. |
-| Rate My Ride says "server not available" | `rmr_enabled` is off, or `rmr_server` points at a server that is down. |
-| Boards empty | `leaderboards_enabled` off, or the server on TCP 31002 is not reachable. |
+| Rate My Ride says "server not available" | `rmr_enabled` is off, or the server in use is down. The log's `[rmr]` lines name it. |
+| Boards empty | `leaderboards_enabled` off, or the server in use cannot be reached on TCP 31002. |
 | ONLINE TOURNAMENT says "server is not available" | Same as Rate My Ride, or the server predates tournaments (13 November 2026). |
 | The log says `[identity] ... is unreadable here; moved aside, starting a new identity` | The key file could not be read (another Windows user wrote it, or it is damaged), so it was kept as `<id>.key.unreadable` in the identity folder and the game made a new identity. A backup or the recovery code brings the old nick back. If it says `could not be moved aside`, the file was left alone and this session runs on an identity that is not saved. |
 | `--join_server` ends with `state=failed` | Read `reason=` and `message=` in `logs/join_server.txt`; the table under [Joining a server from the command line](#joining-a-server-from-the-command-line) says what each reason means. |
