@@ -11,7 +11,7 @@ Open the [LARecomp releases](https://github.com/mzzvxm/LARecomp/releases) and fi
 | System | Download | How to open it |
 |---|---|---|
 | Windows (x86-64, Direct3D 12 or Vulkan) | `LARecompLauncher.exe` | Double-click it. If SmartScreen warns you, choose **More info** then **Run anyway** if available. For Smart App Control, see [Troubleshooting](Troubleshooting#installing-the-launcher-and-game). |
-| Linux (x86-64, Vulkan) and Steam Deck | The file starting with `LARecomp-Launcher-` and ending in `-x86_64.AppImage` | Right-click it, open **Properties > Permissions** and allow it to run as a program. In Dolphin, tick **Is executable**. Open the file. Steam Deck hardware is unverified. |
+| Linux (x86-64, Vulkan) and Steam Deck | The file starting with `LARecomp-Launcher-` and ending in `-x86_64.AppImage` | Right-click it, open **Properties > Permissions** and allow it to run as a program. In Dolphin, tick **Is executable**. Open the file. |
 | Mac (Apple silicon, macOS 26 or later) | `LARecomp-Launcher-macOS-arm64.zip` | Double-click the ZIP, then open **LARecomp Launcher**. If macOS cannot verify the developer, open **System Settings > Privacy & Security**, scroll down to **Open Anyway** and confirm. |
 
 ### Set up the game
@@ -35,7 +35,7 @@ From LARecomp 1.0.1 on, Steam can start the game through the launcher without sh
 2. In Steam, choose **Games > Add a Non-Steam Game to My Library** and pick the launcher file.
 3. Open the new entry's **Properties** and set **Launch Options** to `--play`.
 
-If the game cannot start, a message says why. To update the game or change launcher settings, open the launcher itself. Steam Deck hardware is unverified.
+If the game cannot start, a message says why. To update the game or change launcher settings, open the launcher itself. People are playing on the Steam Deck, but we do not have one to test with. If something breaks there, please [report it](Troubleshooting#report-a-problem).
 
 ## Requirements
 
