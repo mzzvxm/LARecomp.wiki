@@ -35,6 +35,8 @@ From LARecomp 1.0.1 on, Steam can start the game through the launcher without sh
 2. In Steam, choose **Games > Add a Non-Steam Game to My Library** and pick the launcher file.
 3. Open the new entry's **Properties** and set **Launch Options** to `--play`.
 
+On Windows, the launcher's window can't open through Steam. From LARecomp 1.0.2 on, Steam starts the game right away there, even without `--play`.
+
 If the game cannot start, a message says why. To update the game or change launcher settings, open the launcher itself. People are playing on the Steam Deck, but we do not have one to test with. If something breaks there, please [report it](Troubleshooting#report-a-problem).
 
 ## Requirements
