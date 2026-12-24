@@ -14,7 +14,7 @@ Start with [Getting Started](Getting-Started). The launcher is unsigned. Only co
 | **Not enough room** | Check **Folder** for the total. The opening estimate covers setup alone. An ISO needs extra space for the extracted game while the original stays on disk. Free space on the install drive or choose another local drive with **Browse**. |
 | **The setup stopped** | Follow the fix on screen, then choose **Retry** to continue from the failed step, or **Try again** if offered. If you closed setup, reopen the launcher and choose the same install folder to reuse completed work. If it fails again, copy a report below. |
 | The setup stops with "Can't restore time" (Windows) | This happened when installing to a drive formatted as exFAT. LARecomp 1.0.2 fixes it, so update the launcher and run the setup again. |
-| The setup stops at **The sources** (Windows) | Before LARecomp 1.0.2, the Windows setting Mandatory ASLR could stop the setup here. Update the launcher and choose **Retry**. |
+| The setup stops at **The sources** (Windows) | Before LARecomp 1.0.2, the Windows setting Mandatory ASLR could stop the setup here. Update the launcher and choose **Try again**. |
 | **THE GAME STOPPED** | If **Play without mods** appears, try it once. The next normal **Play** loads your mods again. If the crash repeats, choose **Report this crash**. |
 
 ### Report a problem
