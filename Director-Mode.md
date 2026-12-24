@@ -114,7 +114,7 @@ The panel saves edits to the `.scene` file you loaded. New routes go in `routes/
 
 Both `ffmpeg` and `png` need ffmpeg. Set `mcla_capture_ffmpeg` to the executable's full path, or leave it as `ffmpeg` if the executable is on your PATH. Takes also write `take.json`, `frames.csv` and a copy of the scene as `scene.scene`. When audio capture is on and available, sound goes to a separate `audio.wav`.
 
-Take folders go under `mcla_capture_dir`. By default, look in `captures/<take-name>` in the game's working folder. `mcla_capture_out`, if set, specifies the exact take folder. The **TAKE** tab shows **LAST TAKE** with its path. On Windows, click **OPEN FOLDER** to open it. [Full cinematic settings](Settings-Reference#mclacinematic-49)
+Take folders go under `mcla_capture_dir`. By default, look in `captures/<take-name>` in the game's working folder. `mcla_capture_out`, if set, specifies the exact take folder. The **TAKE** tab shows **LAST TAKE** with its path. On Windows, click **OPEN FOLDER** to open it. [Full cinematic settings](Settings-Reference#mclacinematic-53)
 
 For renderer comparisons, a take can export reflection data, light beams or sunbeams as separate buffers. [Visual comparison captures](Debug-Options#visual-comparison-captures)
 
