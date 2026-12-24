@@ -87,7 +87,7 @@ The [README](https://github.com/mzzvxm/LARecomp#readme) has the project overview
 
 ## Status
 
-The pages describe the `main` branch as of 27 November 2026. The project changes quickly: when a page and the game disagree, the game's log is the truth, and the page is out of date.
+The pages describe LARecomp 1.0.2, as of 24 December 2026. The project changes quickly: when a page and the game disagree, the game's log is the truth, and the page is out of date.
 
 ## Conventions
 
