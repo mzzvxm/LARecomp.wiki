@@ -109,6 +109,4 @@ The bank builder has no separate path for variable bit rate (VBR) files, and han
 - A `Xing` or `Info` header frame gets no special treatment: it goes in as a frame.
 - The length limit depends on how many bytes of audio the track has, so for a VBR file the average bit rate is what counts. The `only about M s of it fit` message is worked out from that average.
 
-This describes how the bank is built. VBR playback in game has not been checked for this page.
-
 Source: `src/mc_engine/music/wave_bank.cpp`.

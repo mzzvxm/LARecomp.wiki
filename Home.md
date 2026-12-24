@@ -93,5 +93,4 @@ The pages describe LARecomp 1.0.2, as of 24 December 2026. The project changes q
 
 - Paths in backticks are relative to the repository, or to the executable folder when they describe runtime files.
 - `<mod folder>` means whichever of `modloader/`, `mods/` or `models/` exists beside the executable.
-- "Source" columns name the file where the claim was checked.
 - A setting is a cvar: it can be set in the pause menu (when a row exists), on the command line as `--name=value`, or in `larecomp.toml`.

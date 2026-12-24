@@ -91,6 +91,5 @@ A replacement that breaks a rule is not used: `[string-table] <context>: replace
 - Replacements go in when the game loads its string tables (at start and at every language change) and when replacement is turned on. Turning it off puts the game's text back.
 - While the game runs, a text that is part of another one or is built from others is not made longer than it is, and neither is a text past what a buffer the game already holds for it takes. Such a replacement waits for the next language change or the next start: `[string-table] <context>: waits for the next language change (the game sized a buffer for the current text)`. The same holds when turning replacement off puts a longer original back.
 - Dumps written by earlier builds also hold texts that are no longer dumped (built texts with their parts filled in, and run-time values). Entries for those in `replace/` match nothing.
-- Turning replacement off and on while the game runs has not been checked in game yet.
 
 Source: `src/mc_engine/menus/string_table.cpp`, `src/mc_engine/core/string_dumper.cpp`.
