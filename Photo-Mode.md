@@ -10,6 +10,8 @@ The album is paced separately: every Flash movie steps once per rendered frame, 
 
 With the native renderer, enabled lighting, light beams and surface reflections stay visible when moving from pause to photo mode. Ray traced ambient occlusion and bounce light can run in photo mode when their city data is ready. See [Settings Reference](Settings-Reference#pause-menu-layout) for the graphics rows.
 
+On a screen that isn't 16:9, the photo in the album is the middle 16:9 part of the picture. Before LARecomp 1.0.2 it came out squeezed or stretched. To keep the whole picture, press **X** for **EXPORT PHOTO** in photo mode: it saves a PNG in `Pictures\LARecomp`. This needs the native renderer.
+
 ## Mouse controls
 
 Hold either mouse button and drag to move the photo camera. Drag sideways in the pause menu to enter photo mode. The same drag turns the garage camera. `mouse_menu_drag` is on by default.
