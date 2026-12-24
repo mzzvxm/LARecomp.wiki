@@ -82,9 +82,9 @@ The ISO install wizard and the other dialogs are ImGui windows drawn before the 
 | Path | Contents | Source |
 |---|---|---|
 | `larecomp.toml` | Saved settings. Flat `key = value` lines. | `src/mc_engine/core/config_save.cpp`, README |
-| `logs/larecomp_NNN.log` | Rolling main log. | `documentation/RUNNING.md` |
+| `logs/larecomp_NNN.log` | Rolling main log. | `src/spdlog_console.cpp` |
 | `cache/shaders/` (`shader_pack_dir`) | The shader packs, built from your game files on the first start. Its `city` folder holds the ray tracing data (see [Ray tracing data](#ray-tracing-data)). Where that folder cannot be written the packs go to `larecomp/cache/shaders` in the local application data folder. | `src/gpu/shaders.cpp` |
-| `logs/city_pack_build.txt`, `logs/city_hit_build.txt`, `logs/city_hit_check.txt` | The logs of the city data actions. | `documentation/RUNNING.md` |
+| `logs/city_pack_build.txt`, `logs/city_hit_build.txt`, `logs/city_hit_check.txt` | The logs of the city data actions. | `src/bootprogress/city_pack_rules.h` |
 | `logs/join_server.txt`, `logs/online_tables.json` | The result of `--join_server` and the tables the launcher reads. See [Online Play](Online-Play). | `src/mc_engine/online/server_browser/join_server_core.h`, `src/mc_engine/online/online_tables_core.h` |
 | User data root | Saves, shader cache, achievements. Defaults to a `larecomp` folder under the user's Documents. If that cannot be written, data moves to a `larecomp` folder under the local application data folder, existing saves are copied, and a `.moved_from_documents` marker keeps it there. Setting `user_data_root` (`app.user_root`) overrides the choice. | `src/larecomp_app.cpp` |
 | `mc4_owned_cars.bin` | Cars beyond the first 30, kept beside the save when `owned_cars_limit` is above 30. Copy the whole save folder to keep the extra cars and their matching files. | `src/mc_engine/hooks/owned_cars.cpp` |
@@ -104,7 +104,7 @@ SUN SHADOWS RT, CITY IN CAR PAINT RT, BOUNCE LIGHT RT, ray traced ambient occlus
 
 ## Launcher interface
 
-For launcher or setup tooling, the game can export `settings-ui.json` with `--dump_settings_ui` and probe the current machine with `--probe_machine[=<file>]`. The build publishes `install-manifest.json` for setup actions and paths, and `--describe` reports the game's contract identity. The schemas and examples are in `documentation/contract/`.
+For launcher or setup tooling, the game can export `settings-ui.json` with `--dump_settings_ui` and probe the current machine with `--probe_machine[=<file>]`. The build publishes `install-manifest.json` for setup actions and paths, and `--describe` reports the game's contract identity. The schemas and examples are in `contract/`.
 
 The machine report includes per-API ray tracing and Ray Regeneration facts for D3D12 and Vulkan, along with the NVIDIA adapter-name check for DLSS Frame Generation. The install manifest supplies individual game-root and debug-menu launch arguments and the supported `default.xex` size. The settings UI file reports both the first-start preset and the preset used for an older file with covered settings.
 
@@ -143,7 +143,7 @@ The variables the build reads, with their defaults and effects, are in [Settings
 
 ### Log level
 
-Non-Release builds log at `trace` by default, which is enough synchronous disk writing to cause stutter. Set `REX_LOG_LEVEL=warn`. It has to be an environment variable (`documentation/RUNNING.md`).
+Non-Release builds log at `trace` by default, which is enough synchronous disk writing to cause stutter. Set `REX_LOG_LEVEL=warn`. It has to be an environment variable.
 
 ## Overlay and hotkeys
 
@@ -160,7 +160,7 @@ Non-Release builds log at `trace` by default, which is enough synchronous disk w
 | F12 (`bind_mcla_compare_next`) | Developer builds only (`LARECOMP_DEV_TOOLS=ON`): selects the next effect for the compare key (bounce light, sun shafts, ambient occlusion, shadow filter, self-reflections, then the first again), with a label at the top of the screen. | `src/mc_engine/display/effect_compare.cpp` |
 | Ctrl+F12 (`ui.bind.mcla_director`) | Open or close the Director panel, the trailer toolkit's window (the setting `mcla_director_panel`, also a row on the DEBUG menu's TOOLS page). See [Settings Reference](Settings-Reference#debug-and-diagnostics). | `src/mc_engine/ui/director_panel.cpp` |
 
-The README and `documentation/RUNNING.md` describe the pause menu as Start or Escape, then Options. The tab list in those files predates the current menu; use [Settings Reference](Settings-Reference#pause-menu-layout) for the layout in the source.
+Start or Escape opens the pause menu. [Settings Reference](Settings-Reference#pause-menu-layout) has its layout.
 
 ## Related
 

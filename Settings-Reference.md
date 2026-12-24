@@ -55,7 +55,7 @@ Notes:
 
 On the PAUSE tab, QUIT GAME follows SAVE GAME and opens the same Yes/No confirmation as QUIT on the SETTINGS tab.
 
-Opened with Start or Escape, then the SETTINGS tab. The tree below is built from the menu tables in `src/mc_engine/menus/pause_menu.cpp`, `src/mc_engine/menus/upscaling_menu.cpp`, `src/mc_engine/menus/frame_generation_menu.cpp`, `src/mc_engine/menus/display_menu.cpp`, `src/mc_engine/menus/debug_menu_pages.cpp` and `src/mc_engine/camera/camera_look.cpp`, and agrees with `documentation/RUNNING.md`. Rows marked (NATIVE) exist only with the Plume renderer; rows marked (XENIA) only with the other one. The menu lists the rows of the renderer running at launch.
+Opened with Start or Escape, then the SETTINGS tab. The tree below is built from the menu tables in `src/mc_engine/menus/pause_menu.cpp`, `src/mc_engine/menus/upscaling_menu.cpp`, `src/mc_engine/menus/frame_generation_menu.cpp`, `src/mc_engine/menus/display_menu.cpp`, `src/mc_engine/menus/debug_menu_pages.cpp` and `src/mc_engine/camera/camera_look.cpp`. Rows marked (NATIVE) exist only with the Plume renderer; rows marked (XENIA) only with the other one. The menu lists the rows of the renderer running at launch.
 
 The renderer is not in the menus: the native one is the default, and the hidden compatibility renderer (the XENIA one) is chosen with `gpu.driver`, which the DEBUG menu's RENDERING > RENDERER row holds (below). The graphics API is not either: the launcher's Troubleshooting section sets it, and `--graphics_backend=auto|d3d12|vulkan` works on the command line. The developer switches live on the hidden DEBUG menu (below).
 
@@ -240,11 +240,11 @@ In the paint shop, open **CARBON FIBER** and switch each group between **PAINT**
 
 ## Environment variables
 
-Read from the process environment. Sources: `src/larecomp_app.cpp`, `src/mc_engine/hooks/frame_timing.cpp`, `documentation/RUNNING.md`.
+Read from the process environment. Sources: `src/larecomp_app.cpp`, `src/mc_engine/hooks/frame_timing.cpp`.
 
 | Variable | Default | Effect | Source |
 |---|---|---|---|
-| `REX_LOG_LEVEL` | `trace` on non-Release builds | Log level. Use `warn`. Must be an environment variable. | `documentation/RUNNING.md` |
+| `REX_LOG_LEVEL` | `trace` on non-Release builds | Log level. Use `warn`. Must be an environment variable. | `src/spdlog_console.cpp` |
 | `LARECOMP_LOG_FILE` | automatic | Log file path. | `src/spdlog_console.cpp` |
 | `LARECOMP_NO_CRASH_DIALOG` | unset | `1` skips the "crashed" message box: a crash writes its report to the log and the game ends at once (exit status `0xC4A50001` for an access violation), for test runs nobody watches. | `src/crash_options.h` |
 | `MCLA_GAME_DATA` | auto-detect | Folder holding `default.xex`. Invalid values are reported and ignored. | `src/larecomp_app.cpp` |
@@ -994,8 +994,6 @@ Driving no longer has a separate **Pause** binding. Set **Start / Pause** under 
 
 ### `MCLA/Cinematic` (53)
 
-The trailer toolkit's scene files (the timeline, cameras and rigs, cars put at named `spot:` places, the Director's command channel) are written up in `documentation/SCENE-AUTHORING.md` in the repository.
-
 Use the trailer toolkit's Director panel to frame camera keys, place and route cars, and record takes in the running game. See [Director Mode](Director-Mode) for opening the panel, its controls and a first shot walkthrough.
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
@@ -1029,7 +1027,7 @@ Use the trailer toolkit's Director panel to frame camera keys, place and route c
 | `mcla_denoiser_replay_output` | string | `""` | - | toml / CLI | Write bounce replay or live comparison results to this new directory during the next fixed-step scene take. Debug only. | `src/mc_engine/cinematic/capture_mode.cpp` |
 | `mcla_denoiser_replay_route` | string | `owned` | - | toml / CLI | Route for bounce replay, raw or owned. Debug only. | `src/mc_engine/cinematic/capture_mode.cpp` |
 | `mcla_denoiser_replay_take` | string | `""` | - | toml / CLI | Replay the native bounce take in this directory during the next fixed-step scene take. Debug only. | `src/mc_engine/cinematic/capture_mode.cpp` |
-| `mcla_director` | bool | `false` | - | toml / CLI | TRAILER TOOLKIT DIRECTOR (debug): the game listens on 127.0.0.1 (loopback only, a token in the info file) for commands from external tools and runs the same commands as the Director panel (documentation/DIRECTOR-PROTOCOL.md). Live: on starts the listener, off stops it. A scene cannot set it. Debug only. | `src/mc_engine/cinematic/director/director_runtime.cpp` |
+| `mcla_director` | bool | `false` | - | toml / CLI | TRAILER TOOLKIT DIRECTOR (debug): the game listens on 127.0.0.1 (loopback only, a token in the info file) for commands from external tools and runs the same commands as the Director panel. Live: on starts the listener, off stops it. A scene cannot set it. Debug only. | `src/mc_engine/cinematic/director/director_runtime.cpp` |
 | `mcla_director_info` | string | `""` | - | toml / CLI | TRAILER TOOLKIT DIRECTOR: a file name; while the listener is up the game writes director.json there (port, token, pid, slot, scene). Empty: no file. Debug only. | `src/mc_engine/cinematic/director/director_runtime.cpp` |
 | `mcla_director_panel` | bool | `false` | - | debug menu: TOOLS > DIRECTOR PANEL; toml / CLI | TRAILER TOOLKIT DIRECTOR PANEL (debug): the Director's panel over the picture: a timeline with the scene's keys to drag, the free camera's keys by framing, rigs with sliders, cars to spawn and place, routes to record or drop and edit, the take's render button, and the routes and the camera's path drawn in the world. Every action is a command of the Director and a line of the scene file. Live; the key Ctrl+F12 (ui.bind.mcla_director) flips it. Needs mcla_director (the panel offers to switch it on). Debug only. | `src/mc_engine/ui/director_panel.cpp` |
 | `mcla_director_root` | string | `""` | - | toml / CLI | TRAILER TOOLKIT DIRECTOR: the folder the Director's commands may write to, as relative paths without '..'. Empty: the game's working folder. Debug only. | `src/mc_engine/cinematic/director/director_runtime.cpp` |

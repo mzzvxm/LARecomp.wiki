@@ -102,9 +102,9 @@ The game keeps up to five of these copies and never deletes them itself. When th
 
 ## Performance
 
-- Stutter in a non-Release build with logging on: set `REX_LOG_LEVEL=warn`. `documentation/RUNNING.md` says `trace` logs about 7,500 lines (1.4 MB) per second during gameplay.
+- Stutter in a non-Release build with logging on: set `REX_LOG_LEVEL=warn`. `trace` logs about 7,500 lines (1.4 MB) per second during gameplay.
 - Frame pacing: use `fps_limit` (30, 60, 120, 144, uncapped). `real_frame_delta` is not a cap; it feeds the simulation the measured frame time. Turning it off returns to the 30 Hz timestep; the cap, hitch clamp and city LOD keep working.
-- `MCLA_TIMING_LOG=1` writes a frame timing log. From `documentation/RUNNING.md`: `cpu` climbing with `poison` above 0 is a corrupt command buffer by the game's own check; everything flat while fps falls points at guest CPU.
+- `MCLA_TIMING_LOG=1` writes a frame timing log. `cpu` climbing with `poison` above 0 is a corrupt command buffer by the game's own check; everything flat while fps falls points at guest CPU.
 - HUD or minimap glitches: on the compatibility renderer, try `MCLA_ALLOW_INVALID_FETCH=false`.
 - Crashes: the crash handler writes the resolved call stack into the main log, not a separate file.
 - Reporting a graphics problem (a start that fails, a crash, wrong graphics): send `logs/larecomp_NNN.log` with its `[gpu]` lines. They name the card and driver, the video memory budget, the Windows version and, in one line, what the card and driver can do: `[gpu] capabilities: ...` (Direct3D 12: the shader model, the resource binding tier, wave operations, 16-bit shader operations, rasterizer ordered views, typed UAV loads of more formats; Vulkan: 64-bit integers in shaders, buffer device address, the descriptor indexing features, BC textures, the bound descriptor sets and push constant size). That line saves the reader from asking you to run a tool to find out.
