@@ -2,7 +2,7 @@
 
 Use the trailer toolkit's Director panel to set up a shot in the running game. Put camera keys on a timeline, place cars and give them routes, then record a take. Save your game first. Director is a debug tool and can change the running game's state.
 
-See `src/mc_engine/ui/director_panel.h` and `documentation/DEBUG.md` in the LARecomp repository.
+See `src/mc_engine/ui/director_panel.h` in the LARecomp repository.
 
 ## Open and close the panel
 
@@ -28,7 +28,7 @@ Use the arrows at the ends of the tab strip to reach tabs that are out of view.
 | **AGENT** | See connected tools and recent commands, review proposals, or enter a command. |
 | **WORLD** | Preview a graphics preset or key it and its label on the timeline. |
 
-External tools can send the same Director commands as the panel. [Director protocol](https://github.com/mzzvxm/LARecomp/blob/main/documentation/DIRECTOR-PROTOCOL.md)
+External tools can send the same Director commands as the panel. [External tools](#external-tools)
 
 ## Controls
 
@@ -91,7 +91,7 @@ F2, F4, F9, F10 and F11 still work. Move the pointer off the dock if it has capt
 
 On the native renderer, open **WORLD** and choose a **PRESET**. **SET NOW** previews it until the next preset key, a seek or scene unload. **ADD PRESET KEY** saves the choice at the playhead. Set **ON-SCREEN PRESET LABEL** and click **ADD LABEL KEY** to save its visibility at the playhead. Unloading the scene restores your graphics settings.
 
-Wait for **ACTIVE PRESET** to finish **WARMING** before filming. ENHANCED RT needs ray tracing support. In developer builds, **Ctrl+F1** cycles the available named presets. Rebind it with `ui.bind.mcla_director_preset`. For separate takes of the same shot in each preset, see the [Director protocol](https://github.com/mzzvxm/LARecomp/blob/main/documentation/DIRECTOR-PROTOCOL.md#graphics-presets).
+Wait for **ACTIVE PRESET** to finish **WARMING** before filming. ENHANCED RT needs ray tracing support. In developer builds, **Ctrl+F1** cycles the available named presets. Rebind it with `ui.bind.mcla_director_preset`.
 
 ## Stock player vehicle and stills
 
@@ -101,7 +101,7 @@ For `shot.schedule`, give each still a time that rounds to a different milliseco
 
 ## Scene and take files
 
-The panel saves edits to the `.scene` file you loaded. New routes go in `routes/<name>.route` beside it. Keep the scene and its routes together. To reopen a scene, set `mcla_scene` in **F4** to its full path or a name in the working folder or its `scenes` subfolder. The `.scene` extension is optional when entering the name. Every panel action is also a line of the scene file, so scenes can be written or edited by hand: see [documentation/SCENE-AUTHORING.md](https://github.com/mzzvxm/LARecomp/blob/main/documentation/SCENE-AUTHORING.md).
+The panel saves edits to the `.scene` file you loaded. New routes go in `routes/<name>.route` beside it. Keep the scene and its routes together. To reopen a scene, set `mcla_scene` in **F4** to its full path or a name in the working folder or its `scenes` subfolder. The `.scene` extension is optional when entering the name. Every panel action is also a line of the scene file, so scenes can be written or edited by hand.
 
 **TAKE** offers 24, 25, 30, 60 and 120 FPS. It defaults to 60 FPS and the `png` sink. The game advances one step per output frame at that rate. **IN = PLAYHEAD** and **OUT = PLAYHEAD** use the current timeline time for the range. **OUT** is the end of the range and must be later than **IN**.
 
@@ -118,19 +118,21 @@ Take folders go under `mcla_capture_dir`. By default, look in `captures/<take-na
 
 For renderer comparisons, a take can export reflection data, light beams or sunbeams as separate buffers. [Visual comparison captures](Debug-Options#visual-comparison-captures)
 
-## Work with an agent
+## External tools
 
-An AI agent (or any script) can work on a scene with you through the same Director commands as the panel. The helper tools are in `tools/director` in the LARecomp repository. They need Python 3.10 or newer. [Quick start](https://github.com/mzzvxm/LARecomp/blob/main/tools/director/README.md)
+The scripts in `tools/director` in the LARecomp repository send the same commands as the panel. They need Python 3.10 or newer. Run these from the checkout:
 
-1. Start the game with the Director listening: run `python -I -B tools/director/scene_tool.py launch --exe path/to/larecomp.exe` from the checkout, or start the game yourself with `--mcla_director=true --mcla_director_info=director.json`. The game listens on this PC only and writes `director.json` beside the executable. Keep that file local: it holds the connection token.
-2. Load a save and get onto the road in free roam.
-3. Point the agent at `tools/director`, the [scene authoring guide](https://github.com/mzzvxm/LARecomp/blob/main/documentation/SCENE-AUTHORING.md) and the [Director protocol](https://github.com/mzzvxm/LARecomp/blob/main/documentation/DIRECTOR-PROTOCOL.md), and tell it where `director.json` is.
+```sh
+python -I -B tools/director/scene_tool.py launch --exe path/to/larecomp.exe
+python -I -B tools/director/scene_tool.py cmd help --game-dir path/to
+python -I -B tools/director/scene_tool.py lint path/to/my-shot.scene
+python -I -B tools/director/scene_tool.py preview path/to/my-shot.scene --game-dir path/to --from 7 --to 7.1 --max-shots 1
+python -I -B tools/director/scene_tool.py render path/to/my-shot.scene --game-dir path/to --from 7 --to 8 --sink raw
+```
 
-Then choose who leads:
+`cmd help` lists every command. Enter free roam before you preview or render.
 
-- **You lead** in the panel, and the agent lints the saved scene or suggests edits.
-- **The agent leads**: it edits the scene file, which the game reloads in place, or sends a proposal that you review on the **AGENT** tab.
-- **The agent works alone**: it starts from a recipe, lints, previews stills and renders a take in the running game.
+To start the game yourself, add `--mcla_director=true --mcla_director_info=director.json`. The game listens on this PC only and writes `director.json` beside the executable. Do not share that file: it holds the connection token.
 
 ## Limits and troubleshooting
 

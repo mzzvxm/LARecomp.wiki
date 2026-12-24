@@ -115,7 +115,7 @@ Tests are small executables named `larecomp_*_test`. Those declared `EXCLUDE_FRO
 cmake --build out/build/win-amd64-relwithdebinfo --target larecomp_watch_table_test
 ```
 
-`tools/static_analysis/static_analysis.py --new-only` is an optional analysis of the hand-written C++ that needs LLVM 23 ([documentation/STATIC-ANALYSIS.md](https://github.com/mzzvxm/LARecomp/blob/main/documentation/STATIC-ANALYSIS.md)).
+`tools/static_analysis/static_analysis.py --new-only` is an optional analysis of the hand-written C++ that needs LLVM 23.
 
 ## Build options
 
@@ -144,10 +144,7 @@ Pass the **manifest**, not the config. The manifest includes the config and sets
 ```
 larecomp/
   README.md
-  documentation/
-    RUNNING.md              # run and debug quick reference
-    DEBUG.md                # the hidden debug menu and developer switches
-    TECHNICAL_NOTES.md      # engine findings, corrections, gotchas
+  contract/                 # the JSON formats the game and the launcher share
   src/
     larecomp_app.h          # paths, cvars, GPU flags, stub sweep
     mc_engine/              # hooks, pause menu, HUD, music, mod loader, online

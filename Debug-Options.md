@@ -75,7 +75,7 @@ A graphics pipeline failure can also report the Direct3D 12 or Vulkan error code
 
 ## Visual comparison captures
 
-Set `mcla_capture_buffers` before starting a take to write raw renderer buffers under `buffers/` in the take folder. Use `all` or a selection of `final,hdr,ao,refl,gi,class,motion,reflhit,roadrefl,vol,shafts`. By default it is off. Set `mcla_capture_buffer_every` to sample frame 0 and every Nth frame after it. Set `mcla_capture_buffer_region=rects` to crop to the bounding rectangle of the scene capture key's rectangles. The default captures each selected buffer in full. A take with `sink none` can still write the buffers. See the [capture formats](https://github.com/mzzvxm/LARecomp/blob/main/documentation/VISUAL-CAPTURE.md).
+Set `mcla_capture_buffers` before starting a take to write raw renderer buffers under `buffers/` in the take folder. Use `all` or a selection of `final,hdr,ao,refl,gi,class,motion,reflhit,roadrefl,vol,shafts`. By default it is off. Set `mcla_capture_buffer_every` to sample frame 0 and every Nth frame after it. Set `mcla_capture_buffer_region=rects` to crop to the bounding rectangle of the scene capture key's rectangles. The default captures each selected buffer in full. A take with `sink none` can still write the buffers.
 
 Use `reflhit` for reflection hit types and `roadrefl` for the game's road reflection. Use `vol` or `shafts` to capture light beams or sunbeams separately.
 
