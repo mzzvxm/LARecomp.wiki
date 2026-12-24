@@ -102,7 +102,7 @@ The game keeps up to five of these copies and never deletes them itself. When th
 
 ## Performance
 
-- Stutter in a non-Release build with logging on: set `REX_LOG_LEVEL=warn`. `trace` logs about 7,500 lines (1.4 MB) per second during gameplay.
+- Stutter with `REX_LOG_LEVEL` set to `trace`: unset it. `trace` logs about 7,500 lines (1.4 MB) per second during gameplay.
 - Frame pacing: use `fps_limit` (30, 60, 120, 144, uncapped). `real_frame_delta` is not a cap; it feeds the simulation the measured frame time. Turning it off returns to the 30 Hz timestep; the cap, hitch clamp and city LOD keep working.
 - `MCLA_TIMING_LOG=1` writes a frame timing log. `cpu` climbing with `poison` above 0 is a corrupt command buffer by the game's own check; everything flat while fps falls points at guest CPU.
 - HUD or minimap glitches: on the compatibility renderer, try `MCLA_ALLOW_INVALID_FETCH=false`.

@@ -27,7 +27,7 @@ Set a setting in the pause menu, on the command line as `--name=value`, or in `l
 
 A flag the game cannot use does not stop it: the log (`logs/larecomp_NNN.log`) says `[cli] --name=value ignored: ` and why, and near its start it lists the debug settings that are not at their default (`[settings] name = value (command line)`). Check the log first when a setting seems to do nothing.
 
-Set `REX_LOG_LEVEL=warn` on builds that are not Release: they log at `trace`, which is enough disk writing to cause stutter. It has to be an environment variable.
+The log level is `info` in every build. The environment variable `REX_LOG_LEVEL` changes it. `trace` writes enough to disk to cause stutter.
 
 ## How to read the tables
 
@@ -244,7 +244,7 @@ Read from the process environment. Sources: `src/larecomp_app.cpp`, `src/mc_engi
 
 | Variable | Default | Effect | Source |
 |---|---|---|---|
-| `REX_LOG_LEVEL` | `trace` on non-Release builds | Log level. Use `warn`. Must be an environment variable. | `src/spdlog_console.cpp` |
+| `REX_LOG_LEVEL` | `info` | Log level. Must be an environment variable. | `src/spdlog_console.cpp` |
 | `LARECOMP_LOG_FILE` | automatic | Log file path. | `src/spdlog_console.cpp` |
 | `LARECOMP_NO_CRASH_DIALOG` | unset | `1` skips the "crashed" message box: a crash writes its report to the log and the game ends at once (exit status `0xC4A50001` for an access violation), for test runs nobody watches. | `src/crash_options.h` |
 | `MCLA_GAME_DATA` | auto-detect | Folder holding `default.xex`. Invalid values are reported and ignored. | `src/larecomp_app.cpp` |

@@ -143,7 +143,7 @@ The variables the build reads, with their defaults and effects, are in [Settings
 
 ### Log level
 
-Non-Release builds log at `trace` by default, which is enough synchronous disk writing to cause stutter. Set `REX_LOG_LEVEL=warn`. It has to be an environment variable.
+The log level is `info` in every build. To change it, set the environment variable `REX_LOG_LEVEL`. `trace` writes enough to disk to cause stutter.
 
 ## Overlay and hotkeys
 
