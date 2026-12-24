@@ -39,6 +39,8 @@ Go online on the same server as your friend. The relay must support friends and 
 3. The recipient opens **Friends > Requests** and selects **Accept**. If the owner is offline, the game keeps the code and sends the request when they come online.
 4. In **Friends**, use **Invite** or **Join** when available. Select **... > View profile** to see a friend's card. The game's **GAMER CARD** also opens a player card. To remove a friend, select **... > Remove friend** and press it again to confirm.
 
+From LARecomp 1.0.2 on, the launcher has your friends too: open its **Online** page and the **Friends** tab to see who's online, add friends, join them and invite them.
+
 ### Your card and privacy
 
 | To change | What to do |
@@ -64,6 +66,8 @@ When a room's host leaves, the game picks another player as the new host. The ro
 This game sends online version **2**. By default, the relay refuses version 1 even for small rooms. If the operator allows version 1, every room on that relay is limited to **16 players**, including rooms hosted by players on version 2.
 
 ## Server browser (F6)
+
+There are two official servers, **LARecomp US**, which is the default, and **LARecomp EU**. Both are in the server list. If you're in Europe, try LARecomp EU.
 
 Choose **Servers**. Search for a server, room or host, sort by **Best ping**, **Most players** or **Name**, or tick **With players**. Ping bars show how quickly each server answers. The list groups **MY SERVERS** and **SERVERS**, with an **Offline** section for servers that didn't answer. Enter a server address and select **Add server**.
 
