@@ -10,6 +10,8 @@ The loader reads the shipped `xarchive_cache.rpf` as the template for meshes. A 
 
 Building runs once per launch, before guest code runs (`Init`). Changes to the mod folder take effect on the next launch. The pack is rewritten only when its contents changed. Wheels, cars and characters that were built before are taken from the [build cache](#build-cache). **If you are making a mod, read [Working on a mod](#working-on-a-mod) first.**
 
+You don't have to copy mod files by hand. From LARecomp 1.0.2 on, the launcher's **Mods** page takes .zip, .rar and .7z files, including zips with a password, and you can drag them onto the page.
+
 To start one session without mods, run the game with `--play_without_mods`: the loader reads nothing from the mod folder and builds no mod archive, and texture, string, font, key cap and custom music replacements stay off. Nothing is saved to `larecomp.toml`, so the next start loads the mods again. See [Command line](Settings-Reference#command-line).
 
 **Cars that a mod added.** The game only knows a car while its mod is installed. If you start without that mod, the cars you own from it are left out, and the next save no longer has them. Before that happens, the game keeps a copy of your save in a folder named `Saved with mod cars`. To get the cars back, see [Troubleshooting](Troubleshooting#getting-back-cars-that-a-mod-added).
@@ -60,7 +62,7 @@ Mesh files are recognised by extension, case-insensitively: `.obj`, `.gltf`, `.g
 - A `.obj` carries no skin weights and no images. It rides rigidly on one bone (`model_mods_bone`, `-1` picks the bone automatically).
 - A glTF with `JOINTS_0` and `WEIGHTS_0` is skinned to the driver's skeleton by matching bind-pose positions. If the glTF has a skeleton but no weights, the log notes `no per-vertex weights, riding one bone rigidly`.
 - Embedded glTF images are packed into one atlas and written over the character's diffuse map in place (`model_mods_textures`, default `true`).
-- Size and placement cvars (`model_mods_scale`, `model_mods_offset_x`/`_y`/`_z`, `model_mods_yaw`, `model_mods_pitch`, `model_mods_roll`, `model_mods_proportions`, `model_mods_submeshes`, `model_mods_decimate`) are described in [Settings Reference](Settings-Reference#mclamods-45). All are restart-only.
+- Size and placement cvars (`model_mods_scale`, `model_mods_offset_x`/`_y`/`_z`, `model_mods_yaw`, `model_mods_pitch`, `model_mods_roll`, `model_mods_proportions`, `model_mods_submeshes`, `model_mods_decimate`) are described in [Settings Reference](Settings-Reference#mclamods-49). All are restart-only.
 - A mesh larger than the slot it must fit is refused with the reason in the log unless `model_mods_decimate` is on, in which case it is welded down. Default is off.
 
 ### Loose textures beside a model

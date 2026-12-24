@@ -10,6 +10,8 @@ No cvar is needed for this. The native route described here is always active: it
 2. Name each file `Artist - Title.mp3`.
 3. Start the game. Banks are built at startup; the first start with new files takes longer.
 
+From LARecomp 1.0.2 on, you can also drag MP3 files onto the launcher's **Mods** page.
+
 A second folder is also scanned: `Rockstar Games/LARecomp/User Music` under the user's Documents folder (`MusicFolders` in `src/mc_engine/music/custom_music.cpp`). Folders that do not exist are skipped.
 
 The first time a scanned folder is found without a manifest, a `manifest.txt` is written into it whose lines are all comments, so it changes nothing until edited.
