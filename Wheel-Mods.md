@@ -14,7 +14,7 @@ Replace a shipped wheel, or add a wheel the game does not ship. Source: `src/mc_
 ```
 
 - Wheels live in `rims/`, not beside characters, because a name alone cannot say whether a mesh is a character or a wheel. Mesh extensions: `.obj`, `.gltf`, `.glb`.
-- The file name without extension is the wheel name, for example `whl_am_volk_te37` or `whl_am_bbs_lm`.
+- The file name without extension is the wheel name, for example `whl_am_volk_te37` or `whl_am_bbs_lm`. Keep new names to 31 letters, digits and underscores at most. The game can't list a longer name or one with spaces.
 - A wheel is two resources. The mesh goes into `resources/rims/<name>/body_lod_0.xrsc`; any image the mod brought goes into the texture pack beside it (`<name>.xtp`). Replacing only the first leaves the shipped paint.
 - `all` stands in for every wheel in the built-in catalog (`kRimAssets`, the 176 names of [Shipped wheels](#shipped-wheels)). A mesh named after one wheel still wins for that wheel. Each catalog entry is checked against the archive before it is built, so an entry missing in another build costs nothing. The log reads `standing in for N wheel(s)`.
 
@@ -28,6 +28,21 @@ rims/whl_stk_my_car.donor      contains: whl_am_bbs_ch
 ```
 
 The sidecar has the same base name as the mesh and extension `.donor`. Leading and trailing whitespace is trimmed; only the first line is read. The wheel lands under the new name, built from the donor's resources. A donor wheel's paint is written under the new name too.
+
+## Putting your wheels in the rim shop
+
+From LARecomp 1.0.3 on, a mod can put its wheels in the garage's rim shop, with a tab, a logo and names of their own. Add a file called `rim_shop.txt` to the mod's folder, beside `rims/`:
+
+```text
+brand mybrand 2
+logo mybrand.png
+rim whl_am_mybrand_one 4560 My Brand One
+rim whl_am_mybrand_two 5200 My Brand Two
+```
+
+The `brand` line starts a tab. Its number picks one of the game's own logos, and it doesn't matter if you add a `logo` line with your own picture. Each `rim` line has the wheel's file name, its price and the name to show in the shop. Leave the name out and the shop makes one from the file name.
+
+You can install as many of these mods as you like. If two of them use the same file name for different wheels, you get both.
 
 ## How a car gets its wheels
 

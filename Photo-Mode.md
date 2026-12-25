@@ -10,7 +10,7 @@ The album is paced separately: every Flash movie steps once per rendered frame, 
 
 With the native renderer, enabled lighting, light beams and surface reflections stay visible when moving from pause to photo mode. Ray traced ambient occlusion and bounce light can run in photo mode when their city data is ready. See [Settings Reference](Settings-Reference#pause-menu-layout) for the graphics rows.
 
-On a screen that isn't 16:9, the photo in the album is the middle 16:9 part of the picture. Before LARecomp 1.0.2 it came out squeezed or stretched. To keep the whole picture, press **X** for **EXPORT PHOTO** in photo mode: it saves a PNG in `Pictures\LARecomp`. This needs the native renderer.
+On a screen that isn't 16:9, the photo in the album is the middle 16:9 part of the picture. Before LARecomp 1.0.2 it came out squeezed or stretched. To keep the whole picture, press **X** for **EXPORT PHOTO** in photo mode: it saves a PNG in the `LARecomp` folder inside your Pictures folder. This needs the native renderer. Before LARecomp 1.0.3, Linux and Mac photos went to `~/.local/share/larecomp/photos`.
 
 ## Mouse controls
 
@@ -26,7 +26,7 @@ All of these are cvars with no pause menu row. Full rows in [Settings Reference]
 | `photo_album_keep_new_preview` | `true` | While choosing the slot for a new photo, the album shows the photo just taken instead of the last saved one the cursor passed over. |
 | `photo_readback_debug` | `false` | Logs album state-machine phase transitions and the front buffer addresses the readback is armed for. |
 | `photo_album_export` | `true` | The album's PUBLISH ALBUM button becomes EXPORT ALBUM: it saves every photo in the album as a JPEG in `photo_album_export_dir` instead of uploading the album to the Social Club, which is closed. Photos already in the folder are not written twice. |
-| `photo_album_export_dir` | empty | Folder EXPORT ALBUM writes to. Empty means `Pictures\LARecomp`. |
+| `photo_album_export_dir` | empty | Folder EXPORT PHOTO and EXPORT ALBUM write to. Empty means the `LARecomp` folder inside your Pictures folder. |
 
 `photo_ui_trace` (default `false`, debug-only, category `MCLA/Diagnostics`) logs the UI statechart while the album scene is up (photo mode, the album, the Rate My Ride snapshots). It is silent everywhere else.
 

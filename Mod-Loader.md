@@ -12,6 +12,8 @@ Building runs once per launch, before guest code runs (`Init`). Changes to the m
 
 You don't have to copy mod files by hand. From LARecomp 1.0.2 on, the launcher's **Mods** page takes .zip, .rar and .7z files, including zips with a password, and you can drag them onto the page.
 
+Some mods come as a package for the Xbox 360 or for Xenia, like the restored music mod. Make a folder called `DLC` next to `larecomp.exe` and put the package in it as it is. The game installs it the next time you start.
+
 To start one session without mods, run the game with `--play_without_mods`: the loader reads nothing from the mod folder and builds no mod archive, and texture, string, font, key cap and custom music replacements stay off. Nothing is saved to `larecomp.toml`, so the next start loads the mods again. See [Command line](Settings-Reference#command-line).
 
 **Cars that a mod added.** The game only knows a car while its mod is installed. If you start without that mod, the cars you own from it are left out, and the next save no longer has them. Before that happens, the game keeps a copy of your save in a folder named `Saved with mod cars`. To get the cars back, see [Troubleshooting](Troubleshooting#getting-back-cars-that-a-mod-added).

@@ -8,16 +8,16 @@ The counts include settings and console commands across the two reference pages.
 |---|---|
 | Graphics and performance | 95 |
 | Audio | 9 |
-| Input (controller, keyboard, wheel) | 104 |
+| Input (controller, keyboard, wheel) | 106 |
 | Camera and HUD | 98 |
 | Gameplay and world | 59 |
 | Online | 30 |
 | Mods | 49 |
 | Startup, saves and text | 9 |
 | Debug and diagnostics | 79 |
-| This page, total | 532 |
+| This page, total | 534 |
 | [Settings Renderer Advanced](Settings-Renderer-Advanced) | 651 |
-| All | 1183 |
+| All | 1185 |
 
 ## Basics
 
@@ -168,6 +168,7 @@ The renderer is not in the menus: the native one is the default, and the hidden 
     - HIDE POINTER ON MAP (`map_mouse_hide_cursor`)
     - MAP CURSOR MAGNET (`map_mouse_magnet`)
 - CONTROLLER
+  - STEERING WHEEL SETUP
   - VIBRATION (`controller_vibration`)
   - DUALSENSE RESISTANCE (`trigger_resistance`)
   - DUALSENSE VIBRATION (`trigger_vibration`)
@@ -177,6 +178,8 @@ The renderer is not in the menus: the native one is the default, and the hidden 
   - XBOX TRIGGER STRENGTH (`impulse_trigger_strength`)
   - LEFT STICK DEAD ZONE (`left_stick_deadzone`)
   - RIGHT STICK DEAD ZONE (`right_stick_deadzone`)
+  - STEERING RESPONSE (`steering_response`)
+  - TRIGGER RESPONSE (`trigger_response`)
   - BUTTON LAYOUT (`button_prompts`)
 - INTERFACE
   - UI
@@ -461,7 +464,7 @@ Types, defaults, ranges and help text come from the settings declarations.
 
 ## Input (controller, keyboard, wheel)
 
-### `MCLA/Input` (38)
+### `MCLA/Input` (40)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -472,6 +475,8 @@ Types, defaults, ranges and help text come from the settings declarations.
 | `script_pad_latch_ms` | int32 | `100` | 0 to 500 | toml / CLI | A script that asks whether a button was pressed only every few updates (the title screen's Start above 30 FPS) misses a press that comes in an update it does not look in. It is told about that press, at its next look, if its previous look was at most this many milliseconds before. Without it the button has to be pressed several times. 0 = the game's own behaviour: a press is seen only by a script that looks in the update it happened in. Debug only. | `src/mc_engine/hooks/script_input.cpp` |
 | `left_stick_deadzone` | double | `0.0` | 0.0 to 50.0 | menu: CONTROLLER > LEFT STICK DEAD ZONE; toml / CLI | Dead zone of the left stick, in percent of its range: a stick that rests off centre (drift) reads as centred inside it. 0 = none. | `src/mc_engine/hooks/stick_deadzone.cpp` |
 | `right_stick_deadzone` | double | `0.0` | 0.0 to 50.0 | menu: CONTROLLER > RIGHT STICK DEAD ZONE; toml / CLI | Dead zone of the right stick, in percent of its range: a stick that rests off centre (drift) reads as centred inside it. 0 = none. | `src/mc_engine/hooks/stick_deadzone.cpp` |
+| `steering_response` | string | `original` | one of `original`, `smooth`, `linear` | menu: CONTROLLER > STEERING RESPONSE; toml / CLI | How soon the car answers the left stick. original, the game's own feel: nothing much happens until the stick is about a fifth of the way over. smooth: the car answers right away and stays gentle near the middle. linear: the car follows the stick. If the car pulls to one side, raise LEFT STICK DEAD ZONE. Wheels and the keyboard aren't affected. | `src/mc_engine/input/pad_response.cpp` |
+| `trigger_response` | string | `original` | one of `original`, `linear` | menu: CONTROLLER > TRIGGER RESPONSE; toml / CLI | How soon throttle and brake answer the triggers. original: about the first quarter of the trigger does nothing. linear: they start as soon as you press. | `src/mc_engine/input/pad_response.cpp` |
 | `controller_vibration` | bool | `true` | - | menu: CONTROLLER > VIBRATION; toml / CLI | Controller vibration. Off keeps the game's rumble from reaching any controller and stops a motor that is running. | `src/mc_engine/hooks/vibration.cpp` |
 | `keyboard_native` | bool | `true` | - | debug menu: FIXES > NATIVE KEYBOARD; toml / CLI | Native keyboard, always on. Feeds the keyboard and the mouse buttons straight into the game's own input layer (rage ioMapper) from the window's key events: menus and driving get separate key sets, so Enter can be 'accept' in a menu and Pause on the road without ever being both. A debug switch to tell whether a bug comes from it (off = the keyboard does nothing). Debug only. | `src/mc_engine/keyboard_native.cpp` |
 | `keycaps_dir` | string | `""` | - | toml / CLI | Folder of the 64x64 key cap PNGs the keyboard glyphs are painted from, named by lower-case key (return.png, escape.png, a.png, capslock.png ...). Empty = the set embedded in the executable (src/keycaps/). Debug only. | `src/mc_engine/keyboard_native.cpp` |
@@ -565,11 +570,11 @@ Driving no longer has a separate **Pause** binding. Set **Start / Pause** under 
 | `wheel_ffb` | bool | `true` | - | toml / CLI | Force feedback on the steering wheel. Off: the wheel is never given a force. | `src/mc_engine/wheel/wheel_ffb.cpp` |
 | `wheel_ffb_strength` | int32 | `70` | - | toml / CLI | Force feedback strength, 0-100: the share of the wheel's full force that the game's strongest effect reaches. The game's own forces are mostly 10-40% of its scale (it was written for a light 360 wheel), so a direct-drive wheel needs this high to feel them; a belt or gear wheel may want it lower. Check wheel_ffb_trace for the peak force the game actually asks for. | `src/mc_engine/wheel/wheel_ffb.cpp` |
 | `wheel_ffb_boost` | int32 | `200` | - | toml / CLI | Multiplies the forces the GAME asks for (constant, vibration, its spring and damper), 100-500 %, before wheel_ffb_strength. The game's forces are mostly 10-40% of its scale, written for a light 360 wheel, so on a strong base they feel weak: 200 doubles them, with the result capped at the wheel's full force. Centring added by this program (wheel_ffb_centering) is not multiplied. | `src/mc_engine/wheel/wheel_ffb.cpp` |
-| `wheel_ffb_sign` | string | `auto` | one of `auto`, `normal`, `inverted` | toml / CLI | Which way a positive constant force turns the wheel (centring does not use it). auto: measured once per device with a gentle push (keep your hands off the wheel); normal / inverted: skip the test. If the game's constant forces push into the turn instead of against it, set the other one. | `src/mc_engine/wheel/wheel_ffb.cpp` |
+| `wheel_ffb_sign` | string | `auto` | one of `auto`, `normal`, `inverted` | toml / CLI | Which way a positive constant force turns the wheel (centring does not use it). auto: measured once per device with short pushes both ways, while the car stands still and your hands are off the wheel; normal / inverted: skip the test. If the game's constant forces push into the turn instead of against it, set the other one. | `src/mc_engine/wheel/wheel_ffb.cpp` |
 | `wheel_ffb_centering` | int32 | `40` | - | toml / CLI | Centring added by this program while the game is not running its own spring (it does not while free-roaming), 0-100: the most force the centring spring can reach, before wheel_ffb_strength. It is about a third of that when parked and grows with the car's speed, like the self-aligning force of a real car, so the wheel returns to centre when let go. It is a native DirectInput spring (the wheel's firmware does the work) when the wheel allows one. 0 leaves the wheel slack between the game's effects. | `src/mc_engine/wheel/wheel_ffb.cpp` |
 | `wheel_ffb_autocenter` | bool | `true` | - | toml / CLI | Only used when wheel_ffb_centering is 0: leave the wheel driver's own centring spring on. With centring above 0 the driver's spring is switched off (two springs would fight). Takes effect when the wheel is opened. Debug only. | `src/mc_engine/wheel/wheel_ffb.cpp` |
 | `wheel_ffb_panic` | bool | `false` | - | toml / CLI | Emergency stop for the wheel's force feedback: switching it on stops every force and disarms until wheel_ffb_rearm is switched on. | `src/mc_engine/wheel/wheel_ffb.cpp` |
-| `wheel_ffb_rearm` | bool | `false` | - | toml / CLI | Switch on to arm force feedback again after an emergency stop (it re-checks the wheel first). Switch it off again before the next time. | `src/mc_engine/wheel/wheel_ffb.cpp` |
+| `wheel_ffb_rearm` | bool | `false` | - | toml / CLI | Switch on to arm force feedback again after an emergency stop, or to have the wheel's direction checked again. Switch it off again before the next time. | `src/mc_engine/wheel/wheel_ffb.cpp` |
 | `wheel_ffb_watchdog_ms` | int32 | `500` | - | toml / CLI | Force goes to zero when the game has not run an input frame for this long (a loading screen, a hang) and comes back by itself when it does. Debug only. | `src/mc_engine/wheel/wheel_ffb.cpp` |
 | `wheel_ffb_selftest` | bool | `false` | - | toml / CLI | When force feedback arms, play a staged test and log it: 0.5 s push one way, 0.5 s the other, 2 s of centring spring (turn the wheel a little and let go), 1 s of damper. Every device call's result and the wheel's position (every 50 ms) go to the log, so a dead force path shows in the log whatever you feel. Needs the wheel to be free. Debug only. | `src/mc_engine/wheel/wheel_ffb.cpp` |
 | `wheel_ffb_trace` | bool | `false` | - | debug menu: LOGGING > WHEEL FFB TRACE; toml / CLI | Log the force sent to the wheel about four times a second, every device call's result, and every state change. Debug only. | `src/mc_engine/wheel/wheel_ffb.cpp` |
@@ -580,8 +585,8 @@ Driving no longer has a separate **Pause** binding. Set **Start / Pause** under 
 | `wheel_steer_deadzone` | double | `0.01` | - | toml / CLI | Fraction of the wheel's range around centre that reads as straight ahead (0.01 = 1%). | `src/mc_engine/wheel/wheel_input.cpp` |
 | `wheel_steer_gamma` | double | `1.0` | - | toml / CLI | Shapes steering after the range scaling: 1 is linear, above 1 softens the centre. The game applies its own curve afterwards, so leave this at 1 unless the car feels twitchy. Debug only. | `src/mc_engine/wheel/wheel_input.cpp` |
 | `wheel_virtual` | string | `off` | one of `off`, `low`, `high` | toml / CLI | Test aid: create a virtual SDL wheel (type wheel, 4 axes, 20 buttons, a hat) driven from the keyboard (A/D steer, W throttle, S brake, Q/E paddles) so the whole SDL path can be run without hardware. off, low (pedals rest at -32768) or high (pedals rest at +32767). Debug only. | `src/mc_engine/wheel/wheel_input.cpp` |
-| `wheel_learn` | bool | `false` | - | toml / CLI | Run the wheel setup: a console window walks through the steering, the pedals, the paddles and the H-shifter, watches which axes and buttons move, and writes the wheel's section of wheel_profiles.ini. Switches itself off when it is done. Start the game with --wheel_learn=true before playing. Debug only. | `src/mc_engine/wheel/wheel_input.cpp` |
-| `wheel_auto_setup` | bool | `true` | - | toml / CLI | The first time a wheel is found that has no section in wheel_profiles.ini, ask whether to run the setup now (a yes/no box, shown once the game window is up). Answering no writes a marker so it is not asked again; the setup can always be started with wheel_learn. Off: never ask. Debug only. | `src/mc_engine/wheel/wheel_input.cpp` |
+| `wheel_learn` | bool | `false` | - | toml / CLI | Opens the steering wheel setup, the same one as STEERING WHEEL SETUP in the pause menu. Switches itself off once the window is open. Debug only. | `src/mc_engine/wheel/wheel_input.cpp` |
+| `wheel_auto_setup` | bool | `true` | - | toml / CLI | The first time a wheel is found that has no section in wheel_profiles.ini, ask whether to run the setup now. After "Don't ask again" you can still start it from the pause menu. Off: never ask. Debug only. | `src/mc_engine/wheel/wheel_input.cpp` |
 | `wheel_cancel_game_deadzone` | double | `0.05` | - | toml / CLI | The game puts a dead zone of about 5% on its stick and pedal axes (measured: steering comes out as (x - 0.05) / 0.95), written for a thumb stick. A wheel is precise, so the first few degrees would do nothing. This lifts the wheel's output by that amount, so the game's own dead zone cancels and the response is linear. 0 turns it off. Set it to what you measure if a wheel still feels dead around centre. Debug only. | `src/mc_engine/wheel/wheel_input.cpp` |
 | `wheel_trace` | bool | `false` | - | debug menu: LOGGING > WHEEL TRACE; toml / CLI | Log, once a second, every axis and pressed button SDL reads from the wheel and what the game is given (who drives, steering, pedals, buttons). For finding out why a wheel behaves oddly: start the game with it, reproduce the problem, send the log. Debug only. | `src/mc_engine/wheel/wheel_input.cpp` |
 | `wheel_pedal_autorange` | bool | `true` | - | toml / CLI | Pedals that never reach the end of their travel read full once they have been pressed to where they do reach (after the first firm press). Off: the pedals use their full nominal range. A pedal with throttle_full / brake_full in the profile is never auto-ranged. Debug only. | `src/mc_engine/wheel/wheel_input.cpp` |
@@ -718,7 +723,7 @@ Driving no longer has a separate **Pause** binding. Set **Start / Pause** under 
 | `photo_auto_readback` | bool | `true` | - | toml / CLI | Fix: photo mode previews show an old frame or garbage. The game takes its picture on the CPU, by locking the front buffer and JPEG-encoding it, so it needs the GPU resolve copied back to guest memory. This asks for a readback of just the two front buffers for a few frames around each shot, instead of the global readback_resolve cvar which stalls every resolve of every frame (on an SDK without the scoped readback, the global one for about a second around each shot). Leave ON. Debug only. | `src/mc_engine/hooks/photo_mode.cpp` |
 | `photo_readback_debug` | bool | `false` | - | toml / CLI | Diagnostics for photo_auto_readback: logs the photo album state machine's phase transitions and the front buffer addresses the readback is armed for. Pair with the GPU-side gpu_log_resolve_readback_misses to see whether the resolve that fills the front buffer actually lands in the armed range. Debug only. | `src/mc_engine/hooks/photo_mode.cpp` |
 | `photo_album_export` | bool | `true` | - | toml / CLI | The photo album's PUBLISH ALBUM button becomes EXPORT ALBUM: it saves every photo in the album as a JPEG in photo_album_export_dir instead of uploading the album to the Social Club (closed). Photos already in the folder are not written twice. | `src/mc_engine/hooks/photo_export.cpp` |
-| `photo_album_export_dir` | string | `""` | - | toml / CLI | Folder EXPORT ALBUM writes the photos to. Empty = Pictures\LARecomp. | `src/mc_engine/hooks/photo_export.cpp` |
+| `photo_album_export_dir` | string | `""` | - | toml / CLI | Folder EXPORT PHOTO and EXPORT ALBUM write to. Empty = the LARecomp folder inside your Pictures folder. | `src/mc_engine/hooks/photo_export.cpp` |
 
 ## Gameplay and world
 
