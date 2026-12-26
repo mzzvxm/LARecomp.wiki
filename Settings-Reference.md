@@ -11,13 +11,13 @@ The counts include settings and console commands across the two reference pages.
 | Input (controller, keyboard, wheel) | 106 |
 | Camera and HUD | 98 |
 | Gameplay and world | 59 |
-| Online | 30 |
+| Online | 31 |
 | Mods | 49 |
 | Startup, saves and text | 9 |
 | Debug and diagnostics | 79 |
-| This page, total | 534 |
+| This page, total | 535 |
 | [Settings Renderer Advanced](Settings-Renderer-Advanced) | 651 |
-| All | 1185 |
+| All | 1186 |
 
 ## Basics
 
@@ -146,9 +146,9 @@ The renderer is not in the menus: the native one is the default, and the hidden 
       - RECENTER DELAY (`cam_freelook_return_delay`)
       - RECENTER SPEED (`cam_freelook_return_rate`)
   - TIME OF DAY
-    - REAL CLOCK (`time_of_day_realtime`)
-    - HOLD TIME (`time_of_day_hold`)
-    - TIME (`time_of_day`). Fog follows the requested or held hour.
+    - REAL CLOCK (`time_of_day_realtime`). Uses your computer's clock.
+    - HOLD TIME (`time_of_day_hold`). Keeps the hour.
+    - TIME (`time_of_day`). Pick an hour and the world changes right away, and the day goes on from there. Fog follows the requested or held hour.
     - DAY SPEED (`time_of_day_speed`)
     - WEATHER (`weather`)
   - CARBON FIBER
@@ -513,6 +513,8 @@ Types, defaults, ranges and help text come from the settings declarations.
 
 Driving no longer has a separate **Pause** binding. Set **Start / Pause** under the menu controls (`kb_ui_start`). Enter and Escape open the pause menu on the road by default.
 
+While your car is in the air, hold Ctrl (`kb_drive_weight`) with W to lean it forward or with S to lean it back.
+
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
 | `kb_drive_steer_left` | string | `A,Left` | - | toml / CLI | Driving: steer left (pairs with the right key at the same position) | `src/mc_engine/keyboard_native.cpp` |
@@ -543,6 +545,8 @@ Driving no longer has a separate **Pause** binding. Set **Start / Pause** under 
 | `kb_steer_rise` | double | `0.20` | 0.0 to 2.0 | toml / CLI | Keyboard steering: seconds from centre to full lock while a steering key is held (a tap is a small correction). Shorter = twitchier; 0 gives full lock immediately. | `src/mc_engine/keyboard_native.cpp` |
 
 ### `MCLA/Input/Keyboard - menus` (14)
+
+While you're editing a vinyl, WASD or the arrow keys move, resize and turn it. Page Up, Page Down and the mouse wheel move the camera.
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
@@ -743,9 +747,9 @@ Driving no longer has a separate **Pause** binding. Set **Start / Pause** under 
 | `mod_glow_intensity` | double | `1.0` | - | toml / CLI | Mod glow intensity multiplier. Debug only. | `src/mc_engine/modloader/features/mod_glows.cpp` |
 | `mod_lights` | bool | `true` | - | toml / CLI | Dynamic lights a mod adds to its part of the map (`models/<mod>/lights.bin`): its lamps light the ground and the cars at night, on a light grid of its own. Built at city load. Debug only. | `src/mc_engine/modloader/features/mod_lights.cpp` |
 | `mod_light_intensity` | double | `1.0` | - | toml / CLI | Mod light intensity multiplier, applied when the mod's light grid is built (city load). Debug only. | `src/mc_engine/modloader/features/mod_lights.cpp` |
-| `time_of_day_hold` | bool | `false` | - | menu: GAMEPLAY > TIME OF DAY > HOLD TIME; toml / CLI | Freeze the world at time_of_day instead of letting the day cycle run. This is the on/off switch — the hour by itself changes nothing while this is off, so you can park a value and arm it later. | `src/mc_engine/gameplay/time_of_day.cpp` |
-| `time_of_day` | double | `12.0` | 0.0 to 24.0 | menu: GAMEPLAY > TIME OF DAY > TIME; steps: 0.0, 3.0, 6.0, 9.0, 12.0, 14.0, 16.75, 17.4, 19.0, 21.0, 23.5; toml / CLI | Hour to hold the world at (0-24, fractional), applied while time_of_day_hold is on. Takes effect every frame, so dragging the bar walks the sun across the sky live. Menu presets: 6.0 sunrise, 16.75 afternoon, 17.4 sunset, 23.5 night. | `src/mc_engine/gameplay/time_of_day.cpp` |
-| `time_of_day_realtime` | bool | `false` | - | menu: GAMEPLAY > TIME OF DAY > REAL CLOCK; toml / CLI | Follow your computer's clock: the world sits at the real local hour and keeps up with it. Outranks time_of_day_hold. | `src/mc_engine/gameplay/time_of_day.cpp` |
+| `time_of_day_hold` | bool | `false` | - | menu: GAMEPLAY > TIME OF DAY > HOLD TIME; toml / CLI | Keeps the hour set in TIME (`time_of_day`). Off, the day goes on. | `src/mc_engine/gameplay/time_of_day.cpp` |
+| `time_of_day` | double | `12.0` | 0.0 to 24.0 | menu: GAMEPLAY > TIME OF DAY > TIME; steps: 0.0, 3.0, 6.0, 9.0, 12.0, 14.0, 16.75, 17.4, 19.0, 21.0, 23.5; toml / CLI | The hour of the day, 0 to 24. Pick one and the world changes to it right away, and the day goes on from there. With HOLD TIME on, it stays at that hour. An hour already in `larecomp.toml` when the game starts is only used with HOLD TIME on. Menu presets: 6.0 sunrise, 16.75 afternoon, 17.4 sunset, 23.5 night. | `src/mc_engine/gameplay/time_of_day.cpp` |
+| `time_of_day_realtime` | bool | `false` | - | menu: GAMEPLAY > TIME OF DAY > REAL CLOCK; toml / CLI | Uses your computer's clock: the world sits at your local hour and keeps up with it. Takes priority over HOLD TIME. | `src/mc_engine/gameplay/time_of_day.cpp` |
 | `weather` | string | `game` | one of `game`, `real`, `nice`, `cloudy`, `stormy`, `foggy` | menu: GAMEPLAY > TIME OF DAY > WEATHER; steps: game, real (REAL (LIVE)), nice, cloudy, stormy, foggy; toml / CLI | Force the weather. 'game' leaves it alone, including its own random changes; a named sky pins that one and stops the automatic changes. 'real' follows the actual weather where you are, refreshed once an hour — it resolves your location from your IP through ipapi.co and reads the forecast from open-meteo.com. Both services see your IP; open-meteo also receives your approximate location. Applies live. | `src/mc_engine/gameplay/time_of_day.cpp` |
 | `time_of_day_speed` | double | `1.0` | 0.0 to 100.0 | menu: GAMEPLAY > TIME OF DAY > DAY SPEED; steps: 1.0, 2.0, 3.0, 5.0, 10.0; toml / CLI | Multiplier on the day cycle speed. Only applies while time_of_day_hold is off — a held hour does not advance at all. 1 = stock, 0 = frozen where it is, 10 = ten times faster. The stock rate varies with the hour (about 2 minutes per hour at midday, 3 at night). | `src/mc_engine/gameplay/time_of_day.cpp` |
 
@@ -771,7 +775,7 @@ Driving no longer has a separate **Pause** binding. Set **Start / Pause** under 
 | `rubberband_nitro_behind_scale` | double | `1.0` | 0.0 to 8.0 | menu: GAMEPLAY > DIFFICULTY > NITRO BEHIND YOU; toml / CLI | Scales UseNitroMinDistBehindPlayer and UnlimitedNitroMinDistBehindPlayer — how far behind you the AI has to be before it spends nitrous, and before it gets unlimited. | `src/mc_engine/hooks/rubberband.cpp` |
 | `ai_difficulty` | double | `-1.0` | -1.0 to 100.0 | menu: GAMEPLAY > DIFFICULTY > AI DIFFICULTY; toml / CLI | AI difficulty in percent: 0 = easiest, 100 = the game's hardest, each 10% one RubberBandTune level. -1 leaves the game's own choice. Ignored while rubberband_level is set. | `src/mc_engine/hooks/rubberband.cpp` |
 | `difficulty_preset` | string | `complete` | one of `complete`, `original` | menu: GAMEPLAY > DIFFICULTY > PRESET; toml / CLI | Whose AI rules races use: complete = the Complete Edition's, as shipped; original = the launch build's (December 2008), before the title update that eased it: the AI keeps its nitrous closer to the finish, the home-stretch hold-back is shorter, and the career difficulty starts at 3 and climbs and falls within the launch limits. | `src/mc_engine/hooks/rubberband.cpp` |
-| `rubberband_shortcut_scale` | double | `1.0` | 0.0 to 8.0 | menu: GAMEPLAY > DIFFICULTY > AI SHORTCUTS WHEN BEHIND; toml / CLI | Scales DistBehindBeforeTakingShortcuts: how far behind you the AI must fall before it takes a track's alternate (shortcut) path. 0 = always takes them, above 1 = later. | `src/mc_engine/hooks/rubberband.cpp` |
+| `rubberband_shortcut_scale` | double | `1.0` | 0.0 to 8.0 | menu: GAMEPLAY > DIFFICULTY > AI SHORTCUTS WHEN BEHIND; toml / CLI | Scales DistBehindBeforeTakingShortcuts: how far behind you an AI driver has to be before it takes a shortcut. Above 1 it has to fall further behind, below 1 it cuts sooner, and at 0 it cuts as soon as it's behind you. | `src/mc_engine/hooks/rubberband.cpp` |
 
 ### `MCLA/Fun` (6)
 
@@ -823,10 +827,11 @@ Driving no longer has a separate **Pause** binding. Set **Start / Pause** under 
 
 ## Online
 
-### `MCLA/Multiplayer` (16)
+### `MCLA/Multiplayer` (17)
 
 | Name | Type | Default | Range / values | Where | Effect | Source |
 |---|---|---|---|---|---|---|
+| `mcla_online_auto` | bool | `true` | - | F6 > SERVERS: Automatic (closest); toml / CLI | Play on the closer of the two official servers, US or Europe. Picking a server yourself turns it off. | `src/mc_engine/online/server_auto_control.cpp` |
 | `leaderboards_enabled` | bool | `true` | - | toml / CLI | Leaderboards: serve the Xbox LIVE stats boards (race wins, battle modes, race times) from our own backend, shared through the Rate My Ride server. Off = stock behaviour (empty boards). | `src/mc_engine/online/leaderboards/lb_client.cpp` |
 | `leaderboards_diag` | bool | `false` | - | debug menu: LOGGING > LEADERBOARDS DIAG; toml / CLI | Log every leaderboard read and write in detail. Debug only. | `src/mc_engine/online/leaderboards/lb_client.cpp` |
 | `online_race_prop_guard` | bool | `true` | - | toml / CLI | Skip the physics update of a prop whose owner is broken instead of crashing. Starting an online race re-syncs every race prop. Debug only. | `src/mc_engine/online/race_props.cpp` |

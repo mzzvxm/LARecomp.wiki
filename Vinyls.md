@@ -4,6 +4,10 @@ A car's vinyl layers can be exported to a `.vgp` file, shared and applied to ano
 
 The files live in `vinyls/` in the working directory. The folder is made by the first export.
 
+## Editing with the keyboard
+
+In the Vinyl Editor, WASD or the arrow keys move, resize and turn the vinyl. Page Up, Page Down and the mouse wheel move the camera.
+
 ## Export
 
 In **STORE VINYL PACKAGES**, below the save's three package slots, pick **EXPORT TO FILE**. A name window opens with the car's name, for example `lam gallardo 06`; type another name if you want and press Enter. A message box then shows the file's name (`EXPORT SAVED!`).

@@ -72,7 +72,7 @@ Copy `server.toml.example` next to the relay executable as `server.toml`. The pa
 | `master` | `""` | | `host[:port]` of the master server to be listed on. Empty means not listed; players can still add the relay by address. Port defaults to 31003. |
 | `mods_dir` | `mods` | plain folder name | Folder of mods. A name with a path separator, a colon or `..` falls back to `mods`. |
 | `mods_required` | `""` | 1023 characters | Comma-separated mod names players must have, or `*` for every mod in `mods_dir`. Every other mod is optional. |
-| `public_http_port` | `0` | 1 to 65535 | TCP port players reach the HTTP service on when a tunnel maps it elsewhere. `0` means relay port + 1. |
+| `public_http_port` | relay port + 1 | 1 to 65535 | TCP port players reach the HTTP service on when a tunnel maps it elsewhere. Leave the line out otherwise. |
 | `identity_master_key` | `""` | 64 hex digits | The master's public key. Setting it turns the nick check on. Empty means no check. A value that is not 64 hex digits logs `WARNING identity_master_key is not 64 hex digits: nicks are NOT checked`. |
 | `identity_master` | `""` | | `host[:port]` where players get their proof. Empty means the `master` above. |
 | `identity_names` | `""` | 1023 characters | Comma-separated `host:port` names players use to reach the relay, besides `public_address` and the machine's own IPs. A proof is only accepted for a name the relay knows as its own. |
@@ -89,22 +89,24 @@ Copy `server.toml.example` next to the relay executable as `server.toml`. The pa
 | `max_peers_per_ip` | `128` | 1 to 4096 | Simultaneous players sharing one IP address. |
 | `online_version_min` | `2` | 0 to 4294967295 | The oldest online version the relay accepts. A game that does not send a version counts as version 1. |
 | `online_version_max` | `4294967295` | 0 to 4294967295 | The newest online version the relay accepts. With both keys left out, the relay accepts version 2 and later. A game outside the range is refused on new registration and the relay counts it in `/status` (`version_refused`). An invalid value stops the relay at start, and a reload with one keeps the last good range. |
+| `link_key_file` | `""` | file name | For two relays of your own that share friends and who's online. A file next to `server.toml` with the same 64 hex digits on both. Both need the same version and the same `identity_master_key`. |
+| `link_hub` | `""` | `a.b.c.d:port` | On the relay that passes messages on, the other relay's address. Empty on the relay that keeps the friends. |
+| `link_from` | `""` | | On the relay that keeps the friends, the other machine's address. Link packets from anywhere else are then ignored. |
 
-The example file ships with sample text in Portuguese ("Meu Servidor"); replace it.
+The download's `server.toml.example` explains every line.
 
-Example, taken from the shipped example with values changed:
+For example:
 
 ```toml
-name = "My Relay"
-description = "Races every night.\nRules: no ramming on purpose."
-region = "BR"
-tags = "drift, JDM"
+name = "My Server"
+description = "Races every night.\nHouse rule: no ramming on purpose."
+region = ""
+tags = "cruise, races, drift"
 icon = "relay_icon.png"
 public_address = ""
-master = "master.example:31003"
+master = ""
 mods_dir = "mods"
 mods_required = ""
-public_http_port = 0
 identity_master_key = ""
 identity_master = ""
 identity_names = ""

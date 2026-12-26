@@ -32,12 +32,14 @@ F5, F8 and Ctrl+F6 have no separate shortcuts by default. Use **Mods** for the o
 
 ## Friends and player cards
 
-Go online on the same server as your friend. The relay must support friends and verify your names. Check **Online identity** on the right of **My profile** if the server won’t accept your name.
+On the two official servers, you and your friend don't have to be on the same one. Anywhere else, go online on the same server. The server must support friends and verify your names. Check **Online identity** on the right of **My profile** if the server won’t accept your name.
 
 1. Open **Friends > Add**. One of you selects **Copy** under **YOUR FRIEND CODE** and shares the code with the other. Keep your name recovery code private.
 2. The other player selects **Paste** under **ADD SOMEONE**, then **Send request**. If you've already played together, you can use **Recent > Add friend** instead. Guests cannot be added.
 3. The recipient opens **Friends > Requests** and selects **Accept**. If the owner is offline, the game keeps the code and sends the request when they come online.
 4. In **Friends**, use **Invite** or **Join** when available. Select **... > View profile** to see a friend's card. The game's **GAMER CARD** also opens a player card. To remove a friend, select **... > Remove friend** and press it again to confirm.
+
+You can also join and invite friends who are on the other official server. Leave your room first, then press **Join** and the game moves to their server before it joins. The next time you go online, you're back where you usually play.
 
 From LARecomp 1.0.2 on, the launcher has your friends too: open its **Online** page and the **Friends** tab to see who's online, add friends, join them and invite them.
 
@@ -67,7 +69,11 @@ This game sends online version **2**. By default, the relay refuses version 1 ev
 
 ## Server browser (F6)
 
-There are two official servers, **LARecomp US**, which is the default, and **LARecomp EU**. Both are in the server list. If you're in Europe, try LARecomp EU.
+There are two official servers, **LARecomp US** (`play.larecomp.com`) and **LARecomp EU** (`eu.larecomp.com`). **Automatic (closest)**, above the server list, is on by default and puts you on the closer one when you go online. The **SYSTEM LINK** menu shows which one you got, for example **SERVER: AUTO (US)**. If you pick a server yourself, Automatic turns off. Tick the box to turn it back on.
+
+If nobody else is on your official server and someone is on the other, **QUICK CRUISE** and **QUICK MATCH** search over there.
+
+LARecomp 1.0.2 and older don't have **Automatic (closest)**. You stay on LARecomp US unless you pick LARecomp EU in the list, and to play with a friend who's there you pick it first.
 
 Choose **Servers**. Search for a server, room or host, sort by **Best ping**, **Most players** or **Name**, or tick **With players**. Ping bars show how quickly each server answers. The list groups **MY SERVERS** and **SERVERS**, with an **Offline** section for servers that didn't answer. Enter a server address and select **Add server**.
 
@@ -79,7 +85,7 @@ Joining uses the game's Quick Match: the browser names the host by its vip, the 
 
 Joining from the pause menu: with the pause menu open on the SYSTEM LINK or XBOX LIVE page, the browser starts the search from that page and closes nothing, as the game's own QUICK CRUISE does. From any other state the join closes the pause menu first (only when one is open), waits until the game runs again, goes to the page and waits for it to finish loading, then checks that the search started (it asks again, twice, when it did not). A join is not started from a race, from the garage or while you are already in an online session: the browser says why (see the reasons below, and the table of [Joining a server from the command line](#joining-a-server-from-the-command-line)). "Done" in `logs/join_server.txt` means the game is in a session. A join you click while the city is still loading also waits for the game's start-up message box to close, if one is on screen; one that stays open for 2 minutes cancels the join (`message_box`).
 
-If a room belongs to a relay other than the one you are on, the browser stores the room in `server_browser_pending` and restarts to switch servers.
+If a room belongs to a server other than the one you are on, the game changes server first and then joins. If that server needs mods you don't have, the game restarts to load them and offers you the room again.
 
 Each relay accepts a range of the game's online version (an operator setting, see [Relay Server](Relay-Server)). The number goes up only when something that matters for playing together changes. A relay whose range does not include your game is marked "Different version" in the list, and joining it, switching ONLINE on, F4 or `--join_server` against it stops before connecting with one of two sentences: "Your version of LARecomp is too old for this server. Update the game, then try again." or "This server hasn't been updated for your version of LARecomp yet. Try another server, or switch to Stable in the launcher." A relay too old to report a range is treated as accepting every version. Games that predate version checks may just see a server that does not answer.
 
@@ -208,7 +214,7 @@ Without a server, Rate My Ride falls back to a local store on your PC.
 
 ### Playing on somebody's own server
 
-You do not lose the official server by joining another one. You are on one server at a time, and you go back by picking the official server in the list again.
+You do not lose the official server by joining another one. You are on one server at a time, and you go back by ticking **Automatic (closest)** or picking an official server in the list.
 
 - **Server list:** stays the same; the official server is still in it.
 - **Gamertag:** stays registered to you on the official server.
