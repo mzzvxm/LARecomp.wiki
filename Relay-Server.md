@@ -7,6 +7,7 @@ Host an online relay for LARecomp players. The relay is the matchmaker and packe
 - **Session directory:** hosts register their advertised game; clients query it.
 - **Relay:** forwards emulated LAN broadcast and unicast game packets between peers. Each peer gets a unique virtual IP (vip) as its identity.
 - **Rooms:** a room is the set of peers that exchanged game data (unicast on any port but the discovery port 1001) in the last 20 seconds. It splits by itself when that traffic stops. Rooms scope in-game broadcasts and group the dashboard.
+- **The game's room list:** it has space for three rooms (two up to 1.0.4). Rooms where people are already playing and there's still a place come first, and the others take turns. The server browser lists every room.
 - **Server browser:** the relay describes itself and its rooms to the in-game browser and announces itself to a master server so it is listed.
 - **Mods:** it serves a folder of mods over HTTP so players can download them (see below).
 - **Nick check:** optionally admits a gamertag only from a PC that proves it owns it.
@@ -200,6 +201,8 @@ The panel uses the relay's TCP port (UDP port plus one). The dashboard and its A
 2. On the server, open `http://127.0.0.1:31001/?key=KEY` with your key in place of `KEY`. For remote access, run `ssh -N -L 127.0.0.1:31001:127.0.0.1:31001 user@server` on your computer and open the same address there. Substitute your SSH login and host. The local port must match the relay’s TCP port. If you change it, use the same number in both places in the command and in the browser. Close the SSH connection when done. Never expose the panel through a public proxy.
 3. Open **Sessions** to inspect rooms or **Players** to select a player. **Kick** disconnects them. **Ban address** affects everyone at that address. Manage saved bans under **Bans**. Make changes from the dashboard itself. The relay rejects changes from other pages.
 
+Releases after 1.0.4 can also talk to your players. Type under **Message players**, pick **Everyone** or one session, and press **Send**. It shows up in their chat as SERVER. Players in the menus miss it, and if you linked two relays, each panel only reaches its own players.
+
 | Path | Effect |
 |---|---|
 | `/` | The dashboard page. It reads the key from its URL. |
@@ -207,6 +210,7 @@ The panel uses the relay's TCP port (UDP port plus one). The dashboard and its A
 | `POST /api/kick?ip=<ip>&key=...` | Drop a peer with a short cooldown. |
 | `POST /api/ban?ip=<ip>&key=...` | Block an IP. |
 | `POST /api/unban?ip=<ip>&key=...` | Remove a ban. |
+| `POST /api/say?text=<text>&key=...` | Send a chat line as SERVER, up to 240 bytes. Add `room=<vip>` to send it to one session. |
 | `POST /api/name?name=<text>&key=...` | Rewrite `relay_name.txt`; a name in `server.toml` takes precedence. |
 
 The key survives restarts. The relay saves bans in `relay_bans.txt`.

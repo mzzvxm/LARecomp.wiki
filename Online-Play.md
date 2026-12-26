@@ -22,6 +22,8 @@ The game's own System Link session layer is used. LAN broadcast cannot cross pro
 - `--join_server` (a launch argument, see [Joining a server from the command line](#joining-a-server-from-the-command-line)) switches online on for one run, on the server it names.
 - While online is off, the game contacts no server on its own. The server browser asks nothing, clears its list and says "Online is off. Turn it on in SYSTEM LINK."; the online pop-up asks no relay for its name or icon; Rate My Ride and leaderboards stay on this PC. What you start yourself still goes out: `--join_server`, the mod browser, REAL weather (see [Settings Reference](Settings-Reference)) and Discord presence through your Discord app.
 
+A chat line from **SERVER** comes from the people who run the server you're on, for example to warn you before a restart. You only get it while you're in a session, and players can't chat under that name.
+
 ## Open the online window
 
 Press **F6** to open **LARECOMP ONLINE**. It starts on **Servers** and remembers the last tab you used while the game is running. Press **F6** again to close it. On a Mac where F6 controls a system feature, hold **Fn** or **Globe** while pressing **F6**.
